@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水面涟漪（戳破）</title>
+<!-- MIT License
+
+Copyright (c) 2026 oil-oil
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>
+:root {
+  /* snap：开关、选中滑块、勾选、小控件换位；过冲 0% */
+  --spring-snap: linear(0, 0.0543, 0.1756, 0.3201, 0.4626, 0.59, 0.697, 0.7828, 0.8491, 0.8987, 0.9346, 0.9598, 0.977, 0.9883, 1);
+  --spring-snap-duration: 229ms;
+  /* glide：面板、抽屉、气泡、展开收起；过冲 0% */
+  --spring-glide: linear(0, 0.0246, 0.0841, 0.1626, 0.2493, 0.3371, 0.4216, 0.5002, 0.5716, 0.6352, 0.6912, 0.7399, 0.7819, 0.8178, 0.8483, 0.8741, 0.8958, 0.9139, 0.9291, 0.9417, 0.9521, 0.9608, 0.9679, 0.9738, 0.9786, 0.9826, 0.9858, 0.9885, 0.9906, 0.9924, 0.9939, 1);
+  --spring-glide-duration: 497ms;
+  /* flow：视图切换、大面积位移、首屏主角；过冲 0% */
+  --spring-flow: linear(0, 0.0177, 0.0621, 0.123, 0.1927, 0.2662, 0.3397, 0.4107, 0.4778, 0.54, 0.5969, 0.6483, 0.6943, 0.7353, 0.7714, 0.8032, 0.831, 0.8552, 0.8762, 0.8943, 0.91, 0.9234, 0.935, 0.9448, 0.9533, 0.9605, 0.9666, 0.9718, 0.9762, 0.9799, 0.9831, 0.9858, 0.9881, 0.99, 0.9916, 0.9929, 0.9941, 1);
+  --spring-flow-duration: 592ms;
+  /* pop：只给小物件：徽章、点赞、成功标记；过冲 5.4% */
+  --spring-pop: linear(0, 0.0424, 0.1461, 0.2814, 0.4268, 0.5671, 0.6931, 0.7997, 0.8852, 0.9501, 0.9965, 1.027, 1.0449, 1.0529, 1.054, 1.0504, 1.0441, 1.0365, 1.0286, 1.0212, 1.0147, 1.0092, 1);
+  --spring-pop-duration: 351ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-exit: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:#242922;background:#f4f4ee;font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+.oil-heading{max-width:630px;padding:clamp(18px,4vh,40px) 20px 0;margin:auto}
+.oil-heading h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.04em;margin:0}.oil-heading p{margin:6px 0;color:#62695f}
+.oil-canvas{min-height:64vh;padding:16px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.oil-canvas>*{max-width:100%}
+.oil-restart{display:block;margin:6px auto 18px;border:1px solid #cbd0c4;background:transparent;color:#475144;padding:5px 12px;border-radius:20px;cursor:pointer}
+.scroll-scene .oil-canvas{display:block;padding:0;margin:auto;width:min(760px,100%)}.scroll-scene:has(#onetake) .oil-canvas{width:100%}
+html[data-mode="mini"] .oil-heading,html[data-mode="mini"] .oil-restart{display:none}
+html[data-mode="mini"] .oil-canvas{min-height:100dvh;padding:6px}
+html[data-mode="mini"] .scroll-scene .oil-canvas{padding:0}
+button,input,select{font-family:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #538879;outline-offset:2px}
+</style>
+<style>
+.water-card { width: 280px; }
+.water-photo { position: relative; height: 156px; margin-bottom: 10px; border-radius: 12px; overflow: hidden; background: #2a2f2b; }
+.water-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.water-burst { position: absolute; left: 140px; top: 78px; width: 0; height: 0; pointer-events: none; }
+.water-heart { position: absolute; left: -34px; top: -31px; width: 68px; height: 62px; opacity: 0; filter: drop-shadow(0 6px 12px rgba(120,30,30,.35)); }
+.water-heart path { fill: #fff; }
+.water-trigger { padding: 7px 14px; border: 0; border-radius: 999px; background: #18181b; color: #fff; font: inherit; cursor: pointer; transition: scale 100ms var(--ease-out); }
+.water-trigger:active { scale: 0.96; }
+</style>
+<style id="oil-reduced" media="(prefers-reduced-motion: reduce)">
+
+*,*::before,*::after{animation-iteration-count:1!important;animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+</style>
+</head>
+<body class="single-scene">
+<header class="oil-heading"><h1>水面涟漪（戳破）</h1><p>物理感受：心形在手指处像水泡一样鼓起，停顿一瞬后被戳破化开，同一刻把底下的照片像水面一样荡开两圈折射涟漪与波峰反光，再慢慢平复。适合场景：摄影、画作与设计社区的双击点赞，地图落针，灵感画布点亮高光。</p></header>
+<main class="oil-canvas" aria-label="水面涟漪（戳破）互动示例">
+<div class="water-card">
+  <div class="water-photo">
+    <canvas class="water-canvas" aria-label="池畔暮色写生"></canvas>
+    <div class="water-burst" aria-hidden="true">
+      <svg class="water-heart" viewBox="0 0 24 22"><path d="M12 21.2 10.5 19.9C5.2 15.1 1.7 12 1.7 8.1 1.7 5 4.1 2.6 7.2 2.6c1.8 0 3.5.8 4.8 2.2 1.3-1.4 3-2.2 4.8-2.2 3.1 0 5.5 2.4 5.5 5.5 0 3.9-3.5 7-8.8 11.8L12 21.2Z"/></svg>
+    </div>
+  </div>
+  <button class="water-trigger" type="button">双击戳破水波点赞</button>
+</div>
+</main><button type="button" class="oil-restart">重置演示</button>
+<script>
+(() => {
+const root = document.documentElement;
+const query = new URLSearchParams(location.search);
+if (query.get('mode') === 'mini') root.dataset.mode = 'mini';
+root.dataset.effect = String(68);
+const source = '<!doctype html>' + root.outerHTML;
+const systemPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const oilReduced = () => root.dataset.labReduced === 'true' || systemPreference.matches;
+function restart(parentReduced = root.dataset.labReduced === 'true') {
+  const clean = new DOMParser().parseFromString(source, 'text/html').documentElement;
+  clean.dataset.labReduced = String(parentReduced);
+  document.open(); document.write('<!doctype html>' + clean.outerHTML); document.close();
+}
+if (oilReduced()) document.getElementById('oil-reduced').media = 'all';
+systemPreference.addEventListener('change', () => restart(), {once:true});
+addEventListener('message', ({source: sender, data}) => {
+  if (sender !== parent || data?.channel !== 'frontend-slides-lab' || data.action !== 'motion' || typeof data.value !== 'boolean') return;
+  if (data.value !== (root.dataset.labReduced === 'true')) restart(data.value);
+});
+document.querySelector('.oil-restart').addEventListener('click', () => restart());
+(() => {
+const { createWater } = (() => {
+// 水波：把一张图画进 canvas，在指定点"戳"一下，图片像水面一样被一圈圈涟漪折射、泛光，再慢慢平复。
+// 用法：const water = createWater(canvas, imageUrl, { posX: .5, posY: .55, squash: 1 }); await water.ready; water.poke(x, y);
+// squash：斜看水面时涟漪是压扁的椭圆，填纵向比例（池塘远景约 0.4，正对着看的照片用 1）。
+// 坐标是 canvas 的 CSS 像素。开了「减少动态效果」时 poke 不做任何事。
+// 参数：poke(x, y, { amp = 9, wavelength = 22, speed = 0.19, duration = 1500, delay = 0 })；reset() 立即停止并恢复原图。
+
+const reduceMotion = () => typeof matchMedia === "function" && oilReduced();
+
+function createWater(canvas, src, { posX = 0.5, posY = 0.5, dpr = Math.min(2, globalThis.devicePixelRatio || 1), squash = 1 } = {}) {
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  let base = null, out = null, w = 0, h = 0, raf = 0;
+  const waves = [];
+
+  function draw(img) {
+    const cw = canvas.clientWidth, ch = canvas.clientHeight;
+    w = canvas.width = Math.round(cw * dpr);
+    h = canvas.height = Math.round(ch * dpr);
+    // 与 CSS background-size: cover + background-position 一致的裁切
+    const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+    const sw = w / s, sh = h / s;
+    ctx.drawImage(img, (img.naturalWidth - sw) * posX, (img.naturalHeight - sh) * posY, sw, sh, 0, 0, w, h);
+    base = ctx.getImageData(0, 0, w, h);
+    out = ctx.createImageData(w, h);
+  }
+
+  const ready = new Promise((resolve) => {
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => { draw(img); resolve(); };
+    if (src.startsWith('data:image/svg+xml')) {
+      const drawing = document.createElement('canvas'); drawing.width=560;drawing.height=320;
+      const c=drawing.getContext('2d'); const grad=c.createLinearGradient(0,0,560,320);
+      grad.addColorStop(0,'#3e5a4b');grad.addColorStop(.55,'#22302a');grad.addColorStop(1,'#c8a97e');
+      c.fillStyle=grad;c.fillRect(0,0,560,320);c.fillStyle='rgba(250,248,241,.28)';c.beginPath();c.arc(390,110,46,0,Math.PI*2);c.fill();
+      c.fillStyle='rgba(24,34,30,.55)';c.beginPath();c.moveTo(0,220);c.quadraticCurveTo(140,185,280,215);c.quadraticCurveTo(420,245,560,205);c.lineTo(560,320);c.lineTo(0,320);c.fill();
+      img.src=drawing.toDataURL('image/png');
+    } else img.src=src;
+  });
+
+  function frame(now) {
+    const dst = out.data;
+    const srcB = base.data;
+    dst.set(srcB);
+    let alive = false;
+    for (const wv of waves) {
+      const t = now - wv.start;
+      if (t < 0 || t > wv.duration) continue;
+      alive = true;
+      const k = t / wv.duration;
+      const env = (1 - k) * (1 - k) * Math.min(1, t / 140); // 能量随时间衰减；开头 140ms 渐入，不会"啪"地出现
+      const front = wv.speed * t * dpr;              // 波前半径（横向）
+      const lambda = wv.wavelength * dpr;
+      const amp = wv.amp * dpr * env;
+      const reach = front + lambda;                  // 波前外侧只延伸一个波长，省计算
+      const x0 = Math.max(0, Math.floor(wv.x - reach)), x1 = Math.min(w - 1, Math.ceil(wv.x + reach));
+      const y0 = Math.max(0, Math.floor(wv.y - reach * squash)), y1 = Math.min(h - 2, Math.ceil(wv.y + reach * squash));
+      for (let y = y0; y <= y1; y++) {
+        const dy = (y - wv.y) / squash;
+        for (let x = x0; x < x1; x++) {
+          const dx = x - wv.x;
+          const r = Math.sqrt(dx * dx + dy * dy) || 1;
+          const u = (r - front) / lambda;            // 相对波前的位置，单位：波长
+          if (u < -3 || u > 1) continue;
+          // 高斯包络两端已接近 0，没有硬边；波前后面拖着两三圈渐弱的波纹
+          const shape = Math.exp(-(u + 1) * (u + 1));
+          const phase = u * Math.PI * 2;
+          // 圆心附近方向不稳定，位移逐渐收到 0，不出现星芒
+          const d = amp * Math.sin(phase) * shape * Math.min(1, r / (lambda * 1.2));
+          // 双线性取样，折射边缘不出锯齿
+          const fx = Math.min(w - 1.001, Math.max(0, x - (dx / r) * d));
+          const fy = Math.min(h - 1.001, Math.max(0, y - (dy / r) * d * squash));
+          const ix = fx | 0, iy = fy | 0, ax = fx - ix, ay = fy - iy;
+          const i00 = (iy * w + ix) * 4, i10 = i00 + 4, i01 = i00 + w * 4, i11 = i01 + 4;
+          const di = (y * w + x) * 4;
+          // 迎光的波峰轻轻提亮，像水面反光；太亮会变成一圈白晕
+          const light = 1 + Math.cos(phase) * shape * env * 0.1;
+          for (let c = 0; c < 3; c++) {
+            const top = srcB[i00 + c] + (srcB[i10 + c] - srcB[i00 + c]) * ax;
+            const bot = srcB[i01 + c] + (srcB[i11 + c] - srcB[i01 + c]) * ax;
+            dst[di + c] = Math.min(255, (top + (bot - top) * ay) * light);
+          }
+        }
+      }
+    }
+    ctx.putImageData(out, 0, 0);
+    for (let i = waves.length - 1; i >= 0; i--) if (now - waves[i].start > waves[i].duration) waves.splice(i, 1);
+    raf = alive || waves.length ? requestAnimationFrame(frame) : 0;
+  }
+
+  return {
+    ready,
+    // 戳一下：x、y 是 CSS 像素
+    poke(x, y, { amp = 9, wavelength = 22, speed = 0.19, duration = 1500, delay = 0 } = {}) {
+      if (!base || reduceMotion()) return;
+      waves.push({ x: x * dpr, y: y * dpr, amp, wavelength, speed, duration, start: performance.now() + delay });
+      if (!raf) raf = requestAnimationFrame(frame);
+    },
+    reset() {
+      waves.length = 0;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      if (base) ctx.putImageData(base, 0, 0);
+    },
+  };
+}
+
+return { createWater };
+})();
+
+const { play, reduced } = (() => {
+const SETTLE = 0.005;
+
+function spring(response, bounce = 0) {
+  const omega = (2 * Math.PI) / response;
+  const zeta = 1 - bounce;
+  const x = (t) => {
+    if (zeta >= 1) return 1 - Math.exp(-omega * t) * (1 + omega * t);
+    const wd = omega * Math.sqrt(1 - zeta * zeta);
+    return 1 - Math.exp(-zeta * omega * t) * (Math.cos(wd * t) + ((zeta * omega) / wd) * Math.sin(wd * t));
+  };
+  let duration = 0;
+  for (let t = 4; t >= 0; t -= 0.001) if (Math.abs(1 - x(t)) > SETTLE) { duration = t + 0.001; break; }
+  const n = Math.min(40, Math.max(12, Math.round((duration * 1000) / 16)));
+  const pts = [];
+  for (let i = 0; i <= n; i++) pts.push(i === n ? 1 : Number(x((duration * i) / n).toFixed(4)));
+  return { easing: `linear(${pts.join(", ")})`, duration: Math.round(duration * 1000) };
+}
+
+const feel = {
+  snap: spring(0.28, 0.12),
+  glide: spring(0.42, 0),
+  flow: spring(0.5, 0),
+  pop: spring(0.32, 0.32),
+  out: { easing: "cubic-bezier(0.23, 1, 0.32, 1)", duration: 200 },
+  exit: { easing: "cubic-bezier(0.55, 0, 1, 0.45)", duration: 140 },
+};
+
+const pick = (f) => (typeof f === "string" ? feel[f] : f) || feel.glide;
+
+const reduced = () => oilReduced();
+
+const opacityOnly = (frames) => frames.map((f) => ("opacity" in f ? { opacity: f.opacity, offset: f.offset } : { offset: f.offset }));
+
+function play(el, frames, { feel: f = "glide", duration, delay = 0, fill = "both" } = {}) {
+  const k = pick(f);
+  let keyframes = frames;
+  if (reduced()) keyframes = opacityOnly(frames);
+  const previous = el.getAnimations().filter((a) => a.id === "motion-kit");
+  const running = previous.filter((a) => a.playState === "running");
+  if (running.length) {
+    // 真正的打断：旧动画还在播。只接管旧动画正在动的属性，用当前画面作起点，避免跳回；
+    // 旧动画不碰的属性保留新动画自己的起点（例如按下缩放不应改掉裁切形变的起点）
+    const busy = new Set(running.flatMap((a) => a.effect.getKeyframes().flatMap((k) => Object.keys(k))));
+    const cs = getComputedStyle(el);
+    const first = { ...keyframes[0] };
+    for (const key of Object.keys(keyframes[keyframes.length - 1])) if (key !== "offset" && key !== "easing" && busy.has(key)) first[key] = cs[key];
+    keyframes = [first, ...keyframes.slice(1)];
+  }
+  // 已经播完、停在最后一帧的旧动画一并清掉，不让它们叠在元素上
+  previous.forEach((a) => a.cancel());
+  const anim = el.animate(keyframes, { duration: duration ?? k.duration, easing: k.easing, delay, fill });
+  anim.id = "motion-kit";
+  return anim.finished.catch(() => {}).then(() => anim);
+}
+
+const offsetFrom = (from, distance) => ({ up: `0 ${distance}px`, down: `0 ${-distance}px`, left: `${distance}px 0`, right: `${-distance}px 0` })[from] || "0 0";
+
+async function exit(el, { to = "down", distance = 6, scale = 1, feel: f = "glide", remove = false } = {}) {
+  const d = Math.round(pick(f).duration * 0.65);
+  const anim = await play(el, [
+    { opacity: 1, translate: "0 0", scale: "1" },
+    { opacity: 0, translate: offsetFrom(to === "down" ? "down" : to, -distance), scale: String(scale) },
+  ], { feel: "exit", duration: Math.min(d, 260) });
+  if (anim.playState === "finished") remove ? el.remove() : (el.hidden = true);
+  return anim;
+}
+return { play, reduced };
+})();
+
+document.querySelectorAll('.water-card').forEach((card) => {
+  const canvas = card.querySelector('.water-canvas');
+  const heart = card.querySelector('.water-heart');
+  const sampleSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="560" height="320"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3e5a4b"/><stop offset="55%" stop-color="#22302a"/><stop offset="100%" stop-color="#c8a97e"/></linearGradient></defs><rect width="560" height="320" fill="url(#g)"/><circle cx="390" cy="110" r="46" fill="#faf8f1" fill-opacity="0.28"/><path d="M0 220 Q140 185 280 215 T560 205 V320 H0 Z" fill="#18221e" fill-opacity="0.55"/></svg>');
+  const water = createWater(canvas, sampleSvg, { posX: 0.5, posY: 0.5 });
+
+  card.querySelector('.water-trigger').addEventListener('click', () => {
+    if (reduced()) return;
+    play(heart, [
+      { opacity: 0, transform: 'scale(.35)', filter: 'blur(0px)' },
+      { opacity: 1, transform: 'scale(1.16, 1.07)', filter: 'blur(0px)', offset: .26, easing: 'cubic-bezier(.3,.7,.3,1)' },
+      { opacity: 1, transform: 'scale(.97, 1.02)', filter: 'blur(0px)', offset: .38 },
+      { opacity: 1, transform: 'scale(1.02)', filter: 'blur(0px)', offset: .46, easing: 'cubic-bezier(.45,0,.9,.55)' },
+      { opacity: 0, transform: 'scale(1.8)', filter: 'blur(8px)' },
+    ], { duration: 560 });
+    water.poke(140, 78, { delay: 250, amp: 15, wavelength: 30, speed: .22, duration: 1500 });
+    water.poke(140, 78, { delay: 400, amp: 7, wavelength: 22, speed: .18, duration: 1200 });
+  });
+});
+const waterPhoto=document.querySelector('.water-photo');waterPhoto.ondblclick=()=>document.querySelector('.water-trigger').click();
+})();
+})();
+</script>
+</body>
+</html>

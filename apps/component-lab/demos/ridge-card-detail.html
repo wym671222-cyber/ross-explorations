@@ -1,0 +1,123 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>横卡顺时针旋转 90° 展开详情</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;山野会 · 横卡旋转 90° 展开详情&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:#deded9;min-height:100svh;display:grid;place-items:center;font-family:system-ui,&quot;PingFang SC&quot;,sans-serif}
+button{font:inherit;color:inherit;border:none;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #38a0e2;outline-offset:5px}
+#app{width:min(432px,100vw - 32px);height:clamp(454px,100svh - 36px,724px);position:relative;border-radius:34px;overflow:hidden;container-type:size;color:#fffefa;background:#151616;box-shadow:0 24px 54px #25262029;transition:background .58s,color .38s}
+#app.detail{background:#faf7f0;color:#22211e}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header,footer,section,.action{position:absolute;left:8%;right:8%}
+header{top:4%;font-weight:600;font-size:15px}
+.brand{display:inline-flex;align-items:center;gap:9px;letter-spacing:1px}
+.brand svg{width:29px;height:24px}
+.tag{opacity:.75;font-size:12px;letter-spacing:.05em;font-weight:400}
+footer{bottom:3.4%;font-size:12px;opacity:.73}
+footer span:first-child{font:11px ui-monospace,monospace;letter-spacing:.09em}
+section{pointer-events:none}
+h1,p{margin:0}
+h1{font-size:clamp(24px,min(8cqw,5cqh),36px);letter-spacing:-.03em;font-weight:600;line-height:1.18}
+p{font-size:clamp(13px,3.5cqw,15px);line-height:1.5;opacity:.78}
+#list{bottom:calc(50% + min(34cqw,24cqh))}
+#list p{margin-top:6px}
+#list b{font:18px ui-monospace,monospace;color:#ff986e}
+#caption{top:calc(50% + min(30cqw,20cqh));align-items:baseline}
+#caption strong{font-size:clamp(16px,5cqw,22px);font-weight:550}
+#caption span{font:11px ui-monospace,monospace;letter-spacing:.12em;color:#ccc4bb}
+#heading{bottom:calc(50% + min(54cqw,30cqh));font-size:clamp(19px,4cqh,28px)}
+#info{top:calc(50% + min(54cqw,30cqh));font-size:clamp(12px,3.3cqw,14px)}
+#info strong{font-weight:600}
+.home,.next{transition:opacity .18s,translate .29s}
+.detail .home,.next{opacity:0;translate:0 6px}
+.detail .next,#app:not(.detail) .home{opacity:1;translate:0;transition-delay:var(--wait,.3s)}
+#pass{position:absolute;top:50%;left:50%;width:min(84cqw,42cqh);aspect-ratio:1.6;border-radius:6.25% / 10%;box-shadow:0 10px 32px #0005;overflow:hidden;transform:translate(-50%,-50%);transition:transform .78s cubic-bezier(.56,.02,.13,1),box-shadow .7s;isolation:isolate}
+#pass svg{display:block;width:100%;height:100%}
+#pass g{transition:opacity .2s}
+.detail #pass{transform:translate(-50%,-50%) rotate(90deg) scale(1.25);box-shadow:10px 0 24px #6b360f33}
+.portrait,.detail .wide{opacity:0}
+.detail .portrait,#app:not(.detail) .wide{opacity:1;transition-delay:.45s}
+.action{bottom:8.5%;display:flex;justify-content:center;align-items:center;gap:12px;height:clamp(40px,7.4cqh,54px);border-radius:30px;background:#ffb38b;color:#291808;font-weight:600;font-size:15px;transition:background .46s,color .46s}
+.detail .action{background:#23221f;color:white}
+.action svg{width:19px;height:19px}
+.detail .action svg{transform:rotate(180deg)}
+.action:active{scale:.98}
+@media(max-width:500px){#app{width:100vw;height:max(454px,100svh);border-radius:0}}
+@media(max-height:520px){#list{bottom:70%}#caption{top:68%}.action{bottom:7%}footer{bottom:2%}#info{top:79%}header{top:2.5%}#heading{bottom:80%}}
+@media(prefers-reduced-motion:reduce){#app,#app *{transition:none!important}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main id=&quot;app&quot;&gt;
+&lt;header&gt;
+&lt;span class=&quot;brand&quot;&gt;&lt;svg viewBox=&quot;0 0 32 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M2 21 14 3 26 21H2ZM12 21 23 7 31 21H12Z&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;山野会&lt;/span&gt;
+&lt;span class=&quot;tag&quot;&gt;虚拟会员卡&lt;/span&gt;
+&lt;/header&gt;
+&lt;section class=&quot;home&quot; id=&quot;list&quot;&gt;
+&lt;div class=&quot;row&quot;&gt;&lt;h1&gt;我的卡包&lt;/h1&gt;&lt;b&gt;01&lt;/b&gt;&lt;/div&gt;&lt;p&gt;轻点卡片，查看竖版详情&lt;/p&gt;
+&lt;/section&gt;
+&lt;section class=&quot;next&quot; id=&quot;heading&quot; aria-hidden=&quot;true&quot; style=&quot;--wait:.27s&quot;&gt;&lt;strong&gt;落日山脊&lt;/strong&gt;&lt;/section&gt;
+&lt;button id=&quot;pass&quot; aria-label=&quot;展开落日山脊会员卡&quot; aria-controls=&quot;info&quot; aria-expanded=&quot;false&quot;&gt;
+&lt;svg viewBox=&quot;0 0 640 400&quot; aria-hidden=&quot;true&quot;&gt;
+&lt;defs&gt;
+&lt;linearGradient id=&quot;sky&quot; x1=&quot;0&quot; x2=&quot;.75&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#ffe5af&quot;/&gt;&lt;stop offset=&quot;.45&quot; stop-color=&quot;#ff9963&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#d1301c&quot;/&gt;&lt;/linearGradient&gt;
+&lt;linearGradient id=&quot;sun&quot; x1=&quot;0&quot; y2=&quot;1&quot; x2=&quot;.2&quot;&gt;&lt;stop stop-color=&quot;#fffcd4&quot;/&gt;&lt;stop offset=&quot;.9&quot; stop-color=&quot;#ffa260&quot;/&gt;&lt;/linearGradient&gt;
+&lt;linearGradient id=&quot;hills&quot; x1=&quot;0&quot; x2=&quot;.7&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#d44024&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#652038&quot;/&gt;&lt;/linearGradient&gt;
+&lt;pattern id=&quot;lines&quot; width=&quot;5&quot; height=&quot;5&quot; patternUnits=&quot;userSpaceOnUse&quot; patternTransform=&quot;rotate(20)&quot;&gt;&lt;path d=&quot;M0 0V5&quot; stroke=&quot;#ffeec2&quot; stroke-width=&quot;.8&quot;/&gt;&lt;/pattern&gt;
+&lt;pattern id=&quot;grain&quot; width=&quot;4&quot; height=&quot;4&quot; patternUnits=&quot;userSpaceOnUse&quot;&gt;&lt;circle cx=&quot;1&quot; cy=&quot;1&quot; r=&quot;.7&quot; fill=&quot;#54180f&quot;/&gt;&lt;/pattern&gt;
+&lt;/defs&gt;
+&lt;path fill=&quot;url(#sky)&quot; d=&quot;M0 0H640V400H0Z&quot;/&gt;
+&lt;circle fill=&quot;url(#sun)&quot; cx=&quot;446&quot; cy=&quot;161&quot; r=&quot;112&quot;/&gt;
+&lt;g fill=&quot;none&quot; stroke=&quot;#fff2bf&quot; stroke-width=&quot;1.2&quot; opacity=&quot;.75&quot;&gt;
+&lt;circle cx=&quot;446&quot; cy=&quot;161&quot; r=&quot;126&quot;/&gt;&lt;circle cx=&quot;446&quot; cy=&quot;161&quot; r=&quot;134&quot;/&gt;&lt;circle cx=&quot;446&quot; cy=&quot;161&quot; r=&quot;146&quot;/&gt;
+&lt;/g&gt;
+&lt;path fill=&quot;#f67242&quot; d=&quot;m0 156 98 23 32-8 47 17 70-18 112 38 110-12 34-15 58 18 79-49V400H0Z&quot;/&gt;
+&lt;path fill=&quot;url(#hills)&quot; d=&quot;m0 233 107-46 53 13 43-5 72 33 36-5 84 32 99-44 19 7 56-41 71-22V400H0Z&quot;/&gt;
+&lt;path fill=&quot;#69262d&quot; d=&quot;m0 152 44 17 30-3 91 63 38 2 91 50 36 1 129 46 181-48V400H0Z&quot;/&gt;
+&lt;path fill=&quot;url(#lines)&quot; d=&quot;m0 152 44 17 30-3 91 63 38 2 91 50 36 1 129 46 181-48V400H0Z&quot;/&gt;
+&lt;path fill=&quot;#3c232d&quot; d=&quot;m0 278 162 32 44-19 64 23 85-42 19 3 100-49 46 18 120-56V400H0Z&quot;/&gt;
+&lt;path fill=&quot;#211e26&quot; d=&quot;m0 244 68 13 36-6 82 49 57 10 43 26 78 8 65-17 99-53 38-6 74-43V400H0Z&quot;/&gt;
+&lt;path fill=&quot;url(#grain)&quot; opacity=&quot;.3&quot; d=&quot;M0 0H640V400H0Z&quot;/&gt;
+&lt;g class=&quot;wide&quot; font-family=&quot;system-ui,sans-serif&quot;&gt;
+&lt;text x=&quot;36&quot; y=&quot;85&quot; font-size=&quot;68&quot; font-weight=&quot;750&quot; letter-spacing=&quot;-4&quot; fill=&quot;#281d1c&quot;&gt;RIDGE.&lt;/text&gt;
+&lt;text x=&quot;40&quot; y=&quot;118&quot; font-size=&quot;18&quot; font-weight=&quot;550&quot; letter-spacing=&quot;5&quot; fill=&quot;#281d1c&quot;&gt;ALPINE CLUB&lt;/text&gt;
+&lt;text x=&quot;40&quot; y=&quot;361&quot; font-size=&quot;20&quot; letter-spacing=&quot;3&quot; fill=&quot;#ffe4be&quot;&gt;SUNSET&lt;/text&gt;
+&lt;text x=&quot;596&quot; y=&quot;361&quot; font-size=&quot;20&quot; text-anchor=&quot;end&quot; fill=&quot;#ffe4be&quot;&gt;NO. 01&lt;/text&gt;
+&lt;/g&gt;
+&lt;g class=&quot;portrait&quot; transform=&quot;translate(0 400) rotate(-90)&quot; font-family=&quot;system-ui,sans-serif&quot;&gt;
+&lt;text x=&quot;24&quot; y=&quot;60&quot; font-weight=&quot;750&quot; font-size=&quot;47&quot; letter-spacing=&quot;-2&quot; fill=&quot;#fff6dc&quot;&gt;RIDGE.&lt;/text&gt;
+&lt;text x=&quot;26&quot; y=&quot;85&quot; font-size=&quot;13&quot; letter-spacing=&quot;4&quot; fill=&quot;#fff6dc&quot;&gt;ALPINE CLUB&lt;/text&gt;
+&lt;text x=&quot;24&quot; y=&quot;608&quot; font-size=&quot;16&quot; fill=&quot;#fff6dc&quot;&gt;NO. 01&lt;/text&gt;
+&lt;text x=&quot;375&quot; y=&quot;608&quot; font-size=&quot;16&quot; letter-spacing=&quot;2&quot; text-anchor=&quot;end&quot; fill=&quot;#401e21&quot;&gt;SUNSET&lt;/text&gt;
+&lt;/g&gt;
+&lt;/svg&gt;
+&lt;/button&gt;
+&lt;section class=&quot;home row&quot; id=&quot;caption&quot; style=&quot;--wait:.42s&quot;&gt;&lt;strong&gt;落日山脊&lt;/strong&gt;&lt;span&gt;RIDGE / 01&lt;/span&gt;&lt;/section&gt;
+&lt;section class=&quot;next row&quot; id=&quot;info&quot; aria-hidden=&quot;true&quot; style=&quot;--wait:.44s&quot;&gt;&lt;span&gt;山野系列&lt;/span&gt;&lt;strong&gt;纪念卡 · 第 01 号&lt;/strong&gt;&lt;/section&gt;
+&lt;button class=&quot;action&quot; id=&quot;toggle&quot; aria-controls=&quot;info&quot; aria-expanded=&quot;false&quot;&gt;&lt;span&gt;查看卡片详情&lt;/span&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M2 10H17M11 4L17 10 11 16&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; fill=&quot;none&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;footer&gt;&lt;span&gt;RIDGE CLUB&lt;/span&gt;本站独立演示&lt;/footer&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const app=document.getElementById(&#x27;app&#x27;);
+const pass=document.getElementById(&#x27;pass&#x27;);
+const toggle=document.getElementById(&#x27;toggle&#x27;);
+function showDetail(active){
+  app.classList.toggle(&#x27;detail&#x27;,active);
+  document.querySelectorAll(&#x27;.home,.next&#x27;).forEach(el=&gt;{
+    el.setAttribute(&#x27;aria-hidden&#x27;,el.classList.contains(&#x27;home&#x27;)===active);
+  });
+  pass.setAttribute(&#x27;aria-expanded&#x27;,active);
+  toggle.setAttribute(&#x27;aria-expanded&#x27;,active);
+  pass.setAttribute(&#x27;aria-label&#x27;,active?&#x27;收起落日山脊会员卡&#x27;:&#x27;展开落日山脊会员卡&#x27;);
+  toggle.querySelector(&#x27;span&#x27;).textContent=active?&#x27;返回卡包&#x27;:&#x27;查看卡片详情&#x27;;
+}
+[pass,toggle].forEach(el=&gt;el.addEventListener(&#x27;click&#x27;,()=&gt;showDetail(!app.classList.contains(&#x27;detail&#x27;))));
+document.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Escape&#x27;)showDetail(false)});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></body></html>

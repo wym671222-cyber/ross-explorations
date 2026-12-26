@@ -1,0 +1,191 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从左边缘右滑返回并呈现页面视差</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;视差侧滑返回 · 本站独立演示&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+:root{font:15px -apple-system,BlinkMacSystemFont,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif;color:#171a1b;background:#e8ebe9;-webkit-text-size-adjust:100%}
+body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 70% 41%,#fbfcfb 0,transparent 54%)}
+button{background:none;border:0;font:inherit;color:inherit;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #348ae6;outline-offset:2px}
+button:active{filter:brightness(.91)}
+main{display:grid;grid-template-columns:268px min(40vw,376px);grid-template-areas:&quot;guide phone&quot; &quot;foot phone&quot;;column-gap:clamp(30px,6vw,110px);row-gap:26px;padding:18px;user-select:none;-webkit-user-select:none}
+.guide{grid-area:guide;align-self:end}.foot{grid-area:foot;align-self:start;display:flex;align-items:center;justify-content:space-between;color:#555d5a;font-size:13px}
+.lab{display:flex;align-items:center;gap:10px;font:600 11px ui-monospace,monospace;letter-spacing:.12em;color:#596561}
+.lab:before{content:&quot;&quot;;height:7px;width:7px;background:#168263;border-radius:50%}
+h1{font-size:32px;font-weight:650;letter-spacing:-.02em;margin:16px 0 12px}
+.guide p{font-size:15px;line-height:1.7;color:#4f5854;margin:0 0 24px}
+.numbers{display:flex;gap:12px;border-block:1px solid #16272026;padding:14px 0;justify-content:space-between}
+.numbers span{display:grid;gap:6px;color:#55605b;font-size:12px}
+.numbers b{font:500 18px ui-monospace,monospace;color:#14201c}
+#reset{display:inline-flex;gap:6px;align-items:center;min-height:38px;padding:3px 14px;background:#ffffffc7;color:#18221e;border-radius:999px;box-shadow:inset 0 0 0 1px #101d1814}
+#reset:hover{background:white}
+.phone{grid-area:phone;height:clamp(485px,100vh - 36px,668px);height:clamp(485px,100svh - 36px,668px);background:#050607;container-type:size;position:relative;overflow:hidden;border-radius:36px;box-shadow:0 24px 48px -20px #2236325c,0 0 0 1px #021c0c12;isolation:isolate}
+.page{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:4.8cqh 6cqw 4.4cqh;will-change:transform;border-radius:inherit}
+.home{background:radial-gradient(ellipse at 60% 25%,#262a2c,transparent 55%),#111315;color:#fbfcfc}
+.appbar,.row,.brand,.mark,.cardfoot,.ticketline,.head{display:flex;align-items:center;justify-content:space-between}
+.brand{gap:9px;font-size:19px;font-weight:600;letter-spacing:-.035em}
+.mark{width:29px;height:29px}
+.caps,.code{font:500 10px ui-monospace,monospace;letter-spacing:.11em}
+.home .caps{color:#b9c1be}
+.lead h2{font-size:clamp(21px,4.4cqh,30px);margin:0 0 4px;font-weight:590}
+.lead span{font-size:13px;color:#a6adac}
+.steel{width:100%;display:block;position:relative;height:min(52cqw,34cqh);overflow:hidden;border-radius:17px;box-shadow:inset 0 1px 1px #fff, inset 0 -1px 1px #10182577,0 12px 28px -12px #05090f66;background:repeating-linear-gradient(0deg,#19282d09 0 1px,#ffffff0e 1px 2px),linear-gradient(124deg,#d7e4e4,#fcfdfd 23%,#c3cfce 38%,#9ba9ac 52%,#e1e9ea 71%,#b7c4c5 88%,#e4ebeb);color:#13232b;text-align:left}
+.engrave{position:absolute;height:146%;width:auto;top:-23%;right:-14%;transform:rotate(-24deg);opacity:.85}
+.cardbrand,.cardfoot{position:absolute;left:7%;right:7%}
+.cardbrand{top:12%;font-size:clamp(22px,6.8cqw,28px);font-weight:650;letter-spacing:-.065em}
+.cardbrand small{font:500 9px ui-monospace,monospace;display:block;letter-spacing:.18em;margin-top:3px}
+.cardfoot{bottom:12%;font-size:12px;font-weight:590;letter-spacing:.08em}
+.cardfoot span:last-child{font:600 10px ui-monospace,monospace;letter-spacing:.05em;background:#e3ecebba;padding:4px 8px;border-radius:5px}
+.ticketline{font-size:13px;padding:12px 0;border-top:1px solid #ffffff20;color:#b0b4b4}
+.ticketline strong{color:#f1f4f3;font-weight:550}
+.action{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:clamp(44px,8cqh,54px);border-radius:50px;background:#d1f3dc;color:#12231a;font-weight:600;letter-spacing:.02em}
+.action:hover{background:#b9efcb}
+.bright{background:#fafbf8;color:#12171a}
+.bright .caps{color:#55655c}
+.head h2{margin:0;font-size:23px;font-weight:620}
+.round{display:grid;place-items:center;border-radius:50%;width:42px;height:42px;background:#e9ede9;color:#19241d}
+.row{font-size:14px;border-bottom:1px solid #17212318;padding:clamp(10px,2cqh,15px) 0;color:#5f6962}
+.row:last-child{border-bottom:none}
+.row b{color:#111914;font-weight:550;letter-spacing:.03em}
+.tile{border-radius:14px;padding:14px 16px;background:#e0f1e5;display:flex;gap:12px;align-items:center;font-size:13px;color:#20432d}
+.tile i{display:grid;place-items:center;flex:none;width:28px;height:28px;background:#fff9;border-radius:50%}
+.tile b{font-size:14px;display:block;margin-bottom:3px}
+.veil{position:absolute;inset:0;background:#000;pointer-events:none;will-change:opacity;opacity:0}
+@media(max-width:729px){
+main{width:min(408px,100%);padding:9px 12px 6px;grid-template-columns:100%;grid-template-areas:&quot;guide&quot; &quot;phone&quot; &quot;foot&quot;;row-gap:7px}
+.guide{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 3px}.lab,.guide p{display:none}
+h1{font-size:clamp(16px,4.65vw,19px);margin:0}
+.numbers{font-size:11px;padding:0;border:0;gap:10px}
+.numbers span{font-size:10px;gap:1px}.numbers b{font-size:12px}
+.phone{height:clamp(430px,100vh - 95px,662px);height:clamp(430px,100svh - 95px,662px);border-radius:28px;box-shadow:0 8px 24px -18px #17272699}
+.foot{padding:0 3px;font-size:12px}
+#reset{min-height:35px}
+}
+@media(max-height:590px){.page{padding-top:4cqh;padding-bottom:4cqh;gap:6px}.ticketline{padding:8px 0}.tile{padding:10px 13px}.lead h2{margin-bottom:2px}}
+@media(max-width:350px){.numbers{gap:6px}.numbers b{font-size:11px}.tile{font-size:12px}.brand{font-size:17px}}
+
+.detail{touch-action:pan-y;border-radius:0;box-shadow:-8px 0 22px #07160a26;overflow:hidden;position:absolute;inset:0}
+.detail .head{justify-content:flex-start;gap:10px}.detail .head h2{font-size:21px}
+.detail .head .caps{margin-left:auto}
+.detail .tile{background:#e5eee8}
+#edge{position:absolute;left:0;width:44px;top:68px;bottom:calc(4.4cqh + 54px);display:flex;align-items:center;touch-action:none;cursor:e-resize}
+#edge:after{content:&quot;&quot;;height:62px;width:5px;margin-left:5px;background:#486f60;border-radius:20px;opacity:.6}
+#edge:active{cursor:grabbing}
+.detail .action{background:#142d25;color:white;font-size:14px}
+.detail .action:hover{background:#274438}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;section class=&quot;guide&quot;&gt;&lt;div class=&quot;lab&quot;&gt;MOTION STUDY / 04&lt;/div&gt;&lt;h1&gt;视差侧滑返回&lt;/h1&gt;&lt;p&gt;从亮色页左边缘向右拖动。松手返回黑色首页后，点会员卡可重新打开详情。&lt;/p&gt;
+&lt;div class=&quot;numbers&quot;&gt;&lt;span&gt;当前页&lt;b id=&quot;val0&quot;&gt;—&lt;/b&gt;&lt;/span&gt;&lt;span&gt;底层移动&lt;b id=&quot;val1&quot;&gt;—&lt;/b&gt;&lt;/span&gt;&lt;span&gt;压暗&lt;b id=&quot;val2&quot;&gt;—&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;div class=&quot;phone&quot; id=&quot;phone&quot;&gt;
+&lt;section class=&quot;page home&quot; id=&quot;home&quot; inert&gt;
+&lt;div class=&quot;appbar&quot;&gt;&lt;div class=&quot;brand&quot;&gt;&lt;svg class=&quot;mark&quot; viewBox=&quot;0 0 32 32&quot; fill=&quot;none&quot; stroke=&quot;#d1f3dc&quot; stroke-width=&quot;2&quot; aria-hidden=&quot;true&quot;&gt;&lt;ellipse cx=&quot;16&quot; cy=&quot;16&quot; rx=&quot;6&quot; ry=&quot;15&quot; transform=&quot;rotate(45 16 16)&quot;/&gt;&lt;ellipse cx=&quot;16&quot; cy=&quot;16&quot; rx=&quot;6&quot; ry=&quot;15&quot; transform=&quot;rotate(90 16 16)&quot;/&gt;&lt;ellipse cx=&quot;16&quot; cy=&quot;16&quot; rx=&quot;6&quot; ry=&quot;15&quot; transform=&quot;rotate(135 16 16)&quot;/&gt;&lt;/svg&gt;Orbit&lt;/div&gt;&lt;span class=&quot;caps&quot;&gt;ART CLUB&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;lead&quot;&gt;&lt;h2&gt;我的会员卡&lt;/h2&gt;&lt;span&gt;星轨艺术社 · 虚拟会籍&lt;/span&gt;&lt;/div&gt;
+&lt;button class=&quot;steel&quot; id=&quot;card&quot; aria-label=&quot;打开卡片详情&quot;&gt;&lt;span class=&quot;cardbrand&quot;&gt;Orbit&lt;small&gt;MEMBER PASS&lt;/small&gt;&lt;/span&gt;&lt;svg class=&quot;engrave&quot; viewBox=&quot;0 0 210 208&quot; fill=&quot;none&quot; stroke=&quot;#415458&quot; stroke-width=&quot;.74&quot; aria-hidden=&quot;true&quot;&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;40.00&quot; ry=&quot;97&quot; transform=&quot;rotate(0.0 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;40.85&quot; ry=&quot;97&quot; transform=&quot;rotate(3.3 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;41.70&quot; ry=&quot;97&quot; transform=&quot;rotate(6.6 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;42.55&quot; ry=&quot;97&quot; transform=&quot;rotate(9.9 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;43.40&quot; ry=&quot;97&quot; transform=&quot;rotate(13.2 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;44.25&quot; ry=&quot;97&quot; transform=&quot;rotate(16.5 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;45.10&quot; ry=&quot;97&quot; transform=&quot;rotate(19.8 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;45.95&quot; ry=&quot;97&quot; transform=&quot;rotate(23.1 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;46.80&quot; ry=&quot;97&quot; transform=&quot;rotate(26.4 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;47.65&quot; ry=&quot;97&quot; transform=&quot;rotate(29.7 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;48.50&quot; ry=&quot;97&quot; transform=&quot;rotate(33.0 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;49.35&quot; ry=&quot;97&quot; transform=&quot;rotate(36.3 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;50.20&quot; ry=&quot;97&quot; transform=&quot;rotate(39.6 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;51.05&quot; ry=&quot;97&quot; transform=&quot;rotate(42.9 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;51.90&quot; ry=&quot;97&quot; transform=&quot;rotate(46.2 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;52.75&quot; ry=&quot;97&quot; transform=&quot;rotate(49.5 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;53.60&quot; ry=&quot;97&quot; transform=&quot;rotate(52.8 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;54.45&quot; ry=&quot;97&quot; transform=&quot;rotate(56.1 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;55.30&quot; ry=&quot;97&quot; transform=&quot;rotate(59.4 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;56.15&quot; ry=&quot;97&quot; transform=&quot;rotate(62.7 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;57.00&quot; ry=&quot;97&quot; transform=&quot;rotate(66.0 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;57.85&quot; ry=&quot;97&quot; transform=&quot;rotate(69.3 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;58.70&quot; ry=&quot;97&quot; transform=&quot;rotate(72.6 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;59.55&quot; ry=&quot;97&quot; transform=&quot;rotate(75.9 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;60.40&quot; ry=&quot;97&quot; transform=&quot;rotate(79.2 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;61.25&quot; ry=&quot;97&quot; transform=&quot;rotate(82.5 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;62.10&quot; ry=&quot;97&quot; transform=&quot;rotate(85.8 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;62.95&quot; ry=&quot;97&quot; transform=&quot;rotate(89.1 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;63.80&quot; ry=&quot;97&quot; transform=&quot;rotate(92.4 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;64.65&quot; ry=&quot;97&quot; transform=&quot;rotate(95.7 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;65.50&quot; ry=&quot;97&quot; transform=&quot;rotate(99.0 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;66.35&quot; ry=&quot;97&quot; transform=&quot;rotate(102.3 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;67.20&quot; ry=&quot;97&quot; transform=&quot;rotate(105.6 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;68.05&quot; ry=&quot;97&quot; transform=&quot;rotate(108.9 105 104)&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;cardfoot&quot;&gt;&lt;span&gt;银曜会员&lt;/span&gt;&lt;span&gt;Ag · 01&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;
+&lt;div&gt;&lt;div class=&quot;ticketline&quot;&gt;&lt;span&gt;会籍状态&lt;/span&gt;&lt;strong&gt;已生效&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;ticketline&quot;&gt;&lt;span&gt;本季参观券&lt;/span&gt;&lt;strong&gt;3 张&lt;/strong&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;button class=&quot;action&quot; id=&quot;enter&quot;&gt;打开卡片详情&lt;svg width=&quot;19&quot; height=&quot;19&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M9 5l7 7-7 7&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;/section&gt;
+&lt;div class=&quot;veil&quot; id=&quot;veil&quot;&gt;&lt;/div&gt;
+&lt;section class=&quot;page detail bright&quot; id=&quot;detail&quot;&gt;&lt;div class=&quot;head&quot;&gt;&lt;button class=&quot;round&quot; id=&quot;back&quot; aria-label=&quot;返回首页&quot;&gt;&lt;svg width=&quot;19&quot; height=&quot;19&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M15 5 8 12l7 7&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;h2&gt;卡片详情&lt;/h2&gt;&lt;span class=&quot;caps&quot;&gt;ORBIT&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;steel&quot;&gt;&lt;span class=&quot;cardbrand&quot;&gt;Orbit&lt;small&gt;MEMBER PASS&lt;/small&gt;&lt;/span&gt;&lt;svg class=&quot;engrave&quot; viewBox=&quot;0 0 210 208&quot; fill=&quot;none&quot; stroke=&quot;#415458&quot; stroke-width=&quot;.74&quot; aria-hidden=&quot;true&quot;&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;40.00&quot; ry=&quot;97&quot; transform=&quot;rotate(0.0 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;40.85&quot; ry=&quot;97&quot; transform=&quot;rotate(3.3 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;41.70&quot; ry=&quot;97&quot; transform=&quot;rotate(6.6 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;42.55&quot; ry=&quot;97&quot; transform=&quot;rotate(9.9 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;43.40&quot; ry=&quot;97&quot; transform=&quot;rotate(13.2 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;44.25&quot; ry=&quot;97&quot; transform=&quot;rotate(16.5 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;45.10&quot; ry=&quot;97&quot; transform=&quot;rotate(19.8 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;45.95&quot; ry=&quot;97&quot; transform=&quot;rotate(23.1 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;46.80&quot; ry=&quot;97&quot; transform=&quot;rotate(26.4 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;47.65&quot; ry=&quot;97&quot; transform=&quot;rotate(29.7 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;48.50&quot; ry=&quot;97&quot; transform=&quot;rotate(33.0 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;49.35&quot; ry=&quot;97&quot; transform=&quot;rotate(36.3 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;50.20&quot; ry=&quot;97&quot; transform=&quot;rotate(39.6 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;51.05&quot; ry=&quot;97&quot; transform=&quot;rotate(42.9 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;51.90&quot; ry=&quot;97&quot; transform=&quot;rotate(46.2 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;52.75&quot; ry=&quot;97&quot; transform=&quot;rotate(49.5 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;53.60&quot; ry=&quot;97&quot; transform=&quot;rotate(52.8 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;54.45&quot; ry=&quot;97&quot; transform=&quot;rotate(56.1 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;55.30&quot; ry=&quot;97&quot; transform=&quot;rotate(59.4 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;56.15&quot; ry=&quot;97&quot; transform=&quot;rotate(62.7 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;57.00&quot; ry=&quot;97&quot; transform=&quot;rotate(66.0 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;57.85&quot; ry=&quot;97&quot; transform=&quot;rotate(69.3 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;58.70&quot; ry=&quot;97&quot; transform=&quot;rotate(72.6 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;59.55&quot; ry=&quot;97&quot; transform=&quot;rotate(75.9 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;60.40&quot; ry=&quot;97&quot; transform=&quot;rotate(79.2 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;61.25&quot; ry=&quot;97&quot; transform=&quot;rotate(82.5 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;62.10&quot; ry=&quot;97&quot; transform=&quot;rotate(85.8 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;62.95&quot; ry=&quot;97&quot; transform=&quot;rotate(89.1 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;63.80&quot; ry=&quot;97&quot; transform=&quot;rotate(92.4 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;64.65&quot; ry=&quot;97&quot; transform=&quot;rotate(95.7 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;65.50&quot; ry=&quot;97&quot; transform=&quot;rotate(99.0 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;66.35&quot; ry=&quot;97&quot; transform=&quot;rotate(102.3 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;67.20&quot; ry=&quot;97&quot; transform=&quot;rotate(105.6 105 104)&quot;/&gt;&lt;ellipse cx=&quot;105&quot; cy=&quot;104&quot; rx=&quot;68.05&quot; ry=&quot;97&quot; transform=&quot;rotate(108.9 105 104)&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;cardfoot&quot;&gt;&lt;span&gt;银曜会员&lt;/span&gt;&lt;span&gt;Ag · 01&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;rows&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;span&gt;卡面&lt;/span&gt;&lt;b&gt;月岩银&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span&gt;会籍等级&lt;/span&gt;&lt;b&gt;银曜会员&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;span&gt;可用参观券&lt;/span&gt;&lt;b&gt;3 张&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;tile&quot;&gt;&lt;i&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4.5 12.5 10 18l10-12&quot;/&gt;&lt;/svg&gt;&lt;/i&gt;&lt;span&gt;&lt;b&gt;会员展厅已开放&lt;/b&gt;本季可提前看展，含周末夜场&lt;/span&gt;&lt;/div&gt;&lt;button class=&quot;action&quot; id=&quot;return&quot;&gt;&lt;svg width=&quot;19&quot; height=&quot;19&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 12h18m-6-6 6 6-6 6&quot;/&gt;&lt;/svg&gt;从左边缘右滑返回&lt;/button&gt;&lt;div id=&quot;edge&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;/div&gt;
+&lt;div class=&quot;foot&quot;&gt;本站独立演示&lt;button id=&quot;reset&quot;&gt;&lt;svg width=&quot;15&quot; height=&quot;15&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 10a8 8 0 1 1 1.7 7M4 4v6h6&quot;/&gt;&lt;/svg&gt;复位&lt;/button&gt;&lt;/div&gt;
+&lt;/main&gt;
+&lt;script&gt;
+&quot;use strict&quot;;
+const byId = id =&gt; document.getElementById(id);
+const home = byId(&quot;home&quot;), card = byId(&quot;card&quot;), enter = byId(&quot;enter&quot;);
+const veil = byId(&quot;veil&quot;), phone = byId(&quot;phone&quot;);
+const numbers = [byId(&quot;val0&quot;), byId(&quot;val1&quot;), byId(&quot;val2&quot;)];
+const report = (...values) =&gt; values.forEach((value, i) =&gt; {
+  if (numbers[i].textContent !== value) numbers[i].textContent = value;
+});
+const clamp = n =&gt; Math.min(1, Math.max(0, n));
+let progress = 0, goal = 0, sequence = 0, drag = null;
+function transition(to, instant = false) {
+  goal = to;
+  drag = null;
+  const run = ++sequence;
+  const from = progress;
+  const start = performance.now();
+  const duration = instant || matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;).matches ? 0 : timing(to);
+  function tick() {
+    if (run !== sequence) return;
+    const t = duration ? Math.min(1, (performance.now() - start) / duration) : 1;
+    if (t &gt;= 1) {
+      draw(to);
+      done(to);
+      return;
+    }
+    draw(from + (to - from) * curve(t, to));
+    if (document.hidden) setTimeout(tick, 16);
+    else requestAnimationFrame(tick);
+  }
+  tick();
+}
+function begin(e, pos) {
+  if (e.button !== 0 || drag || !e.isPrimary) return;
+  sequence++;
+  drag = {id:e.pointerId, pos, from:clamp(progress)};
+  try { e.currentTarget.setPointerCapture(e.pointerId); }
+  catch (error) { if (error.name !== &quot;NotFoundError&quot;) throw error; }
+}
+function move(e) {
+  if (drag &amp;&amp; drag.id === e.pointerId) dragTo(e, drag);
+}
+document.addEventListener(&quot;pointermove&quot;, move);
+document.addEventListener(&quot;pointerup&quot;, e =&gt; {
+  if (!drag || e.pointerId !== drag.id) return;
+  move(e);
+  transition(progress &gt;= .5 ? 1 : 0);
+});
+document.addEventListener(&quot;pointercancel&quot;, e =&gt; {
+  if (drag &amp;&amp; e.pointerId === drag.id) transition(goal);
+});
+window.addEventListener(&quot;blur&quot;, () =&gt; { if (drag) transition(goal); });
+window.addEventListener(&quot;resize&quot;, () =&gt; transition(goal, true));
+byId(&quot;reset&quot;).addEventListener(&quot;click&quot;, () =&gt; transition(0, true));
+const detail = byId(&quot;detail&quot;), back = byId(&quot;back&quot;);
+const timing = () =&gt; 340;
+const curve = t =&gt; 1 - Math.pow(1 - t, 3.5);
+function draw(n) {
+  progress = clamp(n);
+  const width = phone.clientWidth;
+  const dx = width * progress;
+  detail.style.transform = &quot;translate3d(&quot; + dx + &quot;px,0,0)&quot;;
+  home.style.transform = &quot;translate3d(&quot; + ((dx - width) * .3) + &quot;px,0,0)&quot;;
+  veil.style.opacity = String(.4 * (1 - progress));
+  report(Math.round(dx) + &quot;px&quot;, (dx * .3).toFixed(1) + &quot;px&quot;, Math.round(40 * (1 - progress)) + &quot;%&quot;);
+}
+function done(to) {
+  const atHome = Boolean(to);
+  const changed = home.inert === atHome;
+  home.inert = !atHome;
+  detail.inert = atHome;
+  detail.style.visibility = atHome ? &quot;hidden&quot; : &quot;visible&quot;;
+  if (changed &amp;&amp; document.activeElement !== byId(&quot;reset&quot;)) (atHome ? enter : back).focus({preventScroll:true});
+}
+function dragTo(e, source) {
+  draw(source.from + (e.clientX - source.pos) / phone.clientWidth);
+}
+function showCard() {
+  detail.style.visibility = &quot;visible&quot;;
+  transition(0);
+}
+detail.addEventListener(&quot;pointerdown&quot;, e =&gt; {
+  const x = e.clientX - detail.getBoundingClientRect().left;
+  if (x &gt;= 0 &amp;&amp; x &lt;= 44 &amp;&amp; !e.target.closest(&quot;button&quot;)) begin(e, e.clientX);
+});
+card.addEventListener(&quot;click&quot;, showCard);
+enter.addEventListener(&quot;click&quot;, showCard);
+back.addEventListener(&quot;click&quot;, () =&gt; transition(1));
+byId(&quot;return&quot;).addEventListener(&quot;click&quot;, () =&gt; transition(1));
+document.addEventListener(&quot;keydown&quot;, e =&gt; { if (e.key === &quot;Escape&quot; &amp;&amp; !goal) transition(1); });
+transition(0, true);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></body></html>

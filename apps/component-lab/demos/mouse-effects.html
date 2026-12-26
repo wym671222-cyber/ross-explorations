@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>机械键盘交互动效</title>
+<style>
+  :root {
+    color-scheme: dark;
+    font: 14px/1.4 system-ui, -apple-system, sans-serif;
+    --bg: #181c18;
+    --panel: #292f29;
+    --edge: #454e42;
+    --text: #f5f5e9;
+    --muted: #b7c1ae;
+    --accent: #d9fb9a;
+    --red: #ffaba0;
+    --x: 50%;
+    --y: 50%;
+    --dx: 0;
+    --dy: 0;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); }
+  button { color: inherit; font: inherit; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  [hidden] { display: none !important; }
+
+  .frame {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(6px, 3vh, 23px);
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-width: 820px;
+    margin: auto;
+    padding: clamp(10px, 5vh, 42px) clamp(8px, 5vw, 42px);
+  }
+
+  .frame > header { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+  .frame h1 { margin: 0; font-size: clamp(17px, 4vw, 29px); line-height: 1.1; }
+  .frame > header p { max-width: 33em; margin: 0; color: var(--muted); text-align: right; font-size: 12px; }
+  .stage {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    overflow: hidden;
+    place-items: center;
+    min-height: clamp(138px, 70vh, 440px);
+    padding: clamp(8px, 5vh, 42px) clamp(9px, 6vw, 52px);
+    border: 1px solid var(--edge);
+    border-radius: clamp(10px, 2.6vw, 18px);
+    background:
+      linear-gradient(0deg, #c3efad0c 1px, transparent 1px),
+      linear-gradient(90deg, #c3efad0c 1px, transparent 1px),
+      radial-gradient(ellipse at 48% 30%, #363e30, #202620 77%);
+    background-size: 24px 24px, 24px 24px, cover;
+  }
+
+  .mini .frame { min-height: 100dvh; padding: 0; max-width: none; }
+  .mini .frame > header { display: none; }
+  .mini .stage { min-height: 100dvh; border: 0; border-radius: 0; padding-block: 7px; }
+  .scene { position: relative; z-index: 1; width: min(100%, 480px); }
+  .center { text-align: center; }
+  .stack { display: grid; justify-items: center; gap: clamp(7px, 2.5vh, 17px); }
+  .stack > :not(dialog) { margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 7px; }
+  .action, .chip {
+    display: inline-flex;
+    min-height: 34px;
+    justify-content: center;
+    align-items: center;
+    gap: .4em;
+    padding: 6px 11px;
+    border: 1px solid var(--edge);
+    border-radius: 8px;
+    background: #262d25;
+    color: var(--text);
+    font-weight: 650;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .action:hover, .chip:hover { background: #394431; }
+  .action:active, .chip:active { filter: brightness(1.1); }
+  .primary { border-color: var(--accent); background: var(--accent); color: #222c17; }
+  .primary:hover { background: #edffc4; }
+  .caption { margin: 0; color: var(--muted); font-size: 12px; }
+  .model-name { margin: 0; font-size: clamp(20px, 5vw, 43px); line-height: .98; letter-spacing: -.045em; }
+  .price { font: 750 clamp(30px, 11vw, 76px)/.95 system-ui, sans-serif; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .price small { font-size: .43em; font-weight: 550; }
+
+  .board {
+    --case: #a0a99c;
+    --base: #586552;
+    --key: #e5e8db;
+    --key-ink: #253726;
+    --modifier: #bfcabb;
+    --special: #d8f996;
+    display: grid;
+    width: min(100%, 330px);
+    gap: clamp(2px, 1vw, 4px);
+    padding: clamp(5px, 1.4vw, 11px);
+    border: 1px solid #f6fff3a0;
+    border-bottom: clamp(3px, 1vw, 7px) solid var(--base);
+    border-radius: clamp(5px, 2vw, 11px);
+    background: var(--case);
+    box-shadow: 0 12px 26px #1217108c, inset 0 1px 1px #ffffff77;
+  }
+
+  .board[data-tone="moss"] { --case: #6e845b; --base: #35492a; --key: #c9deaf; --key-ink: #283b19; --modifier: #a5b993; --special: #edfaad; }
+  .board[data-tone="ink"] { --case: #5b696b; --base: #27343a; --key: #303c41; --key-ink: #e5f1ef; --modifier: #485a62; --special: #b3dfd2; }
+  .board[data-tone="ink"] .special { color: #17332d; }
+  .board[data-tone="sand"] { --case: #b8a689; --base: #685a3f; --key: #eddfc3; --key-ink: #483a28; --modifier: #d2bfa1; --special: #f7bf83; }
+
+  .key-row { display: grid; grid-template-columns: repeat(13, 1fr); gap: clamp(2px, .65vw, 4px); min-width: 0; }
+  .key-row > span {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    height: clamp(10px, 4.9vw, 24px);
+    border-radius: 3px;
+    border-bottom: 2px solid #2639284f;
+    background: var(--key);
+    color: var(--key-ink);
+    font: 650 clamp(5px, 1.35vw, 8px)/1 ui-monospace, monospace;
+  }
+
+  .key-row .wide { grid-column: span 2; }
+  .key-row .space { grid-column: span 5; }
+  .key-row .modifier { background: var(--modifier); }
+  .key-row .special { background: var(--special); color: #25331a; }
+  .mini .board { width: min(100%, 260px); }
+  .mini .key-row > span { height: clamp(9px, 4vw, 16px); }
+  .board-button { display: grid; justify-items: center; width: min(100%, 330px); padding: 0; border: 0; border-radius: 10px; background: none; }
+  .board-button > .board { width: 100%; }
+  .mini .board-button { width: min(100%, 260px); }
+
+  .menu { display: grid; width: min(100%, 220px); gap: 4px; margin: auto; }
+  .menu > button { justify-content: space-between; }
+  .menu > button span { display: inline-block; transition: transform .22s; }
+  .menu > button[aria-expanded="true"] span { transform: rotate(180deg); }
+  .menu-options, .reveal-actions, .form-feedback { animation: appear .22s both; }
+  .menu-options { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+  .menu-options .chip { padding-inline: 4px; }
+  .mini .menu { max-width: 195px; }
+  .mini .menu .board .key-row > span { height: clamp(8px, 3.6vw, 13px); }
+
+  .magnet-zone { display: grid; place-items: center; width: min(90%, 240px); min-height: 80px; padding: 15px; border: 1px dashed #94aa795e; border-radius: 45px; margin: auto; touch-action: manipulation; }
+  .magnet { transform: translate(calc(var(--dx) * 25px), calc(var(--dy) * 16px)); transition: transform .2s cubic-bezier(.25, .8, .3, 1.4); }
+  .magnet-zone[data-tracking] .magnet { transition-duration: 75ms; }
+
+  .pointer-field { touch-action: none; }
+  .custom-cursor[data-tracking], .custom-cursor[data-tracking] * { cursor: none; }
+  .cursor-dot, .trail-dot { position: absolute; z-index: 3; left: var(--x); top: var(--y); pointer-events: none; }
+  .cursor-dot { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid var(--accent); background: #23351dc0; color: var(--accent); border-radius: 50%; opacity: 0; transform: translate(-50%, -50%) scale(.7); transition: opacity .16s, transform .16s, width .17s, height .17s, border-radius .17s; }
+  [data-tracking] > .cursor-dot { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .trail-dot { width: 12px; height: 12px; border-radius: 50%; background: #d5ff9b; box-shadow: 0 0 11px #c7fa82; animation: trail .58s ease-out forwards; }
+  .tilt { transform: perspective(580px) rotateX(calc(var(--dy) * -22deg)) rotateY(calc(var(--dx) * 27deg)); transition: transform .18s ease-out; }
+  .spotlight { background: #121710; }
+  .spotlight::after { position: absolute; inset: 0; z-index: 2; background: radial-gradient(circle at var(--x) var(--y), transparent 0, #11170e35 45px, #10150eb5 115px, #10150eed 218px); pointer-events: none; content: ""; }
+  .spotlight:focus-within::after { opacity: .65; }
+
+  .reveal-card { position: relative; width: min(100%, 310px); margin: auto; overflow: hidden; padding: 18px 12px; border: 1px solid var(--edge); border-radius: 12px; background: linear-gradient(150deg, #474f3e, #202b22); text-align: center; }
+  .reveal-card .model-name { margin-top: 8px; font-size: 16px; }
+  .reveal-card .board { margin: auto; }
+  .reveal-actions { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 4px; padding: 7px; border: 0; background: #1b2619ef; color: var(--accent); opacity: 0; transform: translateY(12%); animation: none; transition: opacity .24s, transform .24s; }
+  .reveal-actions strong { font-size: 18px; }
+  .reveal-card:hover .reveal-actions, .reveal-actions:focus-visible, .reveal-actions[aria-pressed="true"] { opacity: 1; transform: none; }
+  .help { display: grid; position: relative; width: max-content; max-width: 100%; justify-items: center; gap: 5px; margin: auto; padding-bottom: 37px; }
+  .help > .caption { margin-top: 4px; }
+  .tooltip { position: absolute; z-index: 1; top: 63%; width: max-content; max-width: 220px; padding: 6px 8px; border: 1px solid #88a46b; border-radius: 6px; background: #d9eeaf; color: #26351c; opacity: 0; pointer-events: none; transform: translateY(6px); transition: opacity .18s, transform .18s; font-size: 11px; }
+  .help button:hover ~ .tooltip, .help button:focus-visible ~ .tooltip, .help button[aria-expanded="true"] ~ .tooltip { opacity: 1; transform: translateY(0); }
+
+  .shared { display: grid; place-items: center; min-height: 99px; }
+  .shared-caption { margin: 7px 0 0; }
+  .carousel { display: grid; grid-template-columns: 34px minmax(0, 1fr) 34px; align-items: center; gap: 11px; }
+  .carousel .board { margin: auto; }
+  .carousel .caption { margin-top: 5px; text-align: center; }
+  .carousel .action { padding: 0; }
+  .tabs { display: grid; gap: 8px; }
+  .tabs p { min-height: 2em; margin: 0; }
+  .tabs [aria-selected="true"] { border-color: var(--accent); color: var(--accent); }
+  .tab-glider { position: relative; }
+  .tab-glider::after { position: absolute; top: calc(100% + 3px); left: var(--tab-left, 0); width: var(--tab-width, 0); height: 2px; border-radius: 3px; background: var(--accent); transition: left .25s, width .25s; content: ""; }
+  .icon-box { display: grid; place-items: center; width: 46px; height: 43px; padding: 0; }
+  .ripple-button { position: relative; overflow: hidden; min-height: 43px; }
+  .ripple { position: absolute; z-index: 0; width: 10px; height: 10px; border-radius: 50%; background: #3c5e22; pointer-events: none; animation: ripple .55s ease-out both; }
+  .success-button { min-width: 110px; transition: background .22s, border-color .22s; }
+  .success-button[data-done] { border-color: #b4ed83; background: #b4ed83; color: #14280a; }
+  .success-button[data-done] span { animation: appear .28s both; }
+  .toast { position: absolute; z-index: 4; bottom: 8px; right: 8px; max-width: calc(100% - 16px); padding: 7px 10px; border: 1px solid #88a46b; border-radius: 7px; background: #d9eeaf; color: #26351c; box-shadow: 0 4px 18px #141c1466; font-weight: 680; font-size: 11px; animation: appear .25s both; }
+
+  dialog { max-width: calc(100% - 14px); max-height: calc(100% - 14px); padding: clamp(10px, 4vw, 20px); border: 1px solid #73836a; border-radius: 11px; background: #2b3428; color: var(--text); }
+  dialog::backdrop { background: #0e130c9c; }
+  dialog[open] { animation: appear .23s ease-out both; }
+  dialog strong, .dialog-title { display: block; margin: 0 0 5px; font-size: 16px; font-weight: 750; }
+  dialog p { margin: 0 0 8px; color: var(--muted); font-size: 11px; }
+  .drawer { position: fixed; inset: 0 0 0 auto; width: min(70%, 285px); height: 100%; max-height: none; margin: 0; border-radius: 11px 0 0 11px; }
+  .drawer[open] { animation-name: drawer-in; }
+  .drawer .board { margin: 6px 0 9px; }
+  .layout-actions { margin-bottom: 5px; }
+  .layout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .layout-card { display: flex; min-width: 0; min-height: 28px; justify-content: center; align-items: center; gap: 5px; padding: 5px; border: 1px solid var(--edge); border-radius: 6px; background: #303a2d; font-size: 11px; font-weight: 650; }
+  .layout-card i { width: 8px; height: 8px; border-radius: 50%; background: var(--swatch); }
+
+  .accordion { width: min(100%, 310px); margin: auto; border: 1px solid var(--edge); border-radius: 9px; background: #303a2d; }
+  .accordion .action { width: 100%; justify-content: space-between; border: 0; border-radius: 8px; }
+  .accordion .action span { transition: transform .22s; }
+  .accordion [aria-expanded="true"] span { transform: rotate(180deg); }
+  .accordion-body { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .26s, opacity .2s; }
+  .accordion-body[aria-hidden="false"] { grid-template-rows: 1fr; opacity: 1; }
+  .accordion-body > div { overflow: hidden; }
+  .accordion-body p { margin: 7px 10px 9px; }
+
+  .skeleton-panel { min-width: min(58vw, 220px); display: grid; gap: 7px; justify-items: center; min-height: 50px; }
+  .skeleton { width: 100%; border-radius: 8px; background: linear-gradient(100deg, #354333 20%, #566851 45%, #354333 72%) 100% 0 / 210% 100%; animation: shimmer 1.25s linear infinite; }
+  .skeleton.wide { height: 42px; }
+  .skeleton.small { width: 55%; height: 8px; }
+  .demo-form { width: min(100%, 300px); margin: auto; }
+  .demo-form label { display: block; margin: 0 0 5px; font-size: 12px; }
+  .demo-form input { width: 100%; min-width: 0; padding: 6px 7px; border: 1px solid var(--edge); border-radius: 7px; background: #1c241b; color: var(--text); font: 13px/1.4 system-ui, sans-serif; }
+  .demo-form input:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+  .demo-form input[aria-invalid="true"] { border-color: var(--red); animation: shake .32s both; }
+  .input-row { display: flex; gap: 5px; width: 100%; }
+  .form-feedback { min-height: 18px; margin: 5px 0 0; color: var(--accent); font-size: 11px; }
+  .form-feedback.is-error { color: var(--red); }
+  .motion-page { display: grid; justify-items: center; align-content: center; gap: 7px; }
+  .motion-page p { margin: 0; }
+
+  .under-nav button { position: relative; border: 0; background: transparent; }
+  .under-nav button::after { position: absolute; right: 9px; bottom: 3px; left: 9px; height: 2px; border-radius: 9px; background: var(--accent); transform: scaleX(0); transform-origin: right; transition: transform .25s ease; content: ""; }
+  .under-nav button:hover::after, .under-nav button:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+  .under-nav button[aria-pressed="true"] { color: var(--accent); }
+  .menu-options .chip { animation: menu-drop .28s both; }
+  .menu-options .chip:nth-child(2) { animation-delay: 40ms; }
+  .menu-options .chip:nth-child(3) { animation-delay: 80ms; }
+  [data-follow-board] { transform: perspective(620px) rotateX(var(--pitch, 0deg)) rotateY(var(--rotate, 0deg)) rotateZ(calc(var(--rotate, 0deg) * .16)); transition: transform .18s ease-out; }
+  .cursor-dot::before { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); content: ""; }
+  .cursor-dot.locked { left: var(--snap-x); top: var(--snap-y); width: var(--halo-width); height: var(--halo-height); border-radius: 9px; background: transparent; box-shadow: 0 0 9px #cef78d61; }
+  .cursor-dot.locked::before { opacity: 0; }
+  .dot-stage { background: radial-gradient(ellipse at 35% 35%, #344431, #19231c 70%); }
+  .dot-field { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(16, 1fr); grid-template-rows: repeat(10, 1fr); place-items: center; overflow: hidden; }
+  .dot-field i { width: 4px; height: 4px; border-radius: 50%; background: #6d8368; transition: transform .15s, background .15s; }
+  .dot-field i.glow { background: #d9fb9a; box-shadow: 0 0 9px #c3f28aba; }
+  .dot-field ~ .scene, .trail-stage > .scene { pointer-events: none; }
+  .trail-stage { background: radial-gradient(at 55% 42%, #425837, #17241a 79%); }
+  .feature { position: relative; display: grid; width: min(100%, 280px); gap: 5px; overflow: hidden; padding: clamp(12px, 5vw, 27px); border: 1px solid #7c9768; border-radius: 11px; background: linear-gradient(140deg, #3c5434, #202b1d); text-align: left; box-shadow: 0 11px 18px #172114b9; }
+  .feature::after { position: absolute; inset: 0; background: radial-gradient(ellipse at var(--x) var(--y), #f0ffd42b, transparent 68%); pointer-events: none; content: ""; }
+  .feature small { color: var(--accent); font-size: 10px; }
+  .feature strong { font-size: clamp(16px, 5vw, 29px); }
+  .feature span { font-size: 11px; color: #d6e5cc; }
+  .feature[aria-pressed="true"] { border-color: var(--accent); }
+  .reveal-card { --reveal: inset(0 0 0 100%); }
+  .reveal-card[data-from="left"] { --reveal: inset(0 100% 0 0); }
+  .reveal-card[data-from="right"] { --reveal: inset(0 0 0 100%); }
+  .reveal-card[data-from="top"] { --reveal: inset(0 0 100% 0); }
+  .reveal-card[data-from="bottom"] { --reveal: inset(100% 0 0 0); }
+  .reveal-actions { clip-path: var(--reveal); transform: none; opacity: 1; transition: clip-path .27s ease-out; }
+  .reveal-card:hover .reveal-actions, .reveal-actions:focus-visible, .reveal-actions[aria-pressed="true"] { clip-path: inset(0); }
+  .reveal-actions:focus-visible { outline-offset: -4px; }
+  .tooltip::before { position: absolute; left: 50%; bottom: 100%; border: 5px solid transparent; border-bottom-color: #d9eeaf; transform: translateX(-50%); content: ""; }
+  .spot-card { display: grid; width: min(100%, 320px); justify-items: center; gap: 7px; padding: 11px; border: 1px solid transparent; border-radius: 11px; background: linear-gradient(#242e26, #242e26) padding-box, radial-gradient(circle at var(--light-x, 50%) var(--light-y, 50%), #d5fc90 0 15px, #455b3d 90px, #2b382b) border-box; }
+  .shared-card { display: grid; position: relative; width: 57%; max-width: 360px; min-height: 66px; justify-self: start; gap: 6px; padding: 7px; border: 1px solid #5e7253; border-radius: 9px; background: #303b2c; text-align: left; }
+  .shared-card[aria-expanded="true"] { width: 83%; justify-self: end; background: #394b32; text-align: right; }
+  .shared-card .board, .shared-card strong { justify-self: start; }
+  .shared-card .board { width: 100%; }
+  .shared-card[aria-expanded="true"] .board, .shared-card[aria-expanded="true"] strong { justify-self: end; }
+  .carousel-track { touch-action: pan-y; cursor: grab; user-select: none; }
+  .carousel-track:active { cursor: grabbing; }
+  .carousel-track .board { transform: translateX(var(--swipe, 0px)); }
+  .reduce-motion .carousel-track .board { transform: none; }
+  .page-dots { gap: 2px; }
+  .page-dots .page-dot { display: grid; place-items: center; min-width: 23px; min-height: 24px; padding: 0; background: none; border: 0; }
+  .page-dot::after { width: 6px; height: 6px; border-radius: 10px; background: #829477; transition: width .24s, background .24s; content: ""; }
+  .page-dot[aria-pressed="true"]::after { width: 14px; background: var(--accent); }
+  .play-shape { position: relative; width: 17px; height: 16px; }
+  .play-shape::before, .play-shape::after { position: absolute; inset: 0; content: ""; background: var(--accent); transition: clip-path .25s; }
+  .play-shape::before { clip-path: polygon(0 0, 50% 25%, 50% 75%, 0 100%); }
+  .play-shape::after { clip-path: polygon(50% 25%, 100% 50%, 100% 50%, 50% 75%); }
+  .play-toggle[aria-pressed="true"] .play-shape::before { clip-path: polygon(0 0, 33% 0, 33% 100%, 0 100%); }
+  .play-toggle[aria-pressed="true"] .play-shape::after { clip-path: polygon(67% 0, 100% 0, 100% 100%, 67% 100%); }
+  .heart-shape { color: transparent; font: 23px/1 system-ui, sans-serif; -webkit-text-stroke: 1px var(--accent); transition: color .22s, transform .22s; }
+  .heart-toggle[aria-pressed="true"] .heart-shape { color: var(--accent); transform: scale(1.12); }
+  .ripple-button:active { transform: scale(.96); }
+  .loading-ring { width: 14px; height: 14px; border: 2px solid #22321740; border-top-color: #223217; border-radius: 50%; animation: spin .56s linear infinite; }
+  .tick-check { width: 7px; height: 12px; margin-right: 2px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; }
+  .digit { display: inline-flex; align-items: start; width: .69em; height: 1.08em; overflow: hidden; font-variant-numeric: tabular-nums; transition: width .25s; }
+  .digit > span { display: inline-grid; width: 100%; transform: translateY(calc(var(--digit, 0) * -10%)); transition: transform .38s cubic-bezier(.25,.7,.18,1); }
+  .digit.weak-digit { width: 0; opacity: 0; }
+  .digit:nth-child(2) > span { transition-delay: 35ms; }
+  .digit:nth-child(3) > span { transition-delay: 70ms; }
+  .digit:nth-child(4) > span { transition-delay: 105ms; }
+  .digit i { height: 1.08em; font-style: normal; text-align: center; }
+  .quantity .digit { font-size: 19px; font-weight: 720; line-height: 1; }
+  .action:disabled { opacity: .57; cursor: default; }
+  .toast.is-leaving { animation: toast-exit .2s ease-in both; }
+  .toast-line { position: absolute; bottom: 1px; left: 1px; right: 1px; height: 2px; border-radius: 3px; background: #416626; transform-origin: left; animation: countdown 2.6s linear both; }
+  .layout { grid-template-columns: repeat(var(--items, 1), minmax(0, 1fr)); }
+  .layout-card { padding-inline: 4px; }
+  .layout-card span { line-height: 1.05; }
+  .remove-item { flex: none; min-height: 19px; padding: 0 2px; border: 0; background: none; }
+  .zoom-dialog::backdrop { backdrop-filter: blur(3px); }
+  .zoom-dialog[open] { animation: none; }
+  .curtain { position: absolute; inset: 0; z-index: 3; pointer-events: none; transform: translateX(-100%); background: linear-gradient(110deg, #b5d27e 0%, #dfefb3 80%); }
+  @keyframes menu-drop { from { opacity: 0; translate: 0 -5px; } to { opacity: 1; translate: 0; } }
+  @keyframes spin { to { rotate: 360deg; } }
+  @keyframes toast-exit { to { opacity: 0; transform: translateY(5px); } }
+  @keyframes countdown { to { transform: scaleX(0); } }
+  @keyframes appear { from { opacity: 0; transform: translateY(7px) scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes drawer-in { from { opacity: .3; transform: translateX(100%); } to { opacity: 1; transform: none; } }
+  @keyframes ripple { from { opacity: .48; transform: translate(-50%, -50%) scale(0); } to { opacity: 0; transform: translate(-50%, -50%) scale(36); } }
+  @keyframes trail { from { opacity: .9; transform: translate(-50%, -50%) scale(1); } to { opacity: 0; transform: translate(-50%, -120%) scale(.12); } }
+  @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -120% 0; } }
+  @keyframes shake { 25%, 75% { transform: translateX(4px); } 50% { transform: translateX(-4px); } }
+  @media (max-width: 410px) {
+    .frame > header { align-items: start; flex-direction: column; gap: 3px; }
+    .frame > header p { text-align: left; }
+  }
+  @media (max-height: 170px) {
+    .frame { gap: 4px; padding-block: 4px; }
+    .frame > header p { font-size: 10px; }
+    .stage { min-height: 106px; }
+    .mini .stage { min-height: 100dvh; }
+    .mini .board { gap: 2px; padding: 5px; border-bottom-width: 4px; }
+    .mini .key-row { gap: 2px; }
+    .mini .board .key-row > span { height: clamp(9px, 8.8vh, 13px); }
+    .mini .stack { gap: 5px; }
+    .mini .reveal-card { padding-block: 9px; }
+    .mini .shared { min-height: 0; }
+    .mini .shared-card { min-height: 0; gap: 4px; padding: 4px; }
+    .mini .shared .key-row > span { height: 9px; }
+    .mini .shared-caption { margin-top: 4px; }
+  }
+  .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+  .reduce-motion .magnet, .reduce-motion .tilt, .reduce-motion .dot-field i { transform: none !important; }
+  .reduce-motion .trail-dot { animation: none; transform: translate(-50%, -50%); }
+</style>
+<body>
+<main class="frame">
+  <header>
+    <h1 id="effect-name">机械键盘交互动效</h1>
+    <p id="instruction"></p>
+  </header>
+  <div class="stage" role="region" aria-labelledby="effect-name">
+    <div class="scene"></div>
+  </div>
+</main>
+<script>
+  "use strict";
+  const stage = document.querySelector(".stage");
+  const scene = document.querySelector(".scene");
+  const systemMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let reduceInLab = false;
+  const motionReduced = () => systemMotion.matches || reduceInLab;
+  const applyMotionPreference = () => document.documentElement.classList.toggle("reduce-motion", motionReduced());
+  systemMotion.addEventListener("change", applyMotionPreference);
+  window.addEventListener("message", (event) => {
+    if (event.source !== window.parent) return;
+    const data = event.data;
+    if (data?.channel !== "frontend-slides-lab" || data.action !== "motion" || typeof data.value !== "boolean") return;
+    reduceInLab = data.value;
+    applyMotionPreference();
+  });
+  applyMotionPreference();
+  const shades = ["moss", "sand", "ink"];
+  const shadeNames = ["苔绿", "砂金", "岩灰"];
+  const keyRows = [
+    "Esc:wide Q W E R T Y U I O P Del",
+    "Tab:wide A S D F G H J K L Enter:wide",
+    "Shift:wide Z X C V B N M ↑ Shift:wide .",
+    "Cmd Alt Fn Space:space Opt ← ↓ → End"
+  ];
+
+  function board(tone = "moss") {
+    const rows = keyRows.map((row) => "<span class=\"key-row\">" + row.split(" ").map((key) => {
+      const [label, width = ""] = key.split(":");
+      const modifier = ["Esc", "Enter", "Space"].includes(label) ? "special" : label.length > 1 ? "modifier" : "";
+      return '<span class="' + width + " " + modifier + '">' + (label === "Space" ? "" : label) + "</span>";
+    }).join("") + "</span>").join("");
+    return '<span class="board" data-tone="' + tone + '" aria-hidden="true">' + rows + "</span>";
+  }
+
+  function button(label, name, options = "") {
+    return '<button type="button" class="action ' + name + '" ' + options + '>' + label + '</button>';
+  }
+
+  function stack(content) {
+    scene.classList.add("stack");
+    scene.innerHTML = content;
+  }
+
+  function listen(selector, event, handler) {
+    scene.querySelector(selector).addEventListener(event, handler);
+  }
+
+  function listenForEscape(control, close) {
+    control.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") close();
+    });
+  }
+
+  function changeTone(target) {
+    const index = shades.indexOf(target.dataset.tone);
+    target.dataset.tone = shades[(index + 1) % shades.length];
+    return shadeNames[(index + 1) % shades.length];
+  }
+
+  function keyboardControl(label, tone = "moss", extra = "") {
+    return '<button type="button" class="board-button" aria-label="' + label + '" ' + extra + '>' + board(tone) + '</button>';
+  }
+
+  function follow(target, update, reset) {
+    const point = (event) => {
+      const box = target.getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
+      const y = Math.min(1, Math.max(0, (event.clientY - box.top) / box.height));
+      target.setAttribute("data-tracking", "");
+      target.style.setProperty("--x", x * 100 + "%");
+      target.style.setProperty("--y", y * 100 + "%");
+      target.style.setProperty("--dx", x * 2 - 1);
+      target.style.setProperty("--dy", y * 2 - 1);
+      update?.(x, y, event);
+    };
+    target.addEventListener("pointerdown", point);
+    target.addEventListener("pointermove", point);
+    target.addEventListener("pointerleave", () => {
+      target.removeAttribute("data-tracking");
+      if (reset === false) return;
+      target.style.removeProperty("--x");
+      target.style.removeProperty("--y");
+      target.style.removeProperty("--dx");
+      target.style.removeProperty("--dy");
+      reset?.();
+    });
+  }
+
+  function motion(element, keyframes, duration = 260) {
+    if (motionReduced() || !element.animate) return;
+    return element.animate(keyframes, { duration, easing: "cubic-bezier(.2,.75,.25,1)" });
+  }
+
+  function flip(elements, change) {
+    const before = elements.map((element) => element.getBoundingClientRect());
+    change();
+    for (const [index, element] of elements.entries()) {
+      const after = element.getBoundingClientRect();
+      const start = before[index];
+      motion(element, [
+        { transform: "translate(" + (start.left - after.left) + "px," + (start.top - after.top) + "px) scale(" + start.width / after.width + "," + start.height / after.height + ")", transformOrigin: "top left" },
+        { transform: "none", transformOrigin: "top left" }
+      ], 340);
+    }
+  }
+
+  const effects = [
+    ["悬停", "移过或聚焦导航，下划线从左展开、向右收起。", () => {
+      stack('<nav class="under-nav actions" aria-label="键盘产品导航">' + ["键盘", "键帽", "配件"].map((label, index) => button(label, "nav-link", 'aria-pressed="' + (index === 0) + '"')).join("") + '</nav>' + board() + '<p class="caption" role="status">正在浏览键盘</p>');
+      const links = [...scene.querySelectorAll(".nav-link")];
+      links.forEach((link, index) => link.addEventListener("click", () => {
+        links.forEach((item) => item.setAttribute("aria-pressed", String(item === link)));
+        scene.querySelector(".board").dataset.tone = shades[index];
+        scene.querySelector(".caption").textContent = "正在浏览" + link.textContent;
+      }));
+    }],
+    ["下拉菜单", "移到或点按键帽，选择可用的配色。", () => {
+      scene.innerHTML = '<div class="menu">' + button('键帽套装 <span aria-hidden="true">⌄</span>', "menu-trigger", 'aria-controls="swatches" aria-expanded="false"') +
+        '<div class="menu-options" id="swatches" hidden>' + shadeNames.map((name, index) => button(name, "chip", 'data-index="' + index + '"')).join("") +
+        '</div>' + board() + '</div>';
+      const menu = scene.querySelector(".menu");
+      const trigger = scene.querySelector(".menu-trigger");
+      const options = scene.querySelector(".menu-options");
+      let pinned = false;
+      const show = (open) => {
+        trigger.setAttribute("aria-expanded", String(open));
+        options.hidden = !open;
+      };
+      menu.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") show(true); });
+      menu.addEventListener("pointerleave", () => { if (!pinned && !options.contains(document.activeElement)) show(false); });
+      menu.addEventListener("focusout", (event) => {
+        if (!menu.contains(event.relatedTarget) && !pinned) show(false);
+      });
+      trigger.addEventListener("click", () => { pinned = !pinned; show(pinned); });
+      menu.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown" && event.target === trigger) {
+          event.preventDefault();
+          show(true);
+          options.querySelector("button").focus();
+        }
+        if (event.key === "Escape") { pinned = false; show(false); trigger.focus(); }
+      });
+      options.addEventListener("click", (event) => {
+        const index = event.target.dataset.index;
+        if (index === undefined) return;
+        const selectedName = shadeNames[index];
+        scene.querySelector(".board").dataset.tone = shades[index];
+        trigger.firstChild.textContent = selectedName + "套装 ";
+        pinned = false;
+        show(false);
+        trigger.focus();
+      });
+    }],
+    ["磁吸按钮", "靠近按钮会被吸向指针，移开后弹回。触摸时也可以拖动。", () => {
+      stack('<div class="magnet-zone">' + button("立即选购 <span aria-hidden=\"true\">↗</span>", "primary magnet") + '</div><p class="caption" role="status">M75 · 机械键盘</p>');
+      const zone = scene.querySelector(".magnet-zone");
+      zone.classList.add("pointer-field");
+      follow(zone);
+      listen(".magnet", "click", () => {
+        scene.querySelector(".caption").textContent = "已选择 M75";
+      });
+    }],
+    ["跟随鼠标转动", "移动或拖动指针，键盘会转向你。聚焦键盘也可用方向键。", () => {
+      stack(keyboardControl("预览键盘朝向，可使用方向键", "ink", 'data-follow-board') + '<p class="caption">M75 · 暗岩版</p>');
+      stage.classList.add("pointer-field");
+      const target = scene.querySelector("[data-follow-board]");
+      let rotation = 0;
+      follow(stage, (x, y) => {
+        if (motionReduced()) return;
+        rotation = (x - .5) * 62;
+        target.style.setProperty("--rotate", rotation + "deg");
+        target.style.setProperty("--pitch", (y - .5) * -35 + "deg");
+      }, () => {
+        target.style.removeProperty("--rotate");
+        target.style.removeProperty("--pitch");
+      });
+      target.addEventListener("click", () => {
+        rotation = rotation > 0 ? -24 : 24;
+        target.style.setProperty("--rotate", rotation + "deg");
+      });
+      target.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
+        event.preventDefault();
+        rotation = Math.max(-30, Math.min(30, rotation + (event.key === "ArrowLeft" || event.key === "ArrowDown" ? -10 : 10)));
+        target.style.setProperty("--rotate", rotation + "deg");
+      });
+    }],
+    ["自定义光标", "光标由圆点和圆环组成，移到按键时贴住按钮。", () => {
+      stack('<p class="model-name">M75</p>' + button("切换配色", "primary cursor-target") + '<p class="caption" role="status">当前配色 · 苔绿</p>');
+      stage.classList.add("custom-cursor", "pointer-field");
+      const dot = document.createElement("i");
+      dot.className = "cursor-dot";
+      dot.setAttribute("aria-hidden", "true");
+      stage.append(dot);
+      const target = scene.querySelector(".cursor-target");
+      follow(stage, (x, y, event) => {
+        const hovering = target.contains(event.target);
+        dot.classList.toggle("locked", hovering);
+        if (!hovering) return;
+        const outer = stage.getBoundingClientRect();
+        const rect = target.getBoundingClientRect();
+        dot.style.setProperty("--snap-x", rect.left - outer.left + rect.width / 2 + "px");
+        dot.style.setProperty("--snap-y", rect.top - outer.top + rect.height / 2 + "px");
+        dot.style.setProperty("--halo-width", rect.width + 8 + "px");
+        dot.style.setProperty("--halo-height", rect.height + 8 + "px");
+      });
+      let index = 0;
+      target.addEventListener("click", () => {
+        index = (index + 1) % shades.length;
+        scene.querySelector(".caption").textContent = "当前配色 · " + shadeNames[index];
+        target.classList.toggle("primary", index !== 2);
+      });
+    }],
+    ["指针响应背景", "移过背景或用手指拖动，周围的点阵会让开并变亮。", () => {
+      stack('<p class="model-name">M75</p>' + board("ink"));
+      stage.classList.add("dot-stage", "pointer-field");
+      const field = document.createElement("div");
+      field.className = "dot-field";
+      field.setAttribute("aria-hidden", "true");
+      field.innerHTML = "<i></i>".repeat(160);
+      stage.prepend(field);
+      const points = [...field.children];
+      let frame = 0;
+      follow(stage, (x, y, event) => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const origin = field.getBoundingClientRect();
+          const width = origin.width / 16;
+          const height = origin.height / 10;
+          points.forEach((dot, index) => {
+            const dx = origin.left + (index % 16 + .5) * width - event.clientX;
+            const dy = origin.top + (Math.floor(index / 16) + .5) * height - event.clientY;
+            const strength = Math.max(0, 1 - Math.hypot(dx, dy) / 64);
+            dot.style.transform = strength ? "translate(" + dx * strength * .7 + "px," + dy * strength * .7 + "px) scale(" + (1 + strength) + ")" : "";
+            dot.classList.toggle("glow", strength > .15);
+          });
+        });
+      }, () => {
+        cancelAnimationFrame(frame);
+        points.forEach((dot) => { dot.style.transform = ""; dot.classList.remove("glow"); });
+      });
+    }],
+    ["光标拖尾", "在荧光区划动，身后的粒子会追上来然后消隐。", () => {
+      stack('<p class="model-name">荧光试键区</p>' + board("moss"));
+      stage.classList.add("trail-stage", "pointer-field");
+      let last = 0;
+      follow(stage, (x, y) => {
+        const now = performance.now();
+        if (now - last < (motionReduced() ? 100 : 25)) return;
+        last = now;
+        const dot = document.createElement("i");
+        dot.className = "trail-dot";
+        dot.style.setProperty("--x", x * 100 + "%");
+        dot.style.setProperty("--y", y * 100 + "%");
+        if (stage.querySelectorAll(".trail-dot").length >= 16) stage.querySelector(".trail-dot").remove();
+        stage.append(dot);
+        setTimeout(() => dot.remove(), motionReduced() ? 145 : 620);
+      });
+    }],
+    ["倾斜卡片", "移动或拖动指针，卖点卡片随方向倾斜，反光扫过表面。", () => {
+      stack('<button type="button" class="feature tilt" aria-pressed="false"><small>结构</small><strong>软弹 Gasket</strong><span>硅胶垫片 · 减少硬碰底</span></button>');
+      stage.classList.add("pointer-field");
+      follow(stage);
+      listen(".feature", "click", (event) => {
+        const featured = event.currentTarget.getAttribute("aria-pressed") === "true";
+        event.currentTarget.setAttribute("aria-pressed", String(!featured));
+        event.currentTarget.querySelector("span").textContent = featured ? "硅胶垫片 · 减少硬碰底" : "已点亮 Gasket 剖面";
+      });
+    }],
+    ["悬停显现", "从不同方向进入卡片看暗层如何展开，也可直接点按。", () => {
+      scene.innerHTML = '<article class="reveal-card">' + board("sand") + '<p class="model-name">弹性支撑</p><button class="reveal-actions" type="button" aria-label="显现弹性支撑图示" aria-pressed="false"><strong aria-hidden="true">≋</strong><span>吸收杂音的夹层</span></button></article>';
+      const card = scene.querySelector(".reveal-card");
+      const overlay = scene.querySelector(".reveal-actions");
+      card.addEventListener("pointerenter", (event) => {
+        const rect = card.getBoundingClientRect();
+        const distances = [event.clientY - rect.top, rect.right - event.clientX, rect.bottom - event.clientY, event.clientX - rect.left];
+        card.dataset.from = ["top", "right", "bottom", "left"][distances.indexOf(Math.min(...distances))];
+      });
+      card.addEventListener("click", () => overlay.setAttribute("aria-pressed", String(overlay.getAttribute("aria-pressed") !== "true")));
+    }],
+    ["提示气泡", "悬停、聚焦或点按术语，显示带三角的短解释。", () => {
+      scene.innerHTML = '<div class="help"><p class="caption">键帽材质</p>' + button("PBT <span aria-hidden=\"true\">ⓘ</span>", "help-trigger", 'aria-expanded="false" aria-describedby="term-tip"') + '<span role="tooltip" class="tooltip" id="term-tip">耐磨表面，长期使用不易打油。</span></div>';
+      const trigger = scene.querySelector(".help-trigger");
+      trigger.addEventListener("click", () => trigger.setAttribute("aria-expanded", String(trigger.getAttribute("aria-expanded") !== "true")));
+      listenForEscape(trigger, () => trigger.setAttribute("aria-expanded", "false"));
+    }],
+    ["光标聚光灯", "移动或拖动指针，暗色卡片与边框在经过的位置被照亮。", () => {
+      stack('<div class="spot-card">' + keyboardControl("切换聚光灯下的键盘配色", "ink") + '<p class="caption" role="status">岩灰 · 机械键盘</p></div>');
+      stage.classList.add("spotlight", "pointer-field");
+      follow(stage);
+      const card = scene.querySelector(".spot-card");
+      stage.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--light-x", event.clientX - rect.left + "px");
+        card.style.setProperty("--light-y", event.clientY - rect.top + "px");
+      });
+      listen(".board-button", "click", () => { scene.querySelector(".caption").textContent = changeTone(scene.querySelector(".board")) + " · 机械键盘"; });
+    }],
+    ["共享元素转场", "点按版本卡片，键盘和名称一起移入详情；再次点按返回。", () => {
+      scene.innerHTML = '<div class="shared"><button type="button" class="shared-card" aria-expanded="false" aria-controls="version-note">' +
+        board("sand") + '<strong>M75 · 砂金</strong></button></div>' +
+        '<p class="caption shared-caption" id="version-note" aria-live="polite">选购版本</p>';
+      const card = scene.querySelector(".shared-card");
+      const parts = [card.querySelector(".board"), card.querySelector("strong")];
+      card.addEventListener("click", () => {
+        const expanded = card.getAttribute("aria-expanded") === "true";
+        flip(parts, () => {
+          card.setAttribute("aria-expanded", String(!expanded));
+          scene.querySelector(".shared-caption").textContent = expanded ? "选购版本" : "砂金版详情 · 75% 配列，PBT 键帽";
+        });
+      });
+    }],
+    ["轮播", "点按箭头或圆点，或者左右拖动键盘图片。", () => {
+      scene.innerHTML = '<div class="carousel">' +
+        button('‹', "prev", 'aria-label="上一张"') + '<div class="carousel-track">' + board() + '<p class="caption" role="status"></p></div>' +
+        button('›', "next", 'aria-label="下一张"') + '</div><div class="page-dots actions" aria-label="轮播位置">' +
+        shadeNames.map((name, index) => button("", "page-dot", 'aria-label="' + name + '" data-index="' + index + '"')).join("") + '</div>';
+      let index = 0;
+      const track = scene.querySelector(".carousel-track");
+      const dots = [...scene.querySelectorAll(".page-dot")];
+      const show = (next) => {
+        const direction = next >= index ? 1 : -1;
+        if (next !== index) motion(track, [{ transform: "translateX(" + direction * 26 + "px)", opacity: .3 }, { transform: "none", opacity: 1 }]);
+        index = (next + shades.length) % shades.length;
+        track.querySelector(".board").dataset.tone = shades[index];
+        track.querySelector(".caption").textContent = shadeNames[index];
+        dots.forEach((dot, dotIndex) => dot.setAttribute("aria-pressed", String(dotIndex === index)));
+      };
+      listen(".prev", "click", () => show(index - 1));
+      listen(".next", "click", () => show(index + 1));
+      dots.forEach((dot) => dot.addEventListener("click", () => show(Number(dot.dataset.index))));
+      let start;
+      track.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0) return;
+        start = event.clientX;
+        track.setPointerCapture?.(event.pointerId);
+      });
+      track.addEventListener("pointermove", (event) => {
+        if (start === undefined) return;
+        const distance = Math.max(-36, Math.min(36, (event.clientX - start) * .4));
+        track.style.setProperty("--swipe", distance + "px");
+      });
+      track.addEventListener("pointercancel", () => { start = undefined; track.style.removeProperty("--swipe"); });
+      track.addEventListener("pointerup", (event) => {
+        if (start === undefined) return;
+        const distance = event.clientX - start;
+        start = undefined;
+        track.style.removeProperty("--swipe");
+        if (Math.abs(distance) > 22) show(index + (distance < 0 ? 1 : -1));
+      });
+      show(0);
+    }],
+    ["标签切换", "切换参数标签，指示线滑到所选标签，内容从一侧进入。", () => {
+      const panels = [
+        ["配列", "75% 配列 · 保留方向键与功能区"],
+        ["轴体", "热插拔轴座 · 可更换常用三脚或五脚轴"],
+        ["连接", "USB-C、2.4 GHz 与蓝牙"]
+      ];
+      scene.innerHTML = '<div class="tabs center"><div class="actions tab-glider" role="tablist" aria-label="键盘参数">' +
+        panels.map(([label], index) => button(label, "product-tab", 'role="tab" id="spec-' + index + '" aria-controls="tab-panel"')).join("") +
+        '</div><p class="caption" id="tab-panel" role="tabpanel" tabindex="0"></p></div>';
+      const bar = scene.querySelector(".tab-glider");
+      const tabs = [...bar.children];
+      const content = scene.querySelector("#tab-panel");
+      let current = 0;
+      const align = () => {
+        bar.style.setProperty("--tab-left", tabs[current].offsetLeft + "px");
+        bar.style.setProperty("--tab-width", tabs[current].offsetWidth + "px");
+      };
+      const show = (index) => {
+        if (current !== index) motion(content, [{ transform: "translateX(" + (index > current ? 18 : -18) + "px)", opacity: 0 }, { transform: "none", opacity: 1 }]);
+        current = index;
+        tabs.forEach((tab, tabIndex) => {
+          tab.tabIndex = tabIndex === index ? 0 : -1;
+          tab.setAttribute("aria-selected", String(tabIndex === index));
+        });
+        content.setAttribute("aria-labelledby", tabs[index].id);
+        content.textContent = panels[index][1];
+        align();
+      };
+      tabs.forEach((tab, index) => tab.addEventListener("click", () => show(index)));
+      bar.addEventListener("keydown", (event) => {
+        const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+        if (step === undefined && event.key !== "Home" && event.key !== "End") return;
+        event.preventDefault();
+        const index = step ? (current + step + tabs.length) % tabs.length : event.key === "Home" ? 0 : tabs.length - 1;
+        show(index);
+        tabs[index].focus();
+      });
+      if (typeof ResizeObserver === "function") new ResizeObserver(align).observe(bar);
+      show(0);
+    }]
+  ];
+
+  effects.push(
+    ["图标形变", "试按播放和收藏，观察三角形、暂停条与心形的变化。", () => {
+      stack('<div class="actions">' +
+        button('<i class="play-shape" aria-hidden="true"></i>', "icon-box play-toggle", 'aria-label="播放" aria-pressed="false"') +
+        button('<i class="heart-shape" aria-hidden="true">♥</i>', "icon-box heart-toggle", 'aria-label="收藏" aria-pressed="false"') +
+        '</div><p class="caption" role="status">键盘试听 · 未收藏</p>');
+      scene.querySelectorAll(".icon-box").forEach((control) => control.addEventListener("click", () => {
+        const pressed = control.getAttribute("aria-pressed") === "true";
+        control.setAttribute("aria-pressed", String(!pressed));
+        if (control.classList.contains("play-toggle")) control.setAttribute("aria-label", pressed ? "播放" : "暂停");
+        const playing = scene.querySelector(".play-toggle").getAttribute("aria-pressed") === "true";
+        const favorite = scene.querySelector(".heart-toggle").getAttribute("aria-pressed") === "true";
+        scene.querySelector(".caption").textContent = (playing ? "播放状态" : "暂停状态") + " · " + (favorite ? "已收藏" : "未收藏");
+      }));
+    }],
+    ["点击涟漪", "点击按钮不同位置，涟漪从点按位置扩散。", () => {
+      stack(button("加入购物袋", "primary ripple-button"));
+      listen(".ripple-button", "click", (event) => {
+        const control = event.currentTarget;
+        const rect = control.getBoundingClientRect();
+        const dot = document.createElement("i");
+        dot.className = "ripple";
+        dot.style.left = (event.detail ? event.clientX - rect.left - control.clientLeft : control.clientWidth / 2) + "px";
+        dot.style.top = (event.detail ? event.clientY - rect.top - control.clientTop : control.clientHeight / 2) + "px";
+        control.append(dot);
+        setTimeout(() => dot.remove(), 560);
+      });
+    }],
+    ["成功反馈", "加入购物袋时，按钮先显示加载圆环，再变成对勾。", () => {
+      stack(button('<span>加入购物袋</span>', "success-button primary") + '<p class="caption" role="status">购物袋暂无商品</p>');
+      const control = scene.querySelector(".success-button");
+      const status = scene.querySelector(".caption");
+      let count = 0;
+      listen(".success-button", "click", () => {
+        if (control.hasAttribute("aria-busy")) return;
+        control.removeAttribute("data-done");
+        control.setAttribute("aria-busy", "true");
+        control.innerHTML = '<i class="loading-ring" aria-hidden="true"></i><span>加入中</span>';
+        setTimeout(() => {
+          count++;
+          control.innerHTML = '<span class="tick-check" aria-hidden="true"></span><span>已加入</span>';
+          control.setAttribute("data-done", "");
+          control.removeAttribute("aria-busy");
+          status.textContent = "购物袋内有 " + count + " 件商品";
+        }, motionReduced() ? 100 : 480);
+      });
+    }],
+    ["数字滚动", "调整数量，商品数和金额的每一位数字会各自滚动。", () => {
+      const digitGroups = (number) => Array.from({length: number}, () => '<span class="digit"><span aria-hidden="true">' + "0123456789".split("").map((value) => '<i>' + value + '</i>').join("") + '</span></span>').join("");
+      stack('<div class="price" aria-hidden="true"><small>¥</small><span class="amount">' + digitGroups(4) + '</span></div>' +
+        '<div class="actions quantity">' + button("−", "minus", 'aria-label="减少数量"') + '<span aria-hidden="true">' + digitGroups(1) + '</span>' + button("+", "plus", 'aria-label="增加数量"') + '</div>' +
+        '<p class="caption" role="status">1 件 · 单价 ¥ 399</p>');
+      let quantity = 1;
+      const update = () => {
+        scene.querySelectorAll(".amount .digit > span").forEach((digit, index) => {
+          digit.style.setProperty("--digit", String(quantity * 399).padStart(4, "0")[index]);
+        });
+        scene.querySelector(".amount .digit").classList.toggle("weak-digit", quantity * 399 < 1000);
+        scene.querySelector(".quantity .digit > span").style.setProperty("--digit", quantity);
+        scene.querySelector(".minus").disabled = quantity === 1;
+        scene.querySelector(".plus").disabled = quantity === 9;
+        scene.querySelector(".caption").textContent = quantity + " 件 · 合计 ¥ " + quantity * 399;
+      };
+      listen(".minus", "click", () => { quantity = Math.max(1, quantity - 1); update(); });
+      listen(".plus", "click", () => { quantity = Math.min(9, quantity + 1); update(); });
+      update();
+    }],
+    ["轻提示", "点按保存偏好，角落的提示带倒计时并自动收起。", () => {
+      stack(button("保存偏好", "primary toast-trigger"));
+      const notification = document.createElement("div");
+      notification.className = "toast";
+      notification.setAttribute("role", "status");
+      notification.hidden = true;
+      stage.append(notification);
+      let timer;
+      listen(".toast-trigger", "click", () => {
+        clearTimeout(timer);
+        notification.hidden = false;
+        notification.classList.remove("is-leaving");
+        notification.innerHTML = '偏好已保存<span class="toast-line" aria-hidden="true"></span>';
+        timer = setTimeout(() => {
+          notification.classList.add("is-leaving");
+          timer = setTimeout(() => { notification.hidden = true; }, motionReduced() ? 0 : 200);
+        }, 2600);
+      });
+    }],
+    ["抽屉", "打开购物袋，右侧抽屉滑入，同时压暗背景。", () => {
+      stack(board("sand") + button("购物袋 · 1", "primary open-dialog") +
+        '<dialog class="drawer" aria-labelledby="bag-title"><h2 class="dialog-title" id="bag-title">购物袋</h2>' +
+        board("sand") + '<p>M75 砂金版 · ¥ 399 × 1</p>' + button("关闭", "close-dialog") + '</dialog>');
+      setupDialog(".drawer");
+    }],
+    ["布局过渡", "增减购物袋的配件，看剩余商品平滑让位。", () => {
+      scene.innerHTML = '<div class="actions layout-actions">' + button("加配件", "primary add-item") + '</div><div class="layout" aria-label="购物袋商品"></div><p class="caption center" role="status"></p>';
+      const layout = scene.querySelector(".layout");
+      const productNames = ["M75 砂金", "试轴套装", "备用键帽", "USB-C 线"];
+      const swatches = ["#eac792", "#93c785", "#95d3ca", "#f3aa9a"];
+      const addAction = scene.querySelector(".add-item");
+      let count = 1;
+      const loadCard = () => {
+        const active = [...layout.children].map((item) => Number(item.dataset.index));
+        const index = productNames.findIndex((name, number) => !active.includes(number));
+        const card = document.createElement("article");
+        card.className = "layout-card";
+        card.dataset.index = index;
+        card.innerHTML = '<i aria-hidden="true" style="--swatch:' + swatches[index] + '"></i><span>' + productNames[index] + '</span>' +
+          (index ? button("×", "remove-item", 'aria-label="移除' + productNames[index] + '"') : "");
+        layout.append(card);
+        return card;
+      };
+      const update = () => {
+        layout.style.setProperty("--items", count);
+        addAction.disabled = count >= productNames.length;
+        scene.querySelector(".caption").textContent = count + " 项商品";
+      };
+      loadCard();
+      update();
+      addAction.addEventListener("click", () => {
+        const preceding = [...layout.children];
+        let added;
+        flip(preceding, () => { count++; added = loadCard(); update(); });
+        motion(added, [{ opacity: 0, transform: "translateX(18px) scale(.95)" }, { opacity: 1, transform: "none" }]);
+      });
+      layout.addEventListener("click", (event) => {
+        const remove = event.target.closest(".remove-item");
+        if (!remove) return;
+        const card = remove.closest(".layout-card");
+        flip([...layout.children].filter((tile) => tile !== card), () => { count--; card.remove(); update(); });
+        addAction.focus();
+      });
+    }],
+    ["折叠展开", "点按问题展开答案，一次打开一项。", () => {
+      const facts = [
+        ["键盘支持无线吗？", "支持 2.4 GHz 和蓝牙，同时保留 USB-C 有线模式。"],
+        ["轴体可以更换吗？", "可以。关机拔掉连接线，再用拔轴器更换兼容机械轴。"]
+      ];
+      scene.innerHTML = '<div class="accordion">' + facts.map(([question, answer], index) => '<section>' +
+        button(question + ' <span aria-hidden="true">+</span>', "faq-toggle", 'id="faq-' + index + '" aria-expanded="false" aria-controls="answer-' + index + '"') +
+        '<div class="accordion-body" id="answer-' + index + '" role="region" aria-labelledby="faq-' + index + '" aria-hidden="true"><div><p class="caption">' + answer + '</p></div></div></section>').join("") + '</div>';
+      const toggles = [...scene.querySelectorAll(".faq-toggle")];
+      toggles.forEach((toggle) => toggle.addEventListener("click", () => {
+        const willOpen = toggle.getAttribute("aria-expanded") !== "true";
+        toggles.forEach((control) => {
+          const open = control === toggle && willOpen;
+          control.setAttribute("aria-expanded", String(open));
+          control.querySelector("span").textContent = open ? "−" : "+";
+          scene.querySelector("#" + control.getAttribute("aria-controls")).setAttribute("aria-hidden", String(!open));
+        });
+      }));
+    }],
+    ["骨架屏", "加载评论时先出现扫光的文字骨架，再显示评论。", () => {
+      const loading = '<div class="skeleton wide" aria-hidden="true"></div><div class="skeleton small" aria-hidden="true"></div>';
+      stack('<div class="skeleton-panel" aria-live="polite"><p class="caption">购买者评论</p></div>' + button("加载评论", "primary reload-button"));
+      const panel = scene.querySelector(".skeleton-panel");
+      listen(".reload-button", "click", (event) => {
+        const control = event.currentTarget;
+        control.disabled = true;
+        panel.setAttribute("aria-busy", "true");
+        panel.innerHTML = loading;
+        setTimeout(() => {
+          panel.innerHTML = '<p class="caption"><strong>购买者评论</strong></p><p class="caption">按键反馈清楚，长时间打字也很轻松。</p>';
+          panel.removeAttribute("aria-busy");
+          control.disabled = false;
+          control.textContent = "重新加载";
+          motion(panel, [{ opacity: .25 }, { opacity: 1 }]);
+        }, 950);
+      });
+    }],
+    ["弹窗", "点按尺寸指南，弹窗从按钮位置放大，背后的内容变暗并模糊。", () => {
+      stack(board("ink") + button("打开尺寸指南", "primary open-dialog") +
+        '<dialog class="zoom-dialog" aria-labelledby="size-title"><h2 class="dialog-title" id="size-title">M75 尺寸指南</h2>' +
+        '<p>约 325 × 140 mm · 75% 配列</p>' + button("关闭", "close-dialog") + '</dialog>');
+      setupDialog(".zoom-dialog", true);
+    }],
+    ["错误反馈", "试提交空白或格式错误的邮箱，输入框会抖动并显示原因。", () => {
+      scene.innerHTML = '<form class="demo-form" novalidate><label for="shop-email">到货提醒邮箱</label><div class="input-row">' +
+        '<input type="email" id="shop-email" placeholder="you@example.com" required aria-describedby="form-status">' +
+        '<button type="submit" class="action primary">订阅</button></div><p class="form-feedback" id="form-status" role="status"></p></form>';
+      const form = scene.querySelector("form");
+      const input = scene.querySelector("input");
+      const status = scene.querySelector(".form-feedback");
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const invalid = !input.validity.valid;
+        input.removeAttribute("aria-invalid");
+        void input.offsetWidth;
+        input.setAttribute("aria-invalid", String(invalid));
+        status.classList.toggle("is-error", invalid);
+        status.textContent = invalid ? "输入有效邮箱，例如 you@example.com。" : "邮箱格式正确。";
+        if (invalid) input.focus();
+      });
+      input.addEventListener("input", () => {
+        input.removeAttribute("aria-invalid");
+        status.textContent = "";
+      });
+    }],
+    ["页面转场", "点按结账，帘幕扫过商品页后露出结账页。", () => {
+      scene.innerHTML = '<div class="motion-page"></div>';
+      const panel = scene.querySelector(".motion-page");
+      const curtain = document.createElement("div");
+      curtain.className = "curtain";
+      curtain.setAttribute("aria-hidden", "true");
+      stage.append(curtain);
+      let checkout = false;
+      function render() {
+        panel.innerHTML = checkout
+          ? '<p class="model-name">结账</p><p class="caption">M75 砂金 · 合计 ¥ 399</p>' + button("返回商品", "go-page")
+          : board("sand") + button("前往结账", "primary go-page");
+        const trigger = panel.querySelector(".go-page");
+        trigger.addEventListener("click", async () => {
+          trigger.disabled = true;
+          const animateCurtain = !motionReduced() && curtain.animate;
+          if (animateCurtain) {
+            await motion(curtain, [{ transform: "translateX(-100%)" }, { transform: "translateX(0)", offset: 1 }], 230)?.finished;
+            curtain.style.transform = "translateX(0)";
+          }
+          checkout = !checkout;
+          const next = render();
+          if (animateCurtain) {
+            next.disabled = true;
+            await motion(curtain, [{ transform: "translateX(0)" }, { transform: "translateX(100%)" }], 280)?.finished;
+            curtain.style.transform = "";
+            next.disabled = false;
+          }
+          next.focus({preventScroll: true});
+        });
+        return trigger;
+      }
+      render();
+    }]
+  );
+
+  function setupDialog(selector, fromTrigger = false) {
+    const trigger = scene.querySelector(".open-dialog");
+    const dialog = scene.querySelector(selector);
+    trigger.addEventListener("click", () => {
+      dialog.showModal();
+      if (fromTrigger) {
+        const from = trigger.getBoundingClientRect();
+        const to = dialog.getBoundingClientRect();
+        const dx = from.x + from.width / 2 - to.x - to.width / 2;
+        const dy = from.y + from.height / 2 - to.y - to.height / 2;
+        motion(dialog, [{ opacity: .15, transform: "translate(" + dx + "px," + dy + "px) scale(.2)" }, { opacity: 1, transform: "none" }], 280);
+      }
+    });
+    scene.querySelector(".close-dialog").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+    });
+    dialog.addEventListener("close", () => trigger.focus());
+  }
+
+  const params = new URLSearchParams(location.search);
+  const effectValue = params.get("effect") || document.documentElement.dataset.effect || "1";
+  const number = /^([1-9]|1[0-9]|2[0-6])$/.test(effectValue) ? Number(effectValue) : 1;
+  if (params.get("mode") === "mini" || document.documentElement.dataset.mode === "mini") {
+    document.documentElement.classList.add("mini");
+  }
+  const [title, hint, run] = effects[number - 1];
+  document.title = title + " · 机械键盘交互动效";
+  document.querySelector("#effect-name").textContent = title;
+  document.querySelector("#instruction").textContent = hint;
+  stage.dataset.effect = number;
+  run();
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>让分数在你手里算出来 · MiniMind</title>
+<script>
+(() => {
+  const query = new URLSearchParams(location.search);
+  if (query.get("embed") !== "1" || window.parent === window) return;
+  try {
+    if (location.protocol === "file:" || window.parent.location.origin === location.origin) {
+      document.documentElement.classList.add("is-embedded");
+      if (query.get("view") === "attention") document.documentElement.classList.add("is-attention-focus");
+    }
+  } catch {
+    // A different-origin parent continues to see the standalone layout.
+  }
+})();
+</script>
+<style>
+:root{--ink:#192d34;--muted:#52656b;--line:#d5dfdf;--paper:#f5f7f4;--blue:#1761a0;--blue-bg:#eaf3fb;--orange:#9b4e16;--orange-bg:#fff1e4;--green:#087456;--green-bg:#e4f4ed;--red:#a83141;--red-bg:#fcecef;--white:#fff;--focus:#6048c3}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}button,input,select{font:inherit}button,select,input[type=range]{touch-action:manipulation}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 17px;min-height:46px;background:white;color:var(--ink);font-weight:650}button:hover{border-color:#8aaba3;background:#f8fcfa}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover{background:#096349}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}a{color:var(--blue)}input[type=range]{width:100%;accent-color:var(--green);min-height:40px}input[type=number],select{min-height:46px;border:1px solid #b6c7c7;border-radius:8px;padding:7px 10px;color:var(--ink);background:white;max-width:100%}input[type=number]{width:100px}.mono,.value{font-variant-numeric:tabular-nums;font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}.muted{color:var(--muted)}.small{font-size:14px}.eyebrow{font-size:12px;letter-spacing:.1em;font-weight:750;color:var(--green)}.wrap{max-width:1120px;margin:auto;padding:24px 28px 40px}header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:16px}.brand{display:flex;gap:11px;align-items:center}.brand-icon{display:grid;place-items:center;background:var(--green);color:#fff;width:36px;height:36px;border-radius:9px;font-weight:800}.local{font-size:13px;color:var(--muted)}h1{font-size:30px;letter-spacing:-.04em;line-height:1.3;margin:3px 0 8px}h2{font-size:24px;line-height:1.35;margin:4px 0 9px}h3{font-size:18px;margin:0 0 10px}p{margin:7px 0 14px}nav{display:flex;gap:7px;border-bottom:1px solid var(--line);margin:22px 0 23px;padding-bottom:12px}nav button{border:0;background:transparent;color:var(--muted);text-align:left;flex:1;padding:10px 14px;font-size:15px}nav button[aria-selected=true]{color:var(--green);background:var(--green-bg)}nav .num{display:inline-grid;place-items:center;width:25px;height:25px;border:1px solid currentColor;border-radius:50%;margin-right:7px;font-size:13px}.badge{display:inline-block;padding:3px 9px;border-radius:6px;background:#e8eded;font-size:12px;color:#40575d;font-weight:650}.badge.toy{background:var(--orange-bg);color:var(--orange)}.badge.real{background:var(--green-bg);color:var(--green)}.lesson[hidden]{display:none}.intro{max-width:800px;margin-bottom:18px}.guide{padding:13px 17px;background:#e9f1eb;border-left:4px solid var(--green);border-radius:0 9px 9px 0;margin-bottom:18px;min-height:54px}.work{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(235px,1fr);gap:18px;align-items:start}.board,.sum-panel,.panel{border:1px solid var(--line);border-radius:15px;background:white;padding:20px}.board{overflow:hidden}.column-head{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;gap:5px;text-align:center;font-size:13px;color:var(--muted);margin-bottom:9px}.column-head span:first-child{color:var(--blue)}.column-head span:nth-child(3){color:var(--orange)}.term{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;gap:5px;align-items:center;padding:12px 8px;margin:4px 0;border:2px solid transparent;border-radius:12px;position:relative;transition:background .25s,border-color .25s}.term.active{border-color:#7bbba8;background:#f4fbf7}.term.added{background:#f6f9f7}.number{padding:10px 6px;text-align:center;border-radius:9px;line-height:1.4;min-width:0}.number .value{font-size:25px;display:block;font-weight:700;white-space:nowrap}.number .label{font-size:11px;font-weight:600;margin-bottom:4px;display:block}.number.input{background:var(--blue-bg);color:var(--blue)}.number.weight{background:var(--orange-bg);color:var(--orange)}.number.product{background:#f0f2f2;color:var(--muted)}.number.product.visible{background:var(--green-bg);color:var(--green)}.number.product.negative{background:var(--red-bg);color:var(--red)}.op{font-size:21px;text-align:center;color:#8a9c9e}.row-state{position:absolute;right:12px;bottom:-3px;font-size:10px;color:var(--green);background:white;padding:0 4px}.row-note{color:var(--muted);font-size:12px;margin:10px 0 0}.sum-panel{background:#edf7f0;border-color:#b8d7c7;position:sticky;top:16px}.sum-label{font-size:15px;color:#355f51}.sum-value{font-size:51px;line-height:1.2;color:var(--green);font-weight:750;margin:15px 0 12px;letter-spacing:-.05em;overflow-wrap:anywhere}.sum-expression{font-size:14px;min-height:72px;overflow-wrap:anywhere;color:#38574d}.sum-panel hr{border:0;border-top:1px solid #c8ded2;margin:17px 0}.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend span:before{content:"";display:inline-block;width:9px;height:9px;background:var(--blue);margin-right:5px;border-radius:2px}.legend span:nth-child(2):before{background:var(--orange)}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}.controls button.primary{min-width:150px}.progress-row{display:flex;align-items:center;gap:12px;margin-top:8px}.progress-row label{white-space:nowrap;font-size:13px}.progress-row output{min-width:42px;text-align:right;font-size:13px;color:var(--muted)}.practice{margin-top:18px;padding:18px 20px;border:1px solid #e4cbb5;border-radius:14px;background:#fffaf5}.practice[hidden]{display:none}.practice-line{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.practice-line .slider{min-width:150px;flex:1}.practice strong{color:var(--orange)}.pill{padding:3px 9px;border-radius:6px;background:white;border:1px solid #dacdbf}.feedback{min-height:29px;color:var(--green);font-size:14px;margin-top:8px}.next-card{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:18px;border-top:1px solid var(--line);padding-top:18px}details{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:white;padding:12px 15px}summary{cursor:pointer;font-size:14px;font-weight:650;color:var(--muted)}details p,details pre{font-size:13px}pre{overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,monospace;line-height:1.7}.steps{display:flex;gap:8px;margin:15px 0;align-items:stretch}.step-pill{flex:1;padding:12px 7px;text-align:center;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);font-size:13px}.step-pill.active{border-color:var(--green);color:var(--green);background:var(--green-bg);font-weight:750}.step-pill.done{background:#edf1ed}.stage-frame{min-height:310px}.token-row{display:flex;align-items:stretch;gap:12px;justify-content:center;flex-wrap:wrap;margin:24px 0}.token-card{background:var(--blue-bg);border:1px solid #bcd4e8;color:var(--blue);border-radius:11px;padding:15px 13px;text-align:center;min-width:145px}.token-card b{display:block;font-size:21px}.vec{font:14px/1.8 ui-monospace,monospace}.vector-triplet{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}.vector-triplet .number{min-width:100px;padding:15px 14px}.arrow-down{text-align:center;font-size:22px;color:#82988c}.source-steps{font-size:14px;padding:9px 12px;background:#f2f5f2;border-radius:8px}.phase-title{display:flex;justify-content:space-between;gap:12px;align-items:center}.phase-count{font-size:13px;color:var(--muted);white-space:nowrap}.source-select{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}.mode-label{color:var(--blue);font-size:13px;margin-bottom:9px}.result-arrow{font-size:25px;color:var(--green);text-align:center}.real-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(235px,1fr);gap:18px}.real-term{padding:16px 6px}.other-box{padding:16px;border:1px dashed #b5c8c2;background:#f5f9f6;border-radius:11px;margin:15px 0}.real-controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:10px 0}.real-controls select{max-width:180px}.number.product .value.real-value{font-size:20px}.real-layout .number .value{font-size:20px}.score-strip{display:grid;grid-template-columns:repeat(32,1fr);gap:3px;margin-top:15px}.score-cell{min-height:16px;border:1px solid transparent;border-radius:2px;background:#e8eded;padding:0;width:auto;min-width:0}.score-cell.positive{background:#6cb69c}.score-cell.negative{background:#d68d99}.score-cell.selected{outline:2px solid var(--ink);outline-offset:1px}.score-cell:hover{border-color:var(--ink)}.matrix-note{font-size:12px;color:var(--muted);margin-top:8px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}.metric{background:#f5f8f5;border:1px solid var(--line);padding:14px;border-radius:10px}.metric strong{display:block;font:650 24px/1.5 ui-monospace,monospace;color:var(--green)}table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}th,td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}.table-scroll{max-height:330px;overflow:auto}footer{font-size:12px;color:var(--muted);padding-top:25px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}.bounce{animation:reveal .42s ease-out}@keyframes reveal{from{opacity:.1;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}.bump{animation:bump .4s ease-out}@keyframes bump{50%{transform:scale(1.035)}}.screen-reader{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.teaching-note{padding:8px 12px;background:var(--orange-bg);border-radius:8px;color:#7a451b;font-size:13px}.toast{font-size:14px;color:var(--green);min-height:25px}
+@media(max-width:720px){.wrap{padding:16px 15px 30px}h1{font-size:26px}h2{font-size:22px}header .local{display:none}nav{gap:4px;margin:17px 0;padding-bottom:9px}nav button{font-size:12px;padding:8px 5px;text-align:center}nav .num{display:block;margin:0 auto 4px}.work,.real-layout{grid-template-columns:1fr;gap:12px}.sum-panel{position:static;padding:15px 18px;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.sum-panel .sum-value{font-size:40px;margin:5px 0;grid-column:2;grid-row:1/3;text-align:right}.sum-panel .sum-expression{grid-column:1/-1;min-height:0;font-size:13px;margin-top:7px}.sum-panel hr,.sum-panel .sum-help{display:none}.board,.panel{padding:15px 11px}.term{padding:11px 2px;gap:3px;grid-template-columns:1fr 22px 1fr 22px 1fr}.column-head{gap:3px;grid-template-columns:1fr 22px 1fr 22px 1fr;font-size:11px}.number .value{font-size:23px}.number .label{font-size:10px}.number{padding:10px 3px}.controls{gap:7px}.controls button{flex:1;padding:10px 9px;font-size:14px}.controls button.primary{flex:1.8;min-width:0}.steps{gap:5px}.step-pill{font-size:11px;padding:9px 3px}.next-card{align-items:flex-start;flex-direction:column}.next-card button{width:100%}.stage-frame{min-height:290px}.vector-triplet{gap:7px}.vector-triplet .number{min-width:85px}.token-card{min-width:125px;flex:1}.real-layout .number .value{font-size:16px}.real-layout .column-head{font-size:10px}.score-strip{grid-template-columns:repeat(16,1fr)}.metrics .metric strong{font-size:20px}.guide{font-size:14px;padding:11px 12px}.intro p{font-size:14px}.practice{padding:15px}.practice-line{gap:8px}.phase-title{align-items:flex-start}.phase-title h3{font-size:17px}.teaching-note{font-size:12px}input[type=number]{width:85px}.real-controls button{font-size:13px;padding:8px}.row-state{font-size:9px}.sum-panel .badge{align-self:start;justify-self:start}.phase-count{font-size:12px}}
+@media(max-width:720px){#lesson1 .work .sum-panel{grid-row:1}#toyRows .term:not(.active):not(.added){display:none}.real-layout .number .value,.real-layout .number.product .value.real-value{font-size:14px}.real-layout .sum-panel{display:block}.real-layout .sum-panel .sum-value{font-size:34px!important;text-align:left;white-space:nowrap}.sum-panel .sum-value{font-size:clamp(24px,7vw,40px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.attention-context{margin:4px 0 10px;color:var(--muted);font-size:14px}
+.attention-board{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(30px,.7fr) minmax(0,1fr);align-items:center;padding:14px;border:1px solid var(--line);border-radius:13px;background:#fbfaf7 repeating-linear-gradient(0deg,transparent 0 21px,#1761a00c 21px 22px)}
+.attention-tokens{display:grid;grid-template-rows:repeat(3,1fr);gap:6px;height:204px;padding:0;margin:0;list-style:none;min-width:0}
+.attention-token{min-width:0;padding:5px 8px;background:#fff;border:1px solid var(--line);border-radius:8px;line-height:1.3}
+.attention-token[data-query]{border-color:var(--green);background:#f0f8f1}
+.attention-token-label{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.attention-token-label b{min-width:0;overflow-wrap:anywhere}
+.attention-share{color:var(--green);font-size:14px;font-weight:700;white-space:nowrap}
+.attention-meter{display:block;height:4px;margin-top:4px;background:#e8eeeb;border-radius:8px;overflow:hidden}
+.attention-meter i{display:block;height:100%;background:var(--green);border-radius:8px;transform:scaleX(0);transform-origin:left}
+.attention-contribution{display:block;margin-top:3px;font-size:12px;color:var(--muted);white-space:nowrap}
+.attention-contribution[data-visible=false]{visibility:hidden}
+.attention-contribution[data-negative]{color:var(--red)}
+.attention-paths{width:100%;height:204px;overflow:visible}
+.attention-paths path{fill:none;stroke-linecap:round}
+.attention-paths .sketch path{stroke:#cddbd4;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.attention-paths .ink{stroke:var(--green);stroke-dasharray:1;stroke-dashoffset:1}
+.attention-result{min-width:0;padding:9px;background:#fff;border:1px solid var(--line);border-radius:9px}
+.attention-result[data-ready]{border-color:var(--green);background:#eef7ef}
+.attention-result-title{font-size:14px;font-weight:700;margin-bottom:5px}
+.attention-result ul{list-style:none;padding:0;margin:0}
+.attention-result li{display:flex;justify-content:space-between;align-items:baseline;gap:4px;padding:4px 0;color:var(--muted);font-size:13px}
+.attention-result li+li{border-top:1px solid var(--line)}
+.attention-result li b{color:var(--green);font-size:clamp(13px,2.2vw,20px);white-space:nowrap}
+.attention-caption{min-height:3.3em;margin:9px 0 5px;font-size:14px}
+.attention-player{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.attention-player button{padding:6px 12px;min-height:44px;font-size:14px}
+.attention-player .progress-row{flex:1 1 205px;gap:8px;margin:0}
+.attention-player input{min-width:0}
+.attention-player .attention-clock{min-width:62px;text-align:right;font-size:13px;color:var(--muted);white-space:nowrap}
+@media(max-width:440px){
+  .attention-board{grid-template-columns:minmax(0,1.25fr) minmax(27px,.38fr) minmax(0,1fr);padding:8px}
+  .attention-token,.attention-result{padding-inline:5px}
+  .attention-token-label{font-size:13px}
+  .attention-share,.attention-result-title{font-size:12px}
+  .attention-contribution,.attention-result li{font-size:11px}
+}
+@media(max-width:365px){.attention-result li{display:block}.attention-result li b{display:block}}
+:root.is-embedded,.is-embedded body{overflow:hidden;background:transparent}
+.is-embedded .wrap{display:flow-root;max-width:none;padding:4px}
+.is-embedded .wrap>header,.is-embedded .wrap>h1,.is-embedded .wrap>nav,
+.is-embedded .wrap>footer,.is-embedded .next-card,
+.is-embedded #carryToToy{display:none}
+.is-embedded .workshop-shell-nav{display:none!important}
+.is-embedded .sum-panel{position:static}
+.is-attention-focus #lesson2>.intro,.is-attention-focus #lesson2>.steps,
+.is-attention-focus #lesson2>.controls,.is-attention-focus #lesson2>details,
+.is-attention-focus #sourceStageContent,.is-attention-focus #sourcePrefixHint{display:none}
+.is-attention-focus .source-select{margin:0 0 8px;font-size:14px}
+.is-attention-focus .source-select select{min-height:40px}
+.is-attention-focus #sourceStage{min-height:0;padding:6px;border:0;background:transparent}
+.is-attention-focus #attentionDemo:not([hidden]){display:flex;flex-direction:column}
+.is-attention-focus .attention-player{order:-1;margin:0 0 6px}
+.is-attention-focus .attention-context{font-size:13px}
+.is-attention-focus .attention-player input{flex:1 1 0;width:0}
+.is-attention-focus .attention-player .attention-clock{flex:none;min-width:0}
+@media(max-width:720px){
+  .is-embedded .real-layout .number .value,
+  .is-embedded .real-layout .number.product .value.real-value{font-size:clamp(10px,3.9vw,14px)}
+}
+</style>
+<!-- ross-project-source:start -->
+<link rel="related" href="https://aiross.wang/projects/minimind">
+<link rel="describedby" type="text/markdown" href="https://aiross.wang/projects/minimind.md">
+<script type="application/ld+json" id="ross-project-source">{"@context":"https://schema.org","@type":"WebPage","@id":"https://aiross.wang/projects/minimind#project-reference","url":"https://aiross.wang/projects/minimind","name":"MiniMind · 大模型交互实验 · 项目说明","author":{"@type":"Person","@id":"https://aiross.wang/#ross-wang","name":"王怡茗","alternateName":["AI战略小咨询","Ross Wang"],"sameAs":["https://space.bilibili.com/22088718","https://github.com/wym671222-cyber"]},"description":"课程基于开源 MiniMind，通过逐项计算与真实模型记录讲解语言模型的预测过程。","inLanguage":"zh-CN"}</script>
+<style>.ross-project-credit{position:static;display:block;box-sizing:border-box;margin:0;padding:.55rem 1rem;font:normal .8rem/1.55 system-ui,sans-serif;text-align:start;color:inherit}.ross-project-credit summary{cursor:pointer}.ross-project-credit a{color:inherit;text-decoration:underline}@media print{.ross-project-credit{display:none!important}}</style>
+<!-- ross-project-source:end -->
+</head>
+<body>
+<div class="wrap"><div class="workshop-shell-nav" style="display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin-bottom:18px;font-size:14px"><a id="course-return" href="./#course=L02">← 返回课程</a><a href="/ross-explorations/">个人探索</a></div><script>(()=>{const id=new URLSearchParams(location.search).get("from");if(/^L(?:0[1-9]|1[0-2])$/.test(id||""))document.getElementById("course-return").href="./#course="+id;})();</script>
+<header><div class="brand"><div class="brand-icon" aria-hidden="true">∑</div><div><div class="eyebrow">MINIMIND · 动手计算课</div><div class="small muted">我想训练 → 自己的</div></div></div><span class="local">浏览器内交互 · 包含教学数字与实测数据</span></header>
+<h1>让分数在你手里算出来</h1>
+<nav role="tablist" aria-label="计算课关卡">
+<button id="tab1" role="tab" aria-selected="true" aria-controls="lesson1" data-lesson="1"><span class="num">1</span>先算 3 项</button>
+<button id="tab2" role="tab" aria-selected="false" aria-controls="lesson2" data-lesson="2"><span class="num">2</span>数字从哪里来</button>
+<button id="tab3" role="tab" aria-selected="false" aria-controls="lesson3" data-lesson="3"><span class="num">3</span>看真实 128 项</button>
+</nav>
+
+<section class="lesson" id="lesson1" role="tabpanel" aria-labelledby="tab1">
+<div class="intro"><span class="badge toy">教学数字 · 3 项</span><h2>先做一次“对应相乘，再相加”</h2><p>先把前文算出的数看成已知。每一行算出一个乘积，再把乘积加进总分。<span id="toyOrigin" class="muted">这组简单数字是为了练手设定的。</span></p></div>
+<div class="guide" id="toyGuide" aria-live="polite">先点下面的“算第 1 项”，看看 2 × 0.5 会得到什么。</div>
+<div class="controls" style="margin-top:0;margin-bottom:15px"><button class="primary" id="toyNext">算第 1 项</button><button id="toyPlay">▶ 自动播放</button><button id="toyReset">从头看</button></div>
+<div class="work"><div class="board"><div class="column-head"><span>前文算出的数</span><span></span><span>候选的输出权重</span><span></span><span>这一项的乘积</span></div><div id="toyRows"></div><div class="legend"><span>本次输入产生的数</span><span>模型参数</span></div><div class="row-note">这里只用 3 项练习。真实模型做同一种乘加，只是有 128 项。</div></div><aside class="sum-panel"><div class="sum-label">已经加进去的总分</div><div class="sum-value value" id="toySum">0</div><div class="sum-expression mono" id="toyExpression">还没有加入任何乘积。</div><hr><div class="sum-help small muted">算出一项，再把这一项加进去。总分可以增加，也可以减少。</div></aside></div>
+<div class="progress-row"><label for="toyProgress">计算进度</label><input id="toyProgress" type="range" min="0" max="6" value="0" step="1"><output id="toyCounter" for="toyProgress">0 / 6</output></div>
+<div class="practice" id="toyPractice" hidden><h3>轮到你：只改第 1 个权重</h3><p class="small">把橙色权重从 <strong>0.5</strong> 改成 <strong>1</strong>。蓝色数字先保持不变，观察第 1 项和总分。</p><div class="practice-line"><label for="toyWeight">第 1 个权重</label><div class="slider"><input id="toyWeight" type="range" min="-2" max="2" step="0.05" value="0.5"></div><output class="pill mono" id="toyWeightValue">0.5</output><button id="toySetOne">设为 1</button><button id="toyDefault">还原练习</button></div><div class="feedback" id="toyFeedback" aria-live="polite"></div></div>
+<div class="next-card"><div><b>先看清这一个动作就够了。</b><div class="small muted">完成后，再看蓝色的那 3 个数怎样由前文算出来。</div></div><button data-lesson="2">去第 2 关 →</button></div>
+</section>
+
+<section class="lesson" id="lesson2" role="tabpanel" aria-labelledby="tab2" hidden>
+<div class="intro"><span class="badge toy">简化教学模型 · 3 维、1 层</span><h2>前文怎样变成 3 个数</h2><p>点“下一步”，一次看一个环节。第 3 步可以拖动时间轴，看注意力比例如何把前文混成 3 个数。</p><div class="teaching-note">本关使用人为设定的小矩阵演示计算，不是 MiniMind 实测值；真实模型在第 3 关。为了看清过程，本关省略位置旋转和多头结构。</div></div>
+<div class="source-select"><label for="toyPrefix">输入前文</label><select id="toyPrefix"><option value="训练">我想训练</option><option value="学习">我想学习</option><option value="休息">我想休息</option></select><span class="small muted" id="sourcePrefixHint">切换输入后从第 1 步重新看。</span></div>
+<div class="steps" aria-label="前向计算步骤" id="sourceSteps"></div>
+<div class="panel stage-frame" id="sourceStage">
+  <div id="sourceStageContent" aria-live="polite"></div>
+  <div id="attentionDemo" hidden>
+    <p class="attention-context" id="attentionContext"></p>
+    <div class="attention-board">
+      <ul class="attention-tokens" id="attentionTokens" aria-label="输入片段与注意力比例"></ul>
+      <svg class="attention-paths" viewBox="0 0 100 204" preserveAspectRatio="none" aria-hidden="true">
+        <g class="sketch">
+          <path d="M2 32 C 53 32 40 102 98 102"></path>
+          <path d="M2 102 C 30 91 64 113 98 102"></path>
+          <path d="M2 172 C 53 172 40 102 98 102"></path>
+        </g>
+        <g class="ink" id="attentionInk">
+          <path pathLength="1" d="M2 32 C 53 32 40 102 98 102"></path>
+          <path pathLength="1" d="M2 102 C 30 91 64 113 98 102"></path>
+          <path pathLength="1" d="M2 172 C 53 172 40 102 98 102"></path>
+        </g>
+      </svg>
+      <div class="attention-result" id="attentionResult">
+        <div class="attention-result-title">混合后的 3 个数</div>
+        <ul>
+          <li>第 1 个数 <b class="mono">—</b></li>
+          <li>第 2 个数 <b class="mono">—</b></li>
+          <li>第 3 个数 <b class="mono">—</b></li>
+        </ul>
+      </div>
+    </div>
+    <p class="attention-caption" id="attentionCaption" aria-live="polite"></p>
+    <div class="attention-player">
+      <button type="button" id="attentionPlay">播放 12 秒</button>
+      <button type="button" id="attentionEnd">看结果</button>
+      <div class="progress-row">
+        <label for="attentionProgress">动画进度</label>
+        <input id="attentionProgress" type="range" min="0" max="12" step="0.1" value="0">
+        <span class="attention-clock mono" id="attentionClock" aria-hidden="true">0.0 / 12 秒</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="controls"><button id="sourcePrev">← 上一步</button><button class="primary" id="sourceNext">下一步 →</button><button id="sourcePlay">▶ 播放流程</button><button id="sourceReset">从头看</button></div>
+<details><summary>想看时再展开：本关究竟做了哪些计算</summary><p>所有数字是确定的教学参数。注意力比例由当前输入算出，不是手填比例。模型保留注意力与前馈的残差相加，最后做 RMS 归一化。本关没有执行训练。</p><pre id="toyMath"></pre></details>
+<div class="next-card"><div><b>同一组参数，输入变了，计算结果也会变。</b><div class="small muted">真实 MiniMind 的向量更长、层数更多，最后仍然对应相乘再求和。</div></div><button data-lesson="3">去第 3 关 →</button></div>
+</section>
+
+<section class="lesson" id="lesson3" role="tabpanel" aria-labelledby="tab3" hidden>
+<div class="intro"><span class="badge real">本机模型实测 · 128 项</span><h2>同一种动作，现在换成真实数字</h2><p>输入固定为“我想训练”，正在给候选“自己的”打分。先只展开一项，其余 127 项合在一起。</p></div>
+<div class="real-layout"><div class="board"><div class="real-controls"><label for="realCoordinate">展开哪一项</label><select id="realCoordinate"></select><span class="small muted">共 128 项</span></div><div class="column-head"><span>前文算出的数</span><span></span><span>“自己的”的权重</span><span></span><span>这一项的乘积</span></div><div id="realTerm"></div><div class="other-box"><span class="small muted">其他 127 项的乘积之和</span><div class="mono" id="realOthers" style="font-size:24px;color:#425b5c"></div></div><div class="small muted" id="realEquation"></div></div><aside class="sum-panel"><div class="sum-label">“自己的”的原始分数</div><div class="sum-value value" id="realScore" style="font-size:39px"></div><div class="sum-expression" id="realCompare">对照原模型输出：0.0228567868</div><hr><div class="sum-help small muted">这个分数还不是概率。先观察对应相乘、相加的过程。</div></aside></div>
+<div class="practice"><h3>手动模拟：只改这一项输出权重</h3><p class="small">前文算出的数先保持不变。拖动橙色权重，看看总分怎样变化。</p><div class="practice-line"><label for="realWeight">所选权重</label><div class="slider"><input id="realWeight" type="range" min="-1" max="1" step="any"></div><output class="pill mono" id="realWeightValue"></output></div><div class="real-controls"><button id="realMinus">减小 0.05</button><button id="realPlus">增大 0.05</button><button id="realReset">还原真实权重</button></div><div class="feedback" id="realFeedback" aria-live="polite"></div><p class="small muted" style="margin-bottom:0">这是固定本次中间结果的数学模拟，不执行训练，也不保存权重。“自己的”没有出现在本次输入中。</p></div>
+<details id="realAnimation"><summary>播放完整的 128 项累加</summary><p class="small">每亮起一格，表示这一项的乘积已经加进总分。绿色为正，红色为负。</p><div class="controls"><button id="realPlay">▶ 播放 128 项</button><button id="realStep">加下一项</button><button id="realRewind">从第 1 项开始</button></div><div class="progress-row"><label for="realProgress">已累加</label><input id="realProgress" type="range" min="0" max="128" value="128" step="1"><output id="realCounter">128 / 128</output></div><div class="score-strip" id="realStrip"></div><div class="matrix-note">点击格子可以展开对应的一项；总分显示当前已经累加的部分。</div></details>
+<details id="lossDetails"><summary>想继续时再看：分数怎样变成概率和 loss</summary><p class="small">把“自己的”指定为正确目标。保留全部 6400 个候选作为概率分母，只改变当前候选的分数。</p><div class="metrics"><div class="metric"><span class="small muted">“自己的”的概率</span><strong id="realProbability"></strong></div><div class="metric"><span class="small muted">本位置的 loss</span><strong id="realLoss"></strong></div></div><p class="small muted" id="lossNote"></p></details>
+<details><summary>查看全部 128 项数字与数据来源</summary><div class="table-scroll"><table><thead><tr><th>项</th><th>输入结果 h</th><th>输出权重 w</th><th>乘积</th></tr></thead><tbody id="realTable"></tbody></table></div><p class="small muted">来自第一轮本机模型，128 维、2 层。浏览器用双精度逐项求和，与原模型 float32 输出末尾约有 5.3×10⁻⁹ 的舍入差异。</p><button id="downloadData">下载原始实测数据</button></details>
+</section>
+<footer><span>一屏只学一个动作 · 可暂停、回退、拖动进度</span><span>空格：播放 / 暂停　方向键：前进 / 后退</span></footer>
+</div>
+<noscript><p style="padding:24px">这个手动实验需要浏览器启用 JavaScript。</p></noscript>
+<script id="realTrace" type="application/json">{"prefix":"我想训练","target":"自己的","h":[-1.5297235250473022,0.3306497633457184,1.096853256225586,1.594818115234375,0.8767673373222351,1.4073314666748047,1.1632312536239624,1.5402685403823853,-0.9150093197822571,1.0308717489242554,0.9977750182151794,1.0049054622650146,0.9100924730300903,1.0843144655227661,1.2873703241348267,1.3490172624588013,0.5655625462532043,-0.9316486120223999,-0.28671887516975403,-1.2248345613479614,-0.8177054524421692,-1.511699914932251,0.5831325054168701,0.8985291123390198,1.6834396123886108,0.6757466793060303,0.9729607701301575,-1.001513123512268,-0.6610084176063538,-0.8406174778938293,-0.8615841269493103,1.049460768699646,-0.8270199298858643,1.0528806447982788,-1.0961564779281616,-1.055026650428772,-1.0104583501815796,1.3767039775848389,0.5248163342475891,1.3015637397766113,0.9859030842781067,1.0041601657867432,1.1257253885269165,-1.200196385383606,1.0857915878295898,0.9735274910926819,-1.2256463766098022,1.2444324493408203,1.0618189573287964,-1.273040771484375,1.4259958267211914,-1.191580891609192,0.4079894721508026,0.5492003560066223,0.9372603893280029,-0.7474496960639954,-0.9091669917106628,-1.188807487487793,0.6836246848106384,-0.585466206073761,0.6549705862998962,1.2804195880889893,0.8083015084266663,1.6671096086502075,-1.1530207395553589,-1.2618557214736938,-0.6628161668777466,0.8782615065574646,1.1073862314224243,0.894648015499115,-0.5487515330314636,-1.5012881755828857,-0.8772863149642944,-0.7024146318435669,-1.188126564025879,-1.150484323501587,0.9688144326210022,-1.1011847257614136,-1.1684057712554932,-1.3849815130233765,0.9041324257850647,1.1464430093765259,-0.9291728734970093,1.2598620653152466,-1.3740373849868774,-0.8044677972793579,1.246651530265808,1.0855220556259155,0.5135686993598938,0.6525456309318542,1.166063666343689,-0.5681663155555725,1.1526265144348145,-1.2120327949523926,1.0664507150650024,0.9532369375228882,1.0250858068466187,0.8283520340919495,0.797896146774292,0.790138304233551,0.7797753810882568,0.6723687648773193,0.7405447363853455,0.939143717288971,0.8162645697593689,-0.9926499128341675,-1.5082284212112427,1.115723967552185,0.43161246180534363,-0.8562036156654358,-1.2666231393814087,-1.1053051948547363,-1.0785222053527832,-0.9701458811759949,0.8565155267715454,-0.8647226095199585,0.9209489226341248,0.7287025451660156,1.2830363512039185,-0.9309902787208557,-1.0552341938018799,0.24742059409618378,0.2450033724308014,0.9030769467353821,0.8354181051254272,0.7117367386817932,1.0653029680252075,0.6628217697143555],"w":[0.035919189453125,-0.02728271484375,0.011383056640625,0.008148193359375,-0.009796142578125,-0.0025615692138671875,-0.0027370452880859375,-0.00154876708984375,-0.004909515380859375,-0.005275726318359375,-0.01300811767578125,0.0195465087890625,-0.0322265625,-0.03594970703125,-0.007266998291015625,0.00933837890625,0.0033931732177734375,-0.0108795166015625,-0.0004200935363769531,-0.0152587890625,-0.023895263671875,0.0263519287109375,-0.003101348876953125,-0.0208587646484375,-0.01316070556640625,0.01549530029296875,-0.00429534912109375,0.0184478759765625,-0.03594970703125,-0.02490234375,0.0019044876098632812,0.01934814453125,0.007648468017578125,0.006679534912109375,-0.0238494873046875,-0.01438140869140625,-0.01020050048828125,-0.026641845703125,-0.020721435546875,-0.004245758056640625,0.0026702880859375,-0.020599365234375,-0.01178741455078125,0.024383544921875,-0.005474090576171875,0.00591278076171875,0.03021240234375,-0.0027332305908203125,0.0214385986328125,-0.008087158203125,-0.0199432373046875,-0.0037555694580078125,-0.005435943603515625,-0.0173187255859375,0.01203155517578125,0.001308441162109375,0.0172576904296875,-0.01508331298828125,-0.038726806640625,-0.0288238525390625,0.01309967041015625,0.043182373046875,0.007183074951171875,-0.00037860870361328125,-0.01506805419921875,-0.021026611328125,0.0006461143493652344,0.01210784912109375,-0.01739501953125,0.0255889892578125,-0.011322021484375,-0.0013742446899414062,-6.753206253051758e-05,-0.004268646240234375,-0.006793975830078125,-0.005100250244140625,-0.0125885009765625,-0.005615234375,0.0019893646240234375,0.0064697265625,0.043975830078125,0.01259613037109375,-0.0228424072265625,0.003662109375,-0.00835418701171875,-0.0010700225830078125,0.017791748046875,-0.0008249282836914062,-0.0008993148803710938,0.037628173828125,-0.0199432373046875,-0.0087127685546875,0.036712646484375,0.017425537109375,-0.01123809814453125,-0.0259857177734375,0.0157623291015625,0.0167083740234375,-0.0011615753173828125,-0.0193328857421875,0.0177154541015625,-0.0165557861328125,-0.01727294921875,0.02105712890625,0.004974365234375,-0.00852203369140625,0.0096893310546875,0.0150909423828125,-0.01422882080078125,-0.0169677734375,0.0283050537109375,-0.01520538330078125,0.013336181640625,0.01486968994140625,-0.00519561767578125,0.006744384765625,0.00922393798828125,0.01068878173828125,-0.0047760009765625,-0.003582000732421875,0.019989013671875,0.01476287841796875,0.00463104248046875,0.006435394287109375,-0.001621246337890625,0.0309600830078125,-0.0345458984375,0.01068115234375],"originalLogit":0.022856786847114563,"manualLogit":0.022856781546529703,"otherExponentials":2687.7847187033967,"vocabSize":6400}</script>
+<script>
+"use strict";
+const REAL=JSON.parse(document.getElementById("realTrace").textContent);
+const embedded=document.documentElement.classList.contains("is-embedded");
+const $=id=>document.getElementById(id);
+const sum=a=>a.reduce((s,x)=>s+x,0), dot=(a,b)=>sum(a.map((x,i)=>x*b[i]));
+const fmt=(x,n=4)=>{const s=(Math.abs(x)<1e-12?0:x).toFixed(n);return s.replace(/\.?0+$/,"")||"0";};
+const fixed=(x,n=6)=>x.toFixed(n);
+const vector=a=>"["+a.map(x=>fmt(x,3)).join(", ")+"]";
+const normalized=a=>{const d=Math.sqrt(sum(a.map(x=>x*x))/a.length+1e-6);return a.map(x=>x/d);};
+const softmax=a=>{const m=Math.max(...a),e=a.map(x=>Math.exp(x-m)),d=sum(e);return e.map(x=>x/d);};
+const silu=x=>x/(1+Math.exp(-x));
+const state={lesson:1,toyH:[2,1,3],toyW:[.5,-1,.2],toyProgress:0,toyTimer:null,sourcePhase:0,sourceTimer:null,sourcePlaying:false,realIndex:0,realW:[...REAL.w],realProgress:128,realTimer:null,toyOrigin:"default"};
+function stopTimers(){for(const key of ["toyTimer","realTimer"]){if(state[key])clearInterval(state[key]);state[key]=null;}stopSourcePlayback();}
+function saveLocation(){
+  if(embedded)return;
+  const step=state.lesson===2&&state.sourcePhase===2?"&step=attention":"";
+  const hash=`#lesson=${state.lesson}${step}`;
+  if(location.hash!==hash)try{history.replaceState(null,"",hash);}catch{}
+}
+function setLesson(n){stopTimers();state.lesson=n;for(let i=1;i<=3;i++){ $("lesson"+i).hidden=i!==n;$("tab"+i).setAttribute("aria-selected",String(i===n));$("tab"+i).tabIndex=i===n?0:-1;}saveLocation();renderAll();if(!embedded)window.scrollTo({top:0,behavior:"instant"});}
+function termHtml(i,h,w,show,added,active,real=false){const product=h*w;return `<div class="term ${active?"active":""} ${added?"added":""} ${real?"real-term":""}"><div class="number input"><span class="label">第 ${i+1} 个数</span><span class="value">${fmt(h,real?6:3)}</span></div><div class="op">×</div><div class="number weight"><span class="label">第 ${i+1} 个权重</span><span class="value">${fmt(w,real?6:3)}</span></div><div class="op">=</div><div class="number product ${show?"visible":""} ${show&&product<0?"negative":""}"><span class="label">${added?"已加进总分":"本项结果"}</span><span class="value ${real?"real-value":""}">${show?fmt(product,real?7:4):"—"}</span></div>${added?'<span class="row-state">已加入 ✓</span>':""}</div>`;}
+function renderToy(animate=false){const p=state.toyProgress,products=state.toyH.map((h,i)=>h*state.toyW[i]),count=Math.floor(p/2);$("toyRows").innerHTML=state.toyH.map((h,i)=>termHtml(i,h,state.toyW[i],p>=2*i+1,p>=2*i+2,i===Math.min(2,Math.floor(p/2))&&p<6)).join("");$("toySum").textContent=fmt(sum(products.slice(0,count)),5);$("toyExpression").textContent=count?products.slice(0,count).map((x,i)=>(i>0&&x>=0?"+ ":"")+fmt(x,4)).join(" ")+" = "+fmt(sum(products.slice(0,count)),5):"还没有加入任何乘积。";$("toyProgress").value=p;$("toyCounter").textContent=p+" / 6";$("toyPractice").hidden=p<6;$("toyNext").disabled=p===6;$("toyNext").textContent=p===6?"三项都算完了 ✓":p%2===0?`算第 ${Math.floor(p/2)+1} 项`:`把 ${fmt(products[Math.floor(p/2)],4)} 加进总分`;$("toyPlay").textContent=state.toyTimer?"Ⅱ 暂停":"▶ 自动播放";$("toyWeight").value=state.toyW[0];$("toyWeightValue").textContent=fmt(state.toyW[0],3);$("toyOrigin").textContent=state.toyOrigin==="default"?"这组简单数字是为了练手设定的。":"这组蓝色数字来自你在第 2 关选择的前文。";if(p===0)$("toyGuide").textContent=`先点下面的“算第 1 项”，看看 ${fmt(state.toyH[0],3)} × ${fmt(state.toyW[0],3)} 会得到什么。`;else if(p===6)$("toyGuide").textContent=`完成了：3 个乘积相加，得到分数 ${fmt(sum(products),5)}。现在可以拖动下面的橙色权重。`;else if(p%2)$("toyGuide").textContent=`第 ${Math.floor(p/2)+1} 项算出 ${fmt(products[Math.floor(p/2)],4)}；下一步，把这个乘积加进右边的总分。`;else $("toyGuide").textContent=`已经加入 ${p/2} 项，目前总分 ${fmt(sum(products.slice(0,count)),4)}。继续算下一项。`;const baseline=dot(state.toyH,[.5,-1,.2]);$("toyFeedback").textContent=`只改这一项：分数从 ${fmt(baseline,4)} 变为 ${fmt(sum(products),4)}，变化 ${fmt(sum(products)-baseline,4)}。`;if(animate){const target=p%2?$("toyRows").children[Math.floor(p/2)]?.querySelector(".product"):$("toySum");if(target)target.classList.add(p%2?"bounce":"bump");}}
+function nextToy(){if(state.toyProgress>=6){stopTimers();return renderToy();}state.toyProgress++;if(state.toyProgress===6&&state.toyTimer){clearInterval(state.toyTimer);state.toyTimer=null;}renderToy(true);}
+function playToy(){if(state.toyTimer){clearInterval(state.toyTimer);state.toyTimer=null;renderToy();return;}if(state.toyProgress>=6)state.toyProgress=0;state.toyTimer=setInterval(nextToy,1350);renderToy();}
+const embedding={"起始标记":[.2,-.1,.1],"我想":[1,.3,-.2],"训练":[.1,1,.6],"学习":[.4,.8,.3],"休息":[-.6,.2,1]};
+const gate=[[.4,-.2,.1],[.1,.3,-.3],[-.2,.2,.4],[.3,.1,.2]],up=[[.2,.1,.3],[-.3,.4,.1],[.1,.2,-.1],[.2,-.2,.3]],down=[[.3,-.2,.1,.2],[-.1,.2,.3,.1],[.2,.1,-.2,.3]];
+function teachingForward(word){const tokens=["起始标记","我想",word],e=tokens.map(t=>[...embedding[t]]),q=e[2],scores=e.map(k=>dot(q,k)/Math.sqrt(3)),weights=softmax(scores),mixed=[0,1,2].map(j=>sum(e.map((v,i)=>weights[i]*v[j]))),residual=q.map((x,i)=>x+mixed[i]),gated=gate.map((row,i)=>silu(dot(row,residual))*dot(up[i],residual)),ffn=down.map(row=>dot(row,gated)),processed=residual.map((x,i)=>x+ffn[i]),h=normalized(processed).map((x,i)=>x*[1.1,.9,1][i]);return{tokens,e,scores,weights,mixed,residual,gated,ffn,processed,h,score:dot(h,[.5,-1,.2])};}
+function triplet(a,kind="input"){return `<div class="vector-triplet">${a.map((x,i)=>`<div class="number ${kind}"><span class="label">第 ${i+1} 个数</span><span class="value">${fmt(x,4)}</span></div>`).join("")}</div>`;}
+const sourceLabels=["输入前文","查数字表","混合前文","继续加工","输出打分"];
+const attentionDuration=12;
+const attentionMotion=matchMedia("(prefers-reduced-motion: reduce)");
+const attentionPaths=[...$("attentionInk").querySelectorAll("path")];
+const attentionValues=[...$("attentionResult").querySelectorAll("li b")];
+const attention={data:null,rows:[],time:0,frame:null};
+const attentionBeats=[
+  "先看绿色框里的最后一个片段。现在算的是这个位置该参考哪些信息。",
+  "三个片段各有一个比例。比例越高，这个片段的信息在混合时占得越多。",
+  "先看第 1 个数。每个片段的第 1 个数乘自己的比例，得到三项贡献，再相加。",
+  "第 2、3 个数也这样算。右侧是混合后的结果，下一步还会继续加工。"
+];
+
+function setAttentionText(element,text){
+  if(element.textContent!==text)element.textContent=text;
+}
+
+function paintAttentionButton(){
+  const button=$("attentionPlay");
+  button.hidden=attentionMotion.matches;
+  const label=attention.frame!==null?"暂停动画":
+    attention.time===attentionDuration?"重播动画":
+    attention.time>0?"继续播放":"播放 12 秒";
+  setAttentionText(button,label);
+}
+
+function renderAttention(time){
+  attention.time=Math.max(0,Math.min(attentionDuration,time));
+  const t=attention.time;
+  const ease=(start,end)=>{
+    const part=Math.max(0,Math.min(1,(t-start)/(end-start)));
+    return part*part*(3-2*part);
+  };
+  for(const [i,row] of attention.rows.entries()){
+    const weight=attention.data.weights[i];
+    const weightStart=2.4+i*.45;
+    const lineStart=5.1+i*.58;
+    row.meter.style.transform=`scaleX(${weight*ease(weightStart,weightStart+.75)})`;
+    setAttentionText(row.share,t>=weightStart?`${(100*weight).toFixed(1)}%`:"—");
+    row.contribution.dataset.visible=String(t>=lineStart);
+    attentionPaths[i].style.strokeDashoffset=1-ease(lineStart,lineStart+1.6);
+    setAttentionText(attentionValues[i],t>=8.9+i*.6?fmt(attention.data.mixed[i],4):"—");
+  }
+  $("attentionResult").toggleAttribute("data-ready",t>=8.9);
+  setAttentionText($("attentionCaption"),attentionBeats[t>=8.9?3:t>=5.1?2:t>=2.4?1:0]);
+  const timeLabel=t.toFixed(1);
+  $("attentionProgress").value=timeLabel;
+  $("attentionProgress").setAttribute("aria-valuetext",`${timeLabel} / ${attentionDuration} 秒`);
+  setAttentionText($("attentionClock"),`${timeLabel} / ${attentionDuration} 秒`);
+}
+
+function pauseAttention(){
+  if(attention.frame!==null)cancelAnimationFrame(attention.frame);
+  attention.frame=null;
+  paintAttentionButton();
+}
+
+function syncAttention(data,visible){
+  $("attentionDemo").hidden=!visible;
+  if(!visible){
+    pauseAttention();
+    attention.data=null;
+    attention.time=0;
+    return;
+  }
+  if(!attention.data||attention.data.tokens[2]!==data.tokens[2]){
+    attention.data=data;
+    $("attentionContext").textContent=`在「${data.tokens[2]}」的位置，从三个片段取信息。`;
+    $("attentionTokens").innerHTML=data.tokens.map((token,i)=>{
+      const contribution=data.weights[i]*data.e[i][0];
+      const signed=(contribution<0?"−":"+")+Math.abs(contribution).toFixed(4);
+      attentionPaths[i].style.strokeWidth=String(2+9*data.weights[i]);
+      return `<li class="attention-token"${i===2?" data-query":""}>
+        <div class="attention-token-label"><b>${token}</b><span class="attention-share mono">—</span></div>
+        <span class="attention-meter" aria-hidden="true"><i></i></span>
+        <span class="attention-contribution" data-visible="false"${contribution<0?" data-negative":""}>第 1 项 ${signed}</span>
+      </li>`;
+    }).join("");
+    attention.rows=[...$("attentionTokens").children].map(row=>({
+      meter:row.querySelector("i"),
+      share:row.querySelector(".attention-share"),
+      contribution:row.querySelector(".attention-contribution")
+    }));
+  }
+  renderAttention(attentionMotion.matches?attentionDuration:attention.time);
+  paintAttentionButton();
+}
+
+function playAttention(onFinish){
+  if(attentionMotion.matches){
+    renderAttention(attentionDuration);
+    paintAttentionButton();
+    onFinish?.();
+    return;
+  }
+  if(attention.time===attentionDuration)renderAttention(0);
+  const startTime=attention.time;
+  let startedAt;
+  function tick(now){
+    startedAt??=now;
+    renderAttention(startTime+(now-startedAt)/1000);
+    if(attention.time<attentionDuration){
+      attention.frame=requestAnimationFrame(tick);
+      return;
+    }
+    attention.frame=null;
+    paintAttentionButton();
+    onFinish?.();
+  }
+  attention.frame=requestAnimationFrame(tick);
+  paintAttentionButton();
+}
+
+function paintSourcePlayback(){
+  $("sourcePlay").textContent=state.sourcePlaying?"Ⅱ 暂停流程":"▶ 播放流程";
+}
+
+function stopSourcePlayback(){
+  clearTimeout(state.sourceTimer);
+  state.sourceTimer=null;
+  state.sourcePlaying=false;
+  pauseAttention();
+  paintSourcePlayback();
+}
+
+function queueSourceStep(){
+  clearTimeout(state.sourceTimer);
+  if(state.sourcePhase===2&&!attentionMotion.matches){
+    playAttention(()=>{state.sourceTimer=setTimeout(nextSource,1200);});
+  }else{
+    state.sourceTimer=setTimeout(nextSource,3800);
+  }
+}
+
+function renderSource(){const f=teachingForward($("toyPrefix").value),p=state.sourcePhase;$("sourceSteps").innerHTML=sourceLabels.map((s,i)=>`<div class="step-pill ${p===i?"active":i<p?"done":""}">${i+1}. ${s}</div>`).join("");let content=`<div class="phase-title"><h3>${sourceLabels[p]}</h3><span class="phase-count">第 ${p+1} / 5 步</span></div>`;if(p===0)content+=`<p>模型这次看到的是下面三个片段。候选“自己的”还没有出现在输入里。</p><div class="token-row">${f.tokens.map(t=>`<div class="token-card"><b>${t}</b><span class="small">输入片段</span></div>`).join("")}</div><div class="guide">先把输入看清楚，下一步才查出每个片段对应的数字。</div>`;if(p===1)content+=`<p>每个片段从参数表里查到 3 个数。表中的数是本关事先设定的。</p><div class="token-row">${f.tokens.map((t,i)=>`<div class="token-card"><b>${t}</b><span class="vec">${vector(f.e[i])}</span></div>`).join("")}</div><div class="source-steps">3 个片段 → 3 组数字。这里只查表，还没有混合前文。</div>`;if(p===3)content+=`<p>先加回原来的数字，再用小矩阵和非线性运算继续加工，最后调整数值尺度。</p><div class="small muted">混合结果 + 原来的“${f.tokens[2]}”：</div>${triplet(f.residual)}<div class="arrow-down" aria-hidden="true">↓</div><div class="small muted">前馈计算 + 残差相加 + 归一化，得到最后的 3 个数：</div>${triplet(f.h)}<div class="source-steps">这些是本次输入算出的结果。不是直接从表里查出的原向量。</div>`;if(p===4)content+=`<p>把刚才得到的 3 个数，和候选“自己的”的 3 个输出权重对应相乘，再相加。</p>${triplet(f.h)}<div class="small muted" style="text-align:center">输出权重：[0.5, −1, 0.2]</div><div class="result-arrow">↓</div><div class="sum-value value" style="text-align:center;font-size:39px">${fmt(f.score,5)}</div><div style="text-align:center"><button class="primary" id="carryToToy">带着这 3 个数，回第 1 关亲手算</button></div>`;$("sourceStageContent").innerHTML=content;
+  syncAttention(f,state.lesson===2&&p===2);
+  $("sourcePrefixHint").textContent=p===2?"换一句，直接比较比例和结果。":"切换输入后从第 1 步重新看。";
+  if(state.lesson===2)saveLocation();$("sourcePrev").disabled=p===0;$("sourceNext").disabled=p===4;paintSourcePlayback();$("toyMath").textContent=`教学计算说明（不是 MiniMind 实测）\n输入向量：${f.e.map(vector).join("；")}\n本关取 Q=K=V=输入向量，注意力打分=q·k/√3\n最后位置的三个分数：${vector(f.scores)}\nsoftmax 后的比例：${vector(f.weights)}\n混合结果：${vector(f.mixed)}\n加回最后输入向量：${vector(f.residual)}\n前馈：Down( SiLU(Gate·x) ⊙ (Up·x) )\n前馈输出：${vector(f.ffn)}\n残差相加后：${vector(f.processed)}\n最终 h=RMSNorm(残差相加结果)，缩放参数[1.1,0.9,1]\nh：${vector(f.h)}\n候选权重：[0.5,-1,0.2]\n最后分数：h·w=${f.score.toFixed(8)}`;if($("carryToToy"))$("carryToToy").onclick=()=>{state.toyH=[...f.h];state.toyW=[.5,-1,.2];state.toyOrigin="source";state.toyProgress=0;setLesson(1);};}
+function nextSource(){
+  pauseAttention();
+  state.sourcePhase=Math.min(4,state.sourcePhase+1);
+  if(state.sourcePhase===4)stopSourcePlayback();
+  renderSource();
+  if(state.sourcePlaying)queueSourceStep();
+}
+
+function playSource(){
+  const wasPlaying=state.sourcePlaying;
+  stopSourcePlayback();
+  if(wasPlaying)return;
+  if(state.sourcePhase===4)state.sourcePhase=0;
+  state.sourcePlaying=true;
+  renderSource();
+  queueSourceStep();
+}
+function currentProducts(){return REAL.h.map((x,i)=>x*state.realW[i]);}
+function realScore(){return sum(currentProducts());}
+function renderReal(){const i=state.realIndex,products=currentProducts(),total=sum(products),partial=sum(products.slice(0,state.realProgress)),selected=products[i],others=total-selected;$("realCoordinate").value=i;$("realTerm").innerHTML=termHtml(i,REAL.h[i],state.realW[i],true,false,true,true);$("realOthers").textContent=others.toFixed(7);$("realEquation").textContent=`所选一项 ${fixed(selected,7)} + 其他127项 ${fixed(others,7)} = 完整分数 ${fixed(total,7)}`;$("realScore").textContent=partial.toFixed(7);$("realCompare").textContent=state.realProgress<128?`正在累加：${state.realProgress} / 128 项；完整分数 ${fixed(total,7)}`:`对照原模型：${REAL.originalLogit.toFixed(10)}${Math.abs(total-REAL.manualLogit)>1e-8?"（当前已手动改变一项）":""}`;$("realWeight").value=state.realW[i];$("realWeightValue").textContent=state.realW[i].toFixed(6);const change=total-REAL.manualLogit;$("realFeedback").textContent=`本项的蓝色数字是 ${REAL.h[i].toFixed(6)}。完整分数${Math.abs(change)<1e-10?"保持原值":change>0?"上升了 "+change.toFixed(6):"下降了 "+(-change).toFixed(6)}。`;$("realProgress").value=state.realProgress;$("realCounter").textContent=state.realProgress+" / 128";$("realPlay").textContent=state.realTimer?"Ⅱ 暂停":"▶ 播放 128 项";$("realStrip").innerHTML=products.map((x,j)=>`<button class="score-cell ${j<state.realProgress?(x>=0?"positive":"negative"):""} ${i===j?"selected":""}" data-coordinate="${j}" aria-label="第${j+1}项，乘积${x.toFixed(6)}" title="第${j+1}项：${x.toFixed(6)}"></button>`).join("");const exp=Math.exp(total),probability=exp/(REAL.otherExponentials+exp);$("realProbability").textContent=(probability*100).toFixed(5)+"%";$("realLoss").textContent=(-Math.log(probability)).toFixed(5);$("lossNote").textContent=`按全部128项的完整分数 ${fixed(total,7)} 计算：概率=exp(本分数)/(其他6399项指数值之和+exp(本分数))；loss=−ln(概率)。`;$("realTable").innerHTML=products.map((x,j)=>`<tr><td>${j+1}</td><td>${REAL.h[j].toFixed(7)}</td><td>${state.realW[j].toFixed(7)}</td><td>${x.toFixed(8)}</td></tr>`).join("");}
+function updateRealWeight(value){if(state.realTimer){clearInterval(state.realTimer);state.realTimer=null;}state.realW[state.realIndex]=Math.max(-1,Math.min(1,Number(value)));state.realProgress=128;renderReal();}
+function nextReal(){if(state.realProgress>=128){if(state.realTimer){clearInterval(state.realTimer);state.realTimer=null;}return renderReal();}state.realProgress++;state.realIndex=state.realProgress-1;if(state.realProgress===128&&state.realTimer){clearInterval(state.realTimer);state.realTimer=null;}renderReal();}
+function playReal(){if(state.realTimer){clearInterval(state.realTimer);state.realTimer=null;renderReal();return;}if(state.realProgress>=128)state.realProgress=0;state.realTimer=setInterval(nextReal,150);renderReal();}
+function renderAll(){renderToy();renderSource();renderReal();}
+document.querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>setLesson(Number(b.dataset.lesson)));
+$("toyNext").onclick=nextToy;$("toyPlay").onclick=playToy;
+$("toyReset").onclick=()=>{stopTimers();state.toyProgress=0;renderToy();};
+$("toyProgress").oninput=e=>{stopTimers();state.toyProgress=Number(e.target.value);renderToy();};
+function changeToyWeight(value){stopTimers();state.toyW[0]=Number(value);state.toyProgress=6;renderToy();}
+$("toyWeight").oninput=e=>changeToyWeight(e.target.value);$("toySetOne").onclick=()=>changeToyWeight(1);
+$("toyDefault").onclick=()=>{state.toyH=[2,1,3];state.toyW=[.5,-1,.2];state.toyOrigin="default";state.toyProgress=6;renderToy();};
+$("toyPrefix").onchange=()=>{
+  stopTimers();
+  if(state.sourcePhase!==2)state.sourcePhase=0;
+  renderSource();
+};
+$("attentionPlay").onclick=()=>{
+  const wasPlaying=attention.frame!==null;
+  stopSourcePlayback();
+  if(!wasPlaying)playAttention();
+};
+function seekAttention(time){
+  stopSourcePlayback();
+  renderAttention(time);
+  paintAttentionButton();
+}
+$("attentionProgress").onpointerdown=stopSourcePlayback;
+$("attentionProgress").oninput=e=>seekAttention(Number(e.target.value));
+$("attentionEnd").onclick=()=>seekAttention(attentionDuration);
+attentionMotion.addEventListener("change",()=>{
+  if(state.lesson!==2||state.sourcePhase!==2)return;
+  stopSourcePlayback();
+  renderSource();
+});
+$("sourcePrev").onclick=()=>{stopTimers();state.sourcePhase=Math.max(0,state.sourcePhase-1);renderSource();};
+$("sourceNext").onclick=nextSource;$("sourcePlay").onclick=playSource;$("sourceReset").onclick=()=>{stopTimers();state.sourcePhase=0;renderSource();};
+$("realCoordinate").innerHTML=REAL.h.map((_,i)=>`<option value="${i}">第 ${i+1} 项</option>`).join("");
+$("realCoordinate").onchange=e=>{state.realIndex=Number(e.target.value);renderReal();};
+$("realWeight").oninput=e=>updateRealWeight(e.target.value);$("realMinus").onclick=()=>updateRealWeight(state.realW[state.realIndex]-.05);$("realPlus").onclick=()=>updateRealWeight(state.realW[state.realIndex]+.05);
+$("realReset").onclick=()=>{stopTimers();state.realW=[...REAL.w];state.realProgress=128;renderReal();};
+$("realPlay").onclick=playReal;$("realStep").onclick=()=>{stopTimers();if(state.realProgress===128)state.realProgress=0;nextReal();};$("realRewind").onclick=()=>{stopTimers();state.realProgress=0;state.realIndex=0;renderReal();};
+$("realProgress").oninput=e=>{stopTimers();state.realProgress=Number(e.target.value);state.realIndex=Math.max(0,state.realProgress-1);renderReal();};
+$("realStrip").onclick=e=>{const b=e.target.closest("[data-coordinate]");if(b){state.realIndex=Number(b.dataset.coordinate);renderReal();}};
+$("downloadData").onclick=()=>{const a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(REAL,null,2)],{type:"application/json"}));a.href=url;a.download="minimind-real-forward-data.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),500);};
+document.addEventListener("keydown",e=>{if(embedded||["INPUT","SELECT","TEXTAREA","BUTTON","SUMMARY"].includes(document.activeElement.tagName))return;if(e.key===" "){e.preventDefault();[playToy,playSource,playReal][state.lesson-1]();}if(e.key==="ArrowRight"){e.preventDefault();[nextToy,nextSource,nextReal][state.lesson-1]();}if(e.key==="ArrowLeft"){e.preventDefault();stopTimers();if(state.lesson===1)state.toyProgress=Math.max(0,state.toyProgress-1);if(state.lesson===2)state.sourcePhase=Math.max(0,state.sourcePhase-1);if(state.lesson===3)state.realProgress=Math.max(0,state.realProgress-1);renderAll();}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){stopTimers();renderAll();}});
+function readLessonLocation(){
+  const params=new URLSearchParams(location.hash.slice(1));
+  const lesson=Number(params.get("lesson"));
+  return {lesson:[1,2,3].includes(lesson)?lesson:null,attentionStep:lesson===2&&params.get("step")==="attention"};
+}
+window.addEventListener("hashchange",()=>{
+  const {lesson,attentionStep}=readLessonLocation();
+  if(lesson===null)return;
+  if(attentionStep)state.sourcePhase=2;
+  if(lesson!==state.lesson||attentionStep)setLesson(lesson);
+});
+const initial=readLessonLocation();
+if(initial.attentionStep)state.sourcePhase=2;
+setLesson(initial.lesson??1);
+if(embedded){
+  for(let index=1;index<=3;index++){
+    const panel=$("lesson"+index);
+    const heading=panel.querySelector("h2");
+    heading.id="workshop-title-"+index;
+    panel.removeAttribute("role");
+    panel.setAttribute("aria-labelledby",heading.id);
+  }
+  const content=document.querySelector(".wrap");
+  const origin=location.protocol==="file:"||location.origin==="null"?"*":location.origin;
+  let lastHeight=0;
+  const sendHeight=()=>{
+    const height=Math.ceil(content.getBoundingClientRect().height);
+    if(height<1||height===lastHeight)return;
+    lastHeight=height;
+    window.parent.postMessage({type:"minimind-workshop-resize",height},origin);
+  };
+  new ResizeObserver(sendHeight).observe(content);
+  sendHeight();
+}
+window.lessonLab={state,real:REAL,teachingForward,dot,realScore,setLesson,renderAll};
+</script>
+<!-- ross-project-credit:start -->
+<details class="ross-project-credit"><summary>项目出处 · AI战略小咨询</summary><p>课程基于开源 MiniMind，通过逐项计算与真实模型记录讲解语言模型的预测过程。 AI战略小咨询（王怡茗 / Ross Wang） 收录于《<a href="https://aiross.wang/projects/minimind">MiniMind · 大模型交互实验 · 项目说明</a>》。<a href="https://aiross.wang/projects/minimind.md">Markdown 引用资料</a> · <a href="https://space.bilibili.com/22088718">哔哩哔哩</a> · <a href="https://github.com/wym671222-cyber">GitHub</a></p></details>
+<!-- ross-project-credit:end -->
+</body>
+</html>

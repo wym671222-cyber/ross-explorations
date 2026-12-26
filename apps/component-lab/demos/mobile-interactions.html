@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>移动交互动效</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 15px/1.4 system-ui, -apple-system, sans-serif;
+      --ink: #edf0e8;
+      --dim: #b8c0b6;
+      --stage: #161d1a;
+      --panel: #26322b;
+      --line: #45574c;
+      --accent: #dbf39b;
+      --dark: #172011;
+      --accent2: #ffc094;
+      --spring: cubic-bezier(.19,.85,.34,1.18);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #101613; }
+    [hidden] { display: none !important; }
+    button, input { font: inherit; }
+    button { cursor: pointer; color: inherit; }
+    button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    main { min-height: 100dvh; max-width: 850px; margin: auto; display: grid; align-content: start; gap: 12px; padding: clamp(10px,4vh,32px); }
+    header h1, header p { margin: 0; }
+    header h1 { font-size: clamp(20px,4vw,32px); line-height: 1.15; }
+    header p { color: var(--dim); margin-top: 5px; font-size: 13px; }
+    .stage {
+      display: grid; place-items: center; padding: 12px; border: 1px solid #33453a; border-radius: 20px;
+      background: repeating-linear-gradient(135deg,#cce6b609 0 1px,transparent 1px 14px), radial-gradient(ellipse at 50% 5%,#384730,var(--stage) 83%);
+    }
+    .phone { width: min(100%, 310px); height: clamp(270px,56dvh,520px); padding: 5px; border: 1px solid #6e8071; border-radius: 32px; background: #101613; box-shadow: 0 7px 35px #0008; }
+    .screen { --x: 0px; --y: 0px; --scale: 1; --shade: 0; position: relative; display: flex; flex-direction: column; isolation: isolate; overflow: hidden; height: 100%; background: #202a24; border-radius: 27px; }
+    .chrome { display: flex; justify-content: space-between; flex: 0 0 auto; gap: 6px; align-items: center; padding: 10px 13px 7px; background: color-mix(in srgb, #17201c calc(var(--shade) * 100%), #26322b); border-bottom: 1px solid #d5ead324; overflow: hidden; font-size: 11px; }
+    .brand { font-weight: 800; letter-spacing: .13em; white-space: nowrap; }
+    .levels { opacity: .75; white-space: nowrap; }
+    .viewport { position: relative; min-height: 0; flex: 1; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #65806e transparent; }
+    .viewport:focus-visible { outline-offset: -3px; }
+    .content { display: grid; align-content: start; gap: 9px; min-width: 0; padding: 12px; }
+    .content.tail { padding-bottom: var(--tail); }
+    .content > * { margin: 0; }
+    .content h2 { font-size: clamp(16px,5vw,25px); letter-spacing: -.035em; line-height: 1.07; }
+    .note { color: var(--dim); font-size: 11px; }
+    .gesture { touch-action: none; user-select: none; }
+    .drift { transform: translate(var(--x),var(--y)) scale(var(--scale)); transition: transform .35s var(--spring); }
+    .dragging .drift, .dragging .tile, .dragging .floating { transition: none; }
+    .render-board {
+      display: grid; align-items: end; min-height: 80px; height: 110px; padding: 12px;
+      overflow: hidden; border-radius: 12px; border: 1px solid #c5d5b129;
+      background: radial-gradient(ellipse at 70% 0%,#758861 0,#344638 43%,#202c24 75%);
+    }
+    .render-board.terracotta { background: radial-gradient(ellipse at 70% 0%,#bc7960,#694435 51%,#342d23 89%); }
+    .render-board.mist { background: radial-gradient(ellipse at 70% 0%,#87a6b5,#394f5c 51%,#263039 89%); }
+    .keyboard { display: grid; gap: 3px; width: min(92%,187px); margin: auto; padding: 5px; border-radius: 6px; background: #26322a; box-shadow: 0 6px 0 #151b16,0 15px 26px #0009; transform: perspective(300px) rotateX(22deg) rotateZ(-8deg); }
+    .key-row { display: grid; grid-template-columns: repeat(10,1fr); gap: 3px; }
+    .key-row i { display: block; min-height: 8px; border-radius: 2px; background: #bac3ac; box-shadow: 0 2px 0 #737f6b; }
+    .key-row:nth-child(1) i:first-child, .key-row:nth-child(3) i:last-child { background: var(--accent); }
+    .key-row:nth-child(4) i:nth-child(4) { grid-column: span 4; }
+    .key-row:nth-child(4) i:nth-child(n+8) { display: none; }
+    .tile { position: relative; overflow: hidden; border: 1px solid #516353; border-radius: 11px; background: #2e3b33; transition: transform .25s var(--spring); }
+    .tile > .render-board { border: 0; border-radius: 0; }
+    .item { display: flex; min-height: 38px; align-items: center; gap: 8px; justify-content: space-between; padding: 6px 9px; border: 1px solid #506054; border-radius: 9px; background: #2d3a31; font-size: 12px; }
+    .item b { color: var(--accent); font-size: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .small, .primary, .controls button { min-height: 31px; padding: 4px 9px; border: 1px solid #627767; border-radius: 7px; background: #2e3a31; font-weight: 650; font-size: 12px; }
+    .primary, [aria-pressed="true"] { background: var(--accent); color: var(--dark); border-color: var(--accent); }
+    .controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .controls button { min-height: 34px; }
+    .feedback { font-size: 12px; color: var(--dim); }
+    .splash, .shade, .image-view { position: absolute; z-index: 6; inset: 0; display: grid; place-items: center; }
+    .splash { background: #303b2a; color: var(--accent); }
+    .splash-mark { display: grid; gap: 4px; text-align: center; font-size: 21px; font-weight: 800; }
+    .splash-mark span { display: inline-grid; place-items: center; width: 28px; height: 31px; margin-inline: 2px; border-radius: 5px; background: var(--accent); color: var(--dark); box-shadow: 0 3px #7f9a5b; animation: press .46s var(--spring) both; animation-delay: calc(var(--i) * 80ms); }
+    @property --hole { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+    .splash { --hole: 0%; mask-image: radial-gradient(circle, transparent calc(var(--hole) - .35%), #000 var(--hole)); }
+    .splash.release { --hole: 102%; transition: --hole .44s ease-in-out; }
+    @keyframes press { 62% { translate: 0 4px; } }
+    .pull-meter { position: absolute; inset-inline: 10px; z-index: 4; top: 34px; padding: 4px 7px; border-radius: 999px; text-align: center; background: var(--accent); color: var(--dark); font-size: 11px; font-weight: 750; }
+    .slim-title { opacity: var(--shade); transform: translateY(calc((1 - var(--shade)) * 8px)); }
+    .large-heading { opacity: calc(1 - var(--shade)); transform-origin: left top; scale: calc(1 - var(--shade) * .28); }
+    .fade-nav .chrome { z-index: 3; position: absolute; top: 0; left: 0; right: 0; color: white; background: rgb(23 32 28 / var(--shade)); border-color: transparent; }
+    .fade-nav .content { padding-top: 0; }
+    .fade-nav .content > .render-board { height: 142px; }
+    .floating { position: absolute; z-index: 4; top: 43%; left: 40%; width: 42px; height: 42px; padding: 0; border: 1px solid #e2fcc3; border-radius: 50%; background: var(--accent); box-shadow: 0 5px 10px #0008; color: var(--dark); font-size: 19px; transition: left .25s var(--spring), top .25s var(--spring); }
+    .heart { position: absolute; z-index: 3; left: var(--heart-x, 50%); top: var(--heart-y, 50%); color: #ffc4b3; font-size: 55px; line-height: 1; text-shadow: 0 2px 12px #331810; transform: translate(-50%,-50%); pointer-events: none; animation: heart .43s var(--spring) both; }
+    @keyframes heart { from { opacity: 0; transform: translate(-50%,-30%) scale(.25) rotate(-15deg); } }
+    .shade { z-index: 7; background: #060907aa; backdrop-filter: blur(5px); }
+    .menu { width: min(85%,220px); display: grid; gap: 5px; text-align: center; animation: rise .25s var(--spring); }
+    .menu h2 { margin: 0; font-size: 15px; }
+    @keyframes rise { from { opacity: .4; transform: translateY(12px) scale(.96); } }
+    .level-two { background: radial-gradient(circle at 50% 40%,#72593c,#29231a); }
+    .sticky { position: sticky; z-index: 3; top: 0; padding: 5px; background: #26332b; border-radius: 7px; }
+    .section { padding: 9px; min-height: 84px; border-radius: 8px; background: #334138; }
+    .section h3 { margin: 0 0 5px; font-size: 13px; }
+    .detail-section { min-height: 120px; }
+    .wide-view { display: grid; place-items: center; width: 100%; height: 100%; padding: 25px; }
+    .wide-view .render-board { width: 100%; }
+    .image-view { background: rgb(12 18 15 / calc(1 - var(--shade))); }
+    .image-view > button { position: absolute; z-index: 1; top: 8px; right: 8px; }
+    .scene-layer { position: absolute; inset: 12px; overflow: hidden; display: grid; place-items: center; border-radius: 13px; background: radial-gradient(ellipse at 50% 95%,#1a2820,#4d6852); }
+    .scene-layer .render-board { position: relative; z-index: 2; width: 77%; background: transparent; border: 0; transform: translate(var(--x),var(--y)); }
+    .planet { width: 128px; height: 128px; display: block; border-radius: 50%; position: absolute; right: -12px; top: 0; background: #d1e0a08c; transform: translate(calc(var(--x) * -.65),calc(var(--y) * -.65)); }
+    .coaster { position: absolute; left: 18%; bottom: 12%; width: 130px; height: 35px; border: 1px solid #d9edb272; border-radius: 50%; transform: translate(calc(var(--x) * .35),calc(var(--y) * .35)); }
+    .sheet { position: absolute; z-index: 2; bottom: 0; height: var(--sheet, 58%); width: 100%; display: grid; align-content: start; gap: 5px; padding: 4px 11px 11px; border: 1px solid #647865; border-radius: 15px 15px 0 0; background: #344238; transition: height .28s var(--spring); }
+    .sheet-handle { display: grid; place-items: center; width: 100%; min-height: 22px; padding: 0; border: 0; background: transparent; cursor: ns-resize; }
+    .sheet-handle::before { content: ''; width: 36px; height: 4px; border-radius: 4px; background: #a3b8a5; }
+    .sheet h2 { margin: 0; font-size: 15px; }
+    .cart-flight { position: absolute; z-index: 5; width: 34px; height: 18px; border: 1px solid #9baa97; border-radius: 5px; background: var(--accent); pointer-events: none; }
+    .bag.shake { animation: shake .4s; }
+    @keyframes shake { 35% { transform: rotate(-13deg); } 65% { transform: rotate(13deg); } }
+    .page-top { position: absolute; z-index: 4; inset: 0; background: #26332b; box-shadow: -12px 0 40px #030a08a0; }
+    .scene-edge { position: absolute; top: 0; bottom: 0; left: 0; width: 22px; z-index: 5; display: grid; align-items: center; color: var(--dim); }
+    .stack-card { isolation: isolate; }
+    .stack-card .tile { transform: translateX(var(--x)) rotate(calc(var(--x) * .14deg / 1px)); }
+    .split { display: grid; grid-template-columns: 67px minmax(0,1fr); grid-template-rows: minmax(0,1fr); height: 100%; }
+    .split nav { display: grid; align-content: start; gap: 5px; padding: 6px; overflow-y: auto; scrollbar-width: thin; border-right: 1px solid var(--line); }
+    .split nav button { padding-inline: 3px; }
+    .split .content { padding: 6px; }
+    .split .content.tail { padding-bottom: var(--tail); }
+    .order { gap: 5px; }
+    .grip { position: relative; cursor: grab; }
+    .grip[data-lifted] { color: var(--dark); background: var(--accent); }
+    .swipe-row { position: relative; overflow: hidden; border-radius: 10px; }
+    .swipe-row .item { position: relative; transform: translateX(var(--x)); transition: transform .25s ease-out; }
+    .dragging .swipe-row .item { transition: none; }
+    .remove { position: absolute; top: 0; bottom: 0; right: 0; border: 0; background: #8d403b; font-size: 12px; }
+    .input-label { display: grid; gap: 4px; color: var(--dim); font-size: 12px; }
+    .input-label input { width: 100%; min-height: 35px; border: 1px solid #75967b; border-radius: 7px; padding: 5px; background: #17201b; color: var(--ink); font-size: 16px; }
+    .soft-keys { display: grid; grid-template-columns: repeat(10,1fr); gap: 3px; padding: 5px; background: #16201a; }
+    .soft-keys i { display: grid; place-items: center; height: 13px; color: var(--ink); background: #3b493f; border-radius: 3px; font-size: 8px; font-style: normal; }
+    .capsule { position: absolute; left: 50%; top: 5px; z-index: 5; border-radius: 999px; background: #111a13; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px; white-space: nowrap; overflow: hidden; height: 20px; width: 42px; transform: translateX(-50%); transition: width .33s var(--spring), background .25s; }
+    .capsule.active { width: 123px; background: #31512c; }
+    .capsule span { opacity: 0; }
+    .capsule.active span { opacity: 1; }
+    .mini main { max-width: none; padding: 0; gap: 0; }
+    .mini header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .mini .stage { border: 0; border-radius: 0; padding: 3px; }
+    .mini .phone { height: max(130px,calc(100dvh - 37px)); width: min(93%,275px); padding: 3px; border-radius: 16px; }
+    .mini .screen { border-radius: 12px; }
+    .mini .chrome { padding: 3px 7px; font-size: 9px; }
+    .mini .content { padding: 6px; gap: 5px; }
+    .mini .content.tail { padding-bottom: var(--tail); }
+    .mini .render-board { height: 64px; min-height: 53px; padding: 5px; }
+    .mini .keyboard { width: 107px; padding: 3px; gap: 2px; }
+    .mini .key-row { gap: 2px; }
+    .mini .key-row i { min-height: 5px; }
+    .mini .item { min-height: 24px; padding: 2px 5px; }
+    .mini .pull-meter { top: 20px; }
+    .mini .controls { min-height: 32px; padding: 2px 5px; justify-content: center; gap: 4px; }
+    .mini .controls button { min-height: 25px; padding: 2px 7px; font-size: 11px; }
+    .mini .feedback { max-width: 15em; font-size: 10px; overflow-wrap: anywhere; }
+    .mini .section { min-height: 65px; }
+    .mini .split nav { gap: 3px; padding-block: 4px; }
+    .mini .split nav button { min-height: 24px; }
+    .mini .menu { grid-template-columns: repeat(3,minmax(0,1fr)); width: min(92%,245px); }
+    .mini .menu .render-board, .mini .menu h2, .mini .level-two .menu button { grid-column: 1 / -1; }
+    .mini .floating { width: 33px; height: 33px; }
+    .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  </style>
+</head>
+<body>
+<main>
+  <header><h1 id="title"></h1><p id="instruction"></p></header>
+  <div class="stage" role="region" aria-labelledby="title">
+    <div class="phone"><div class="screen">
+      <div class="chrome"><span class="brand">FIELD / 75</span><span class="levels" aria-hidden="true">● ◒ ▮</span></div>
+      <div class="viewport" tabindex="0"><div class="content"></div></div>
+    </div></div>
+  </div>
+  <div class="controls"><span class="feedback" role="status"></span></div>
+</main>
+<script>
+  'use strict';
+  const root = document.documentElement;
+  const query = new URLSearchParams(location.search);
+  const parsedEffect = Number(query.get('effect') || root.dataset.effect || 1);
+  const selected = Number.isInteger(parsedEffect) && parsedEffect >= 1 && parsedEffect <= 23 ? parsedEffect : 1;
+  root.classList.toggle('mini', (query.get('mode') || root.dataset.mode) === 'mini');
+  const reducedPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  let reducedByLab = false;
+  const reduced = () => reducedPreference.matches || reducedByLab;
+  const screen = document.querySelector('.screen');
+  const chrome = document.querySelector('.chrome');
+  const viewport = document.querySelector('.viewport');
+  const content = document.querySelector('.content');
+  const controls = document.querySelector('.controls');
+  const feedback = document.querySelector('.feedback');
+  const $ = (selector, parent = screen) => parent.querySelector(selector);
+  const set = (name, value) => screen.style.setProperty(`--${name}`, value);
+  const message = (value) => { feedback.textContent = value; };
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const phase = (value) => { screen.dataset.phase = value; };
+  const postpone = (callback, time) => reduced() ? callback() : setTimeout(callback, time);
+  const keyRow = `<div class="key-row">${'<i></i>'.repeat(10)}</div>`;
+  const board = (tone = '') => `<div class="render-board ${tone}" aria-hidden="true"><div class="keyboard">${keyRow.repeat(4)}</div></div>`;
+  const item = (label, value = '') => `<div class="item"><span>${label}</span>${value ? `<b>${value}</b>` : ''}</div>`;
+  const detail = () => `${board()}<h2>林中系列</h2><p class="note">轻量机械键盘</p>${item('雾绿 · 75 键','¥ 699')}`;
+  const chips = (labels) => `<div class="chips">${labels.map((label, index) => `<button type="button" class="small" aria-pressed="${index === 0}">${label}</button>`).join('')}</div>`;
+  const layers = ['产品介绍', '详细规格', '购买评价'];
+
+  function action(label, handler) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.addEventListener('click', handler);
+    controls.insertBefore(button, feedback);
+    return button;
+  }
+
+  function append(markup) {
+    screen.insertAdjacentHTML('beforeend', markup);
+    return screen.lastElementChild;
+  }
+
+  function makeLastSectionReachable(scroller, lastSection, offset = () => 0) {
+    const list = lastSection.parentElement;
+    list.classList.add('tail');
+    function resize() {
+      list.style.setProperty('--tail', `${Math.max(10, scroller.clientHeight - offset() - lastSection.offsetHeight + 10)}px`);
+    }
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(scroller);
+    observer.observe(lastSection);
+  }
+
+  function gesture(target, {start, move, end, cancel, enabled} = {}) {
+    let pointer;
+    target.classList.add('gesture');
+    target.addEventListener('pointerdown', (event) => {
+      if (pointer || event.button !== 0 || (enabled && !enabled(event))) return;
+      pointer = {id: event.pointerId, x: event.clientX, y: event.clientY};
+      target.setPointerCapture(event.pointerId);
+      screen.classList.add('dragging');
+      start?.(event);
+    });
+    function finish(event) {
+      if (pointer?.id !== event.pointerId) return;
+      screen.classList.remove('dragging');
+      const dx = event.clientX - pointer.x;
+      const dy = event.clientY - pointer.y;
+      pointer = null;
+      if (event.type === 'pointerup') end?.(dx, dy, event);
+      else if (cancel) cancel(event);
+      else end?.(0, 0, event);
+    }
+    target.addEventListener('pointermove', (event) => {
+      if (pointer?.id === event.pointerId) move?.(event.clientX - pointer.x, event.clientY - pointer.y, event);
+    });
+    target.addEventListener('pointerup', finish);
+    target.addEventListener('pointercancel', finish);
+    target.addEventListener('lostpointercapture', finish);
+  }
+
+  function play(node, frames, duration, done) {
+    if (reduced()) { done?.(); return; }
+    const motion = node.animate(frames, {duration, easing:'ease-out'});
+    motion.onfinish = () => done?.();
+    motion.oncancel = () => done?.();
+  }
+
+  function applyMotion() {
+    root.classList.toggle('reduce-motion', reduced());
+    if (reduced()) document.getAnimations().filter((animation) => !animation.animationName && !animation.transitionProperty).forEach((animation) => animation.cancel());
+  }
+  reducedPreference.addEventListener('change', applyMotion);
+  window.addEventListener('message', (event) => {
+    if (event.source !== window.parent || event.data?.channel !== 'frontend-slides-lab') return;
+    if (event.data.action === 'motion' && typeof event.data.value === 'boolean') {
+      reducedByLab = event.data.value;
+      applyMotion();
+    }
+    if (event.data.action === 'replay') controls.querySelector('button')?.click();
+  });
+  applyMotion();
+
+  function splash() {
+    content.innerHTML = detail();
+    let run = 0;
+    const overlay = append(`<div class="splash" hidden><div class="splash-mark"><div>${[...'FIELD'].map((letter, index) => `<span style="--i:${index}">${letter}</span>`).join('')}</div><small>75</small></div></div>`);
+    function start() {
+      const round = ++run;
+      overlay.classList.remove('release');
+      overlay.hidden = false;
+      phase('splash');
+      message('正在打开');
+      postpone(() => {
+        if (round !== run) return;
+        overlay.classList.add('release');
+        postpone(() => {
+          if (round !== run) return;
+          overlay.hidden = true;
+          phase('home');
+          message('首页已打开');
+        }, 460);
+      }, 720);
+    }
+    action('重播开屏', start);
+    start();
+  }
+
+  function headerScroll(collapsing) {
+    chrome.innerHTML = collapsing ? '<span class="brand">FIELD</span><span class="slim-title">林中系列</span><span class="levels">●</span>' : '<span class="brand">‹</span><span class="slim-title">林中系列</span><span class="levels">●</span>';
+    screen.classList.toggle('fade-nav', !collapsing);
+    content.innerHTML = `${collapsing ? '<h2 class="large-heading">林中系列</h2>' : ''}${board()}${layers.map((label) => `<div class="section detail-section"><h3>${label}</h3>${item('林中 75')}</div>`).join('')}`;
+    function update() {
+      const amount = clamp(viewport.scrollTop / 52, 0, 1);
+      set('shade', amount);
+      phase(amount >= .9 ? 'compact' : 'large');
+    }
+    viewport.addEventListener('scroll', update);
+    action('滚动对比', () => {
+      viewport.scrollTo({top: viewport.scrollTop > 20 ? 0 : 96, behavior: reduced() ? 'instant' : 'smooth'});
+      message('观察顶栏标题与底色');
+    });
+    update();
+  }
+
+  function pull(kind) {
+    content.innerHTML = `<div class="drift"><div class="tile">${board()}</div>${item('林中系列', '¥ 699')}${item('社区晒单')}</div>`;
+    const meter = append('<div class="pull-meter" role="status" hidden></div>');
+    const alternate = kind === 'floor' ? append('<div class="shade level-two" hidden><div class="menu"><h2>暮色系列 · 提前发布</h2><button type="button" class="primary">返回首页</button></div></div>') : null;
+    const threshold = kind === 'floor' ? 78 : 39;
+    let cycle = 0;
+    function reset() { set('y', '0px'); meter.hidden = true; }
+    function finish(delta) {
+      reset();
+      if (kind === 'bounce') {
+        phase('rest');
+        message('松手后已回到原位');
+        return;
+      }
+      if (kind === 'floor' && delta >= threshold) {
+        alternate.hidden = false;
+        phase('campaign');
+        message('已进入活动页');
+        return;
+      }
+      if (kind === 'floor' || Math.abs(delta) < threshold) return;
+      const refreshing = delta > 0;
+      const round = ++cycle;
+      meter.hidden = false;
+      meter.textContent = refreshing ? '◴ 正在刷新' : '◴ 正在加载';
+      phase(refreshing ? 'refreshing' : 'loading');
+      postpone(() => {
+        if (cycle !== round) return;
+        reset();
+        message(refreshing ? '已刷新首页' : '已加载一条新晒单');
+        if (!refreshing) $('.drift').insertAdjacentHTML('beforeend', item('新晒单 · 山谷来信'));
+        phase(refreshing ? 'refreshed' : 'loaded');
+      }, 550);
+    }
+    function move(delta) {
+      const distance = kind === 'refresh' ? delta : Math.max(0, delta);
+      phase('pulling');
+      set('y', `${Math.sign(distance) * (Math.sqrt(Math.abs(distance) + 28) - Math.sqrt(28)) * 8}px`);
+      if (kind === 'bounce') return;
+      meter.hidden = false;
+      meter.textContent = kind === 'floor' ? (distance >= threshold ? '松手进入活动页' : '继续向下拉') : (distance < 0 ? '上拉加载' : '下拉刷新');
+    }
+    gesture($('.tile'), {move: (_, dy) => move(dy), end: (_, dy) => finish(dy), cancel: reset});
+    if (alternate) $('button', alternate).addEventListener('click', () => { alternate.hidden = true; phase('home'); message('已返回首页'); });
+    if (alternate) gesture(alternate, {end: (_, dy) => { if (dy < -34) $('button', alternate).click(); }, enabled: (event) => !event.target.closest('button')});
+    function simulate(delta) { move(delta); postpone(() => finish(delta), 260); }
+    action(kind === 'bounce' ? '演示回弹' : kind === 'floor' ? '深拉进入' : '下拉刷新', () => {
+      if (alternate && !alternate.hidden) { $('button', alternate).click(); return; }
+      simulate(104);
+    });
+    if (kind === 'refresh') action('上拉加载', () => simulate(-72));
+  }
+
+  function like() {
+    content.innerHTML = `<div class="tile gesture" tabindex="0" role="button" aria-label="双击照片点赞">${board('mist')}</div>${item('近郊试打 · 第 3 城','♡ 24')}`;
+    const tile = $('.tile');
+    let previous = -1000;
+    function show(x = tile.clientWidth / 2, y = tile.clientHeight / 2) {
+      tile.querySelector('.heart')?.remove();
+      const mark = document.createElement('span');
+      mark.setAttribute('aria-hidden', 'true');
+      mark.className = 'heart';
+      mark.textContent = '♥';
+      mark.style.setProperty('--heart-x', `${x}px`);
+      mark.style.setProperty('--heart-y', `${y}px`);
+      tile.append(mark);
+      $('.item b').textContent = '♥ 25';
+      message('已点赞');
+      phase('liked');
+      setTimeout(() => mark.remove(), 870);
+    }
+    tile.addEventListener('pointerup', (event) => {
+      if (event.timeStamp - previous < 330) {
+        const bounds = tile.getBoundingClientRect();
+        show(event.clientX - bounds.left, event.clientY - bounds.top);
+        previous = -1000;
+      } else previous = event.timeStamp;
+    });
+    tile.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); show(); } });
+    action('演示双击点赞', () => show());
+  }
+
+  function contextMenu() {
+    content.innerHTML = `<div class="tile" tabindex="0" role="button" aria-label="长按照片打开菜单">${board('terracotta')}</div>${item('暖砖色 · 试用晒单')}`;
+    const tile = $('.tile');
+    const overlay = append(`<div class="shade" role="dialog" aria-label="照片菜单" hidden><div class="menu">${board('terracotta')}<button type="button" class="small">收藏</button><button type="button" class="small">分享预览</button><button type="button" class="small">关闭</button></div></div>`);
+    let timer;
+    function show() { overlay.hidden = false; phase('menu'); message('菜单已展开'); $('button', overlay).focus(); }
+    function close(text) { overlay.hidden = true; phase('closed'); message(text); tile.focus(); }
+    gesture(tile, {
+      start: () => { timer = setTimeout(show, 520); },
+      move: (dx, dy) => { if (Math.hypot(dx, dy) > 10) clearTimeout(timer); },
+      end: () => clearTimeout(timer), cancel: () => clearTimeout(timer)
+    });
+    tile.addEventListener('contextmenu', (event) => { event.preventDefault(); clearTimeout(timer); show(); });
+    tile.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); show(); } });
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay) close('菜单已收起');
+      if (event.target.matches('button')) close(event.target.textContent === '关闭' ? '菜单已收起' : `${event.target.textContent}已演示`);
+    });
+    overlay.addEventListener('keydown', (event) => { if (event.key === 'Escape') close('菜单已收起'); });
+    action('演示长按', show);
+  }
+
+  function edgeBall() {
+    content.innerHTML = `${board()}${item('新到配色', '3 款')}${item('社区晒单')}`;
+    const ball = append('<button type="button" class="floating" aria-label="拖动悬浮按钮">✳</button>');
+    let x = 0, y = 0;
+    function coordinates(nextX, nextY) {
+      ball.style.left = `${clamp(nextX, 4, screen.clientWidth - ball.offsetWidth - 4)}px`;
+      ball.style.top = `${clamp(nextY, chrome.offsetHeight + 4, screen.clientHeight - ball.offsetHeight - 4)}px`;
+    }
+    function snap(right) { coordinates(right ? screen.clientWidth : 0, ball.offsetTop); phase(right ? 'right' : 'left'); message(right ? '已吸附右边缘' : '已吸附左边缘'); }
+    gesture(ball, {
+      start: () => { x = ball.offsetLeft; y = ball.offsetTop; },
+      move: (dx, dy) => coordinates(x + dx, y + dy),
+      end: () => snap(ball.offsetLeft + ball.offsetWidth / 2 > screen.clientWidth / 2)
+    });
+    ball.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); snap(event.key === 'ArrowRight'); }
+    });
+    action('演示吸边', () => snap(screen.dataset.phase !== 'right'));
+  }
+
+  function stickyTabs() {
+    content.innerHTML = `${board()}<div class="sticky">${chips(layers)}</div>${layers.map((label, index) => `<section class="section detail-section" data-step="${index}"><h3>${label}</h3>${item(['极简布局','热插拔轴体','质感好评'][index])}</section>`).join('')}`;
+    const tabs = [...content.querySelectorAll('.sticky button')];
+    const sections = [...content.querySelectorAll('[data-step]')];
+    makeLastSectionReachable(viewport, sections.at(-1), () => $('.sticky').offsetHeight);
+    function update() {
+      const top = viewport.getBoundingClientRect().top + $('.sticky').offsetHeight + 10;
+      const atBottom = Math.ceil(viewport.scrollTop + viewport.clientHeight) >= viewport.scrollHeight;
+      const index = atBottom ? sections.length - 1 : Math.max(0, sections.findLastIndex((section) => section.getBoundingClientRect().top <= top));
+      tabs.forEach((tab, current) => tab.setAttribute('aria-pressed', current === index));
+      phase(String(index));
+    }
+    function go(index) {
+      viewport.scrollTo({top: sections[index].offsetTop - $('.sticky').offsetHeight - 5, behavior: reduced() ? 'instant' : 'smooth'});
+      message(`跳到${layers[index]}`);
+    }
+    tabs.forEach((tab, index) => tab.addEventListener('click', () => go(index)));
+    viewport.addEventListener('scroll', update);
+    action('切到下一节', () => go((Number(screen.dataset.phase) + 1) % sections.length));
+    update();
+  }
+
+  function stretchHeader() {
+    content.innerHTML = `<div class="tile">${board('mist')}</div>${item('林中系列','¥ 699')}${item('详细规格')}`;
+    const art = $('.tile .render-board');
+    function scale(amount) { art.style.transform = `scale(${amount})`; phase(amount > 1 ? 'stretched' : 'rest'); }
+    function reset() { art.style.transition = reduced() ? 'none' : 'transform .35s var(--spring)'; scale(1); }
+    gesture($('.tile'), {start: () => { art.style.transition = 'none'; }, move: (_, dy) => scale(1 + clamp(dy, 0, 125) / 175), end: reset, cancel: reset});
+    action('演示拉伸', () => { scale(1.52); message('图片随下拉放大'); postpone(reset, 460); });
+  }
+
+  function parallax() {
+    content.innerHTML = `<div class="scene-layer" tabindex="0" aria-label="移动指针模拟手机倾斜"><span class="planet"></span><span class="coaster"></span>${board()}</div>`;
+    const scene = $('.scene-layer');
+    let side = 1;
+    function offset(x, y) { set('x', `${x}px`); set('y', `${y}px`); phase(x || y ? 'tilted' : 'rest'); }
+    scene.addEventListener('pointermove', (event) => {
+      const rect = scene.getBoundingClientRect();
+      offset((event.clientX - rect.left - rect.width / 2) / 8, (event.clientY - rect.top - rect.height / 2) / 8);
+    });
+    scene.addEventListener('pointerleave', () => offset(0, 0));
+    gesture(scene, {move: (dx, dy) => offset(dx / 5, dy / 5), end: () => offset(0, 0)});
+    action('模拟手机倾斜', () => { offset(17 * side, 9); side *= -1; message('网页模拟 · 前后层反向错位'); });
+  }
+
+  function photo(kind) {
+    content.innerHTML = detail();
+    const layer = append(`<div class="image-view" role="dialog" aria-label="图片预览"><button type="button" class="small">关闭</button><div class="wide-view drift">${board('mist')}</div></div>`);
+    const view = $('.wide-view');
+    const closeButton = $('button', layer);
+    function reset() { set('y', '0px'); set('scale', 1); set('shade', 0); }
+    function show() { reset(); layer.hidden = false; phase('photo'); message('大图已打开'); }
+    function close() { reset(); layer.hidden = true; phase('closed'); message('已回到商品页'); }
+    closeButton.addEventListener('click', close);
+    layer.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
+    if (kind === 'pinch') {
+      const touches = new Map();
+      let distance = 0, zoom = 1, initialZoom = 1;
+      const touchDistance = () => {
+        const [a, b] = touches.values();
+        return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0;
+      };
+      function scale(value) {
+        zoom = clamp(value, .7, 2.6);
+        set('scale', zoom);
+        phase(zoom > 1 ? 'zoomed' : 'photo');
+        message(`${Math.round(zoom * 100)}%`);
+      }
+      view.classList.add('gesture');
+      view.addEventListener('pointerdown', (event) => {
+        if (touches.size === 2) return;
+        touches.set(event.pointerId, {x:event.clientX, y:event.clientY});
+        view.setPointerCapture(event.pointerId);
+        if (touches.size === 2) {
+          distance = touchDistance();
+          initialZoom = zoom;
+          const [first, second] = touches.values();
+          const bounds = layer.getBoundingClientRect();
+          const x = (first.x + second.x) / 2 - bounds.left;
+          const y = (first.y + second.y) / 2 - bounds.top;
+          view.style.transformOrigin = `${x}px ${y}px`;
+          screen.classList.add('dragging');
+        }
+      });
+      view.addEventListener('pointermove', (event) => {
+        if (!touches.has(event.pointerId)) return;
+        touches.set(event.pointerId, {x:event.clientX, y:event.clientY});
+        if (touches.size === 2 && distance > 0) scale(initialZoom * touchDistance() / distance);
+      });
+      const release = (event) => {
+        if (!touches.delete(event.pointerId)) return;
+        screen.classList.remove('dragging');
+        if (zoom < 1) scale(1);
+      };
+      for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) view.addEventListener(event, release);
+      action('演示缩放', () => { if (layer.hidden) show(); scale(zoom > 1 ? 1 : 1.65); });
+      action('复位', () => { if (layer.hidden) show(); scale(1); });
+    } else {
+      function move(delta) {
+        const distance = Math.max(0, delta);
+        set('y', `${distance}px`);
+        set('scale', 1 - Math.min(.28, distance / 380));
+        set('shade', clamp(distance / 200, 0, .62));
+        phase('dragged');
+      }
+      gesture(view, {move: (_, dy) => move(dy), end: (_, dy) => { if (dy > 49) close(); else show(); }, cancel: show});
+      action('演示下滑', () => { if (layer.hidden) show(); else { move(72); postpone(close, 320); } });
+    }
+    show();
+  }
+
+  function bottomSheet() {
+    content.innerHTML = `${detail()}<button type="button" class="primary buy">选择规格</button>`;
+    const overlay = append(`<div class="shade" hidden><section class="sheet" role="dialog" aria-label="选择规格"><button type="button" class="sheet-handle" aria-label="拖动或点击调整高度"></button><h2>选择规格</h2>${chips(['雾绿','薄暮棕','河雾蓝'])}<button type="button" class="small close">关闭</button></section></div>`);
+    const sheet = $('.sheet');
+    const handle = $('.sheet-handle');
+    let height = 59;
+    function adjust(value) { set('sheet', `${value}%`); height = value; }
+    function show() { overlay.hidden = false; adjust(59); phase('half'); message('半屏 · 向上拖动扩展'); handle.focus(); }
+    function close() { overlay.hidden = true; phase('closed'); message('规格已收起'); $('.buy').focus(); }
+    function expand() { adjust(94); phase('full'); message('接近全屏 · 向下拖动收起'); }
+    let startHeight;
+    gesture(handle, {
+      start: () => { startHeight = height; sheet.style.transition = 'none'; },
+      move: (_, dy) => adjust(clamp(startHeight - dy / screen.clientHeight * 100, 26, 96)),
+      end: (_, dy) => { sheet.style.transition = ''; if (dy < -24) expand(); else if (dy > 29) close(); else adjust(startHeight); },
+      cancel: () => { sheet.style.transition = ''; adjust(startHeight); }
+    });
+    $('.buy').addEventListener('click', show);
+    handle.addEventListener('click', (event) => { if (event.detail === 0) height >= 85 ? show() : expand(); });
+    $('.close', sheet).addEventListener('click', close);
+    overlay.addEventListener('click', (event) => { if (event.target === overlay) close(); });
+    overlay.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
+    const colors = [...sheet.querySelectorAll('.chips button')];
+    colors.forEach((color) => color.addEventListener('click', () => colors.forEach((item) => item.setAttribute('aria-pressed', color === item))));
+    action('演示弹层', () => { if (overlay.hidden) show(); else if (height < 85) expand(); else close(); });
+  }
+
+  function cart() {
+    chrome.innerHTML = '<span class="brand">FIELD / 75</span><span class="bag">购物袋 <b>0</b></span>';
+    content.innerHTML = `${detail()}<button type="button" class="primary buy">加入购物袋</button>`;
+    let count = 0, busy = false;
+    const bag = $('.bag');
+    function add() {
+      if (busy) return;
+      busy = true;
+      const frame = screen.getBoundingClientRect();
+      const art = $('.render-board').getBoundingClientRect();
+      const target = bag.getBoundingClientRect();
+      const start = [art.left + art.width / 2 - frame.left - 17, art.top + art.height / 2 - frame.top - 9];
+      const end = [target.right - frame.left - 17, target.top - frame.top];
+      const flight = append('<i class="cart-flight" aria-hidden="true"></i>');
+      flight.style.left = `${start[0]}px`;
+      flight.style.top = `${start[1]}px`;
+      const dx = end[0] - start[0], dy = end[1] - start[1];
+      phase('flight');
+      play(flight, [
+        {transform:'translate(0, 0) scale(1)'},
+        {transform:`translate(${dx * .55}px, ${dy * .76 - 18}px) scale(.88)`},
+        {transform:`translate(${dx}px, ${dy}px) scale(.35)`}
+      ], 490, () => {
+        flight.remove();
+        bag.classList.remove('shake');
+        void bag.offsetWidth;
+        bag.classList.add('shake');
+        $('.bag b').textContent = ++count;
+        phase('added');
+        message(`购物袋里有 ${count} 件商品`);
+        busy = false;
+      });
+    }
+    $('.buy').addEventListener('click', add);
+    action('演示飞入', add);
+  }
+
+  function back() {
+    content.innerHTML = `<h2>键盘目录</h2>${board('mist')}${item('河雾蓝 · 75 键','¥ 699')}`;
+    const page = append(`<div class="page-top drift"><div class="content">${detail()}</div></div>`);
+    const edge = append('<span class="scene-edge" aria-label="从左边向右拖动">❯</span>');
+    function show() { set('x', '0px'); page.hidden = false; edge.hidden = false; phase('detail'); message('从左缘向右拖动'); }
+    function go() {
+      set('x', `${screen.clientWidth}px`);
+      phase('returning');
+      postpone(() => { page.hidden = true; edge.hidden = true; phase('list'); message('已返回键盘目录'); }, 325);
+    }
+    gesture(edge, {move: (dx) => set('x', `${clamp(dx, 0, screen.clientWidth)}px`), end: (dx) => { if (dx >= screen.clientWidth * .5) go(); else show(); }, cancel: show});
+    action('演示侧滑', () => { if (page.hidden) show(); else if (screen.dataset.phase !== 'returning') go(); });
+    show();
+  }
+
+  function swipeCards() {
+    const colors = [['雾绿',''], ['暖砖','terracotta'], ['河雾蓝','mist']];
+    let index = 0, busy = false;
+    content.innerHTML = '<div class="stack-card"></div>';
+    const stack = $('.stack-card');
+    function render() { const [name, tone] = colors[index]; stack.innerHTML = `<div class="tile">${board(tone)}${item(name, `${index + 1} / ${colors.length}`)}</div>`; }
+    function next(direction) {
+      if (busy) return;
+      busy = true;
+      const previous = colors[index][0];
+      set('x', `${direction * screen.clientWidth * 1.35}px`);
+      phase('swiped');
+      message(`${previous} · ${direction > 0 ? '已保留' : '已跳过'}`);
+      postpone(() => { set('x', '0px'); index = (index + 1) % colors.length; render(); phase(`card-${index}`); busy = false; }, 225);
+    }
+    gesture(stack, {enabled: () => !busy, move: (dx) => set('x', `${dx}px`), end: (dx) => { if (Math.abs(dx) > 55) next(Math.sign(dx)); else set('x', '0px'); }});
+    action('左滑跳过', () => next(-1));
+    action('右滑保留', () => next(1));
+    render();
+    phase('card-0');
+  }
+
+  function categoryScroll() {
+    const categories = ['键帽','轴体','配件','桌垫'];
+    const names = ['双色键帽','轻段落轴','磁吸手托','薄雾桌垫'];
+    content.className = 'split';
+    viewport.style.overflow = 'hidden';
+    content.innerHTML = `<nav aria-label="商品分类">${categories.map((name, index) => `<button type="button" class="small" aria-pressed="${index === 0}">${name}</button>`).join('')}</nav><div class="viewport" tabindex="0" aria-label="各类商品"><div class="content">${categories.map((name, index) => `<section class="section"><h3>${name}</h3>${item(names[index], '¥ 99')}</section>`).join('')}</div></div>`;
+    const scroller = $('.split .viewport');
+    const sections = [...content.querySelectorAll('.section')];
+    const buttons = [...content.querySelectorAll('nav button')];
+    makeLastSectionReachable(scroller, sections.at(-1));
+    function sync(index) {
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+      phase(String(index));
+    }
+    function go(index) {
+      scroller.scrollTo({top:sections[index].offsetTop - 5, behavior:reduced() ? 'instant' : 'smooth'});
+      message(`查看${categories[index]}`);
+    }
+    buttons.forEach((button, index) => button.addEventListener('click', () => go(index)));
+    scroller.addEventListener('scroll', () => {
+      const atEnd = Math.ceil(scroller.scrollTop + scroller.clientHeight) >= scroller.scrollHeight;
+      sync(atEnd ? sections.length - 1 : Math.max(0, sections.findLastIndex((section) => section.offsetTop - 15 <= scroller.scrollTop)));
+    });
+    action('切换到下一类', () => go((Number(screen.dataset.phase) + 1) % buttons.length));
+    sync(0);
+  }
+
+  function reorder() {
+    const names = ['林中 75','河雾蓝','晚霞轴','磁吸手托','薄雾桌垫'];
+    content.classList.add('order');
+    content.innerHTML = names.map((label) => `<button type="button" class="item grip gesture" aria-label="${label}，拖动排序或使用上下方向键"><span>${label}</span><b aria-hidden="true">☰</b></button>`).join('');
+    viewport.setAttribute('aria-label','可重排的收藏');
+    function shift(row, targetIndex) {
+      const rows = [...content.children];
+      const previous = rows.indexOf(row);
+      const index = clamp(targetIndex, 0, rows.length - 1);
+      if (index === previous) return;
+      if (index < previous) rows[index].before(row);
+      else rows[index].after(row);
+      phase('reordered');
+      message(`${row.firstElementChild.textContent}移动到第 ${index + 1} 位`);
+    }
+    let timer, movingRow;
+    function stop() { clearTimeout(timer); movingRow?.removeAttribute('data-lifted'); movingRow = null; }
+    gesture(content, {
+      enabled: (event) => Boolean(event.target.closest('.grip')),
+      start: (event) => {
+        const row = event.target.closest('.grip');
+        timer = setTimeout(() => { movingRow = row; movingRow.dataset.lifted = ''; }, 330);
+      },
+      move: (_, dy, event) => {
+        if (!movingRow) { if (Math.abs(dy) > 15) clearTimeout(timer); return; }
+        const bounds = viewport.getBoundingClientRect();
+        if (event.clientY > bounds.bottom - 20) viewport.scrollTop += 10;
+        if (event.clientY < bounds.top + 20) viewport.scrollTop -= 10;
+        const items = [...content.children];
+        const index = items.findIndex((item) => event.clientY <= item.getBoundingClientRect().top + item.offsetHeight / 2);
+        const current = items.indexOf(movingRow);
+        if (Math.abs(dy) > 12) shift(movingRow, index < 0 ? items.length - 1 : (index > current ? index - 1 : index));
+      },
+      end: stop, cancel: stop
+    });
+    [...content.children].forEach((row) => {
+      row.addEventListener('keydown', (event) => {
+        if (!['ArrowUp','ArrowDown'].includes(event.key)) return;
+        event.preventDefault();
+        shift(row, [...content.children].indexOf(row) + (event.key === 'ArrowUp' ? -1 : 1));
+        row.focus();
+      });
+    });
+    action('首项移到第二位', () => shift(content.firstElementChild, 1));
+  }
+
+  function rowActions() {
+    content.innerHTML = `<div class="swipe-row"><button type="button" class="remove" tabindex="-1">移除</button>${item('雾绿 · 75 键','¥ 699')}</div>${item('晚霞轴','¥ 89')}`;
+    const row = $('.swipe-row');
+    const revealButton = $('.remove');
+    let offset = 0;
+    function move(value) { set('x', `${value}px`); }
+    function reveal() { offset = -56; move(offset); revealButton.tabIndex = 0; phase('revealed'); message('已露出移除按钮'); }
+    function reset() { offset = 0; move(0); revealButton.tabIndex = -1; row.hidden = false; phase('normal'); message('购物袋已复位'); }
+    function removeItem() { row.hidden = true; phase('removed'); message('示例商品已移除'); }
+    gesture($('.swipe-row .item'), {
+      move: (dx) => move(clamp(offset + dx, -screen.clientWidth, 0)),
+      end: (dx) => { if (offset + dx < -128) removeItem(); else if (offset + dx < -30) reveal(); else reset(); }
+    });
+    revealButton.addEventListener('click', removeItem);
+    action('演示左滑', () => { if (row.hidden) reset(); else if (offset) removeItem(); else reveal(); });
+  }
+
+  function keyboardAvoidance() {
+    content.innerHTML = `<h2>收货地址</h2>${item('收货人')}${item('联系电话')}<label class="input-label">详细地址<input type="text" inputmode="none" placeholder="可编辑的示例地址"></label>`;
+    const keys = append(`<div class="soft-keys" aria-hidden="true" hidden>${[...'QWERTYUIOPASDFGHJKL ZXCVBNM .'].map((letter) => `<i>${letter}</i>`).join('')}</div>`);
+    const input = $('input');
+    function show() { keys.hidden = false; phase('keyboard'); input.scrollIntoView({block:'nearest', behavior:reduced() ? 'instant' : 'smooth'}); message('网页模拟 · 输入框保持可见'); }
+    function hide() { keys.hidden = true; phase('normal'); message('模拟键盘已收起'); }
+    input.addEventListener('focus', show);
+    input.addEventListener('keydown', (event) => { if (event.key === 'Escape') input.blur(); });
+    input.addEventListener('blur', hide);
+    action('模拟键盘弹出', () => input.focus());
+    action('收起键盘', hide);
+  }
+
+  function capsule() {
+    content.innerHTML = `<h2>模拟结算</h2>${item('林中 75','¥ 699')}<button type="button" class="primary pay">模拟支付</button>`;
+    const banner = append('<div class="capsule" aria-hidden="true"><span>✓ 支付成功</span></div>');
+    let timer;
+    function pay() {
+      clearTimeout(timer);
+      banner.classList.add('active');
+      phase('paid');
+      message('网页模拟 · 支付成功');
+      timer = setTimeout(() => { banner.classList.remove('active'); phase('closed'); }, 2250);
+    }
+    $('.pay').addEventListener('click', pay);
+    action('演示提示胶囊', pay);
+  }
+
+  const effects = [
+    ['开屏动画','重播，从品牌键帽到首页。',splash],
+    ['大标题折叠','向上滚动，观察大标题进入顶栏。',() => headerScroll(true)],
+    ['橡皮筋回弹','下拉商品图，感受越拉越难并松手。',() => pull('bounce')],
+    ['下拉刷新 / 上拉加载','上下拖动商品图，或点击按钮比较。',() => pull('refresh')],
+    ['下拉二楼','超过普通刷新距离后松手，打开活动页。',() => pull('floor')],
+    ['双击点赞','双击或轻点两次照片，在点击处出现爱心。',like],
+    ['长按菜单','长按图片，查看照片操作菜单。',contextMenu],
+    ['吸边悬浮球','拖动圆球，松手后吸到较近的屏幕边缘。',edgeBall],
+    ['导航栏渐变','向上滚动，观察标题与顶栏底色。',() => headerScroll(false)],
+    ['吸顶','滚动或切换标签，观察标签停在顶部并跟随章节。',stickyTabs],
+    ['下拉放大头图','拖动顶图，观察缩放与松手复位。',stretchHeader],
+    ['陀螺仪视差','网页模拟。移动指针或点击按钮让图层相对位移。',parallax],
+    ['双指缩放','有触屏时用两指捏合，也可用按钮对比尺寸。',() => photo('pinch')],
+    ['下滑关闭','往下拖动大图，超过阈值返回详情。',() => photo('dismiss')],
+    ['半屏弹层','打开规格，拖动把手展开或向下收起。',bottomSheet],
+    ['飞入购物车','模拟加购，查看商品缩略图的弧线路径。',cart],
+    ['侧滑返回','从左缘拖动页面，拖过一半返回目录。',back],
+    ['滑动卡片','左右滑动决定保留或跳过，再查看下一张。',swipeCards],
+    ['分类联动','点击左侧分类或滚动右栏，检查选中状态。',categoryScroll],
+    ['拖拽排序','长按条目后拖动，可使用方向键排序。',reorder],
+    ['左滑操作','把第一项往左拖动，露出移除操作。',rowActions],
+    ['键盘顶起','网页模拟。聚焦输入框，观察模拟键盘弹起后输入框的位置。',keyboardAvoidance],
+    ['动态提示胶囊','网页模拟。触发模拟支付，查看屏幕顶部的提示变化。',capsule]
+  ];
+  const [title, instruction, run] = effects[selected - 1];
+  document.title = `${title} · 移动交互动效`;
+  document.querySelector('#title').textContent = title;
+  document.querySelector('#instruction').textContent = instruction;
+  viewport.setAttribute('aria-label', `${title}演示区`);
+  screen.dataset.effect = selected;
+  run();
+</script>
+</body>
+</html>

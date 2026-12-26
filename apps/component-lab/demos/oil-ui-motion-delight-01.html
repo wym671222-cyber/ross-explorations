@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>红色满溢晕开（点赞）</title>
+<!-- MIT License
+
+Copyright (c) 2026 oil-oil
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>
+:root {
+  /* snap：开关、选中滑块、勾选、小控件换位；过冲 0% */
+  --spring-snap: linear(0, 0.0543, 0.1756, 0.3201, 0.4626, 0.59, 0.697, 0.7828, 0.8491, 0.8987, 0.9346, 0.9598, 0.977, 0.9883, 1);
+  --spring-snap-duration: 229ms;
+  /* glide：面板、抽屉、气泡、展开收起；过冲 0% */
+  --spring-glide: linear(0, 0.0246, 0.0841, 0.1626, 0.2493, 0.3371, 0.4216, 0.5002, 0.5716, 0.6352, 0.6912, 0.7399, 0.7819, 0.8178, 0.8483, 0.8741, 0.8958, 0.9139, 0.9291, 0.9417, 0.9521, 0.9608, 0.9679, 0.9738, 0.9786, 0.9826, 0.9858, 0.9885, 0.9906, 0.9924, 0.9939, 1);
+  --spring-glide-duration: 497ms;
+  /* flow：视图切换、大面积位移、首屏主角；过冲 0% */
+  --spring-flow: linear(0, 0.0177, 0.0621, 0.123, 0.1927, 0.2662, 0.3397, 0.4107, 0.4778, 0.54, 0.5969, 0.6483, 0.6943, 0.7353, 0.7714, 0.8032, 0.831, 0.8552, 0.8762, 0.8943, 0.91, 0.9234, 0.935, 0.9448, 0.9533, 0.9605, 0.9666, 0.9718, 0.9762, 0.9799, 0.9831, 0.9858, 0.9881, 0.99, 0.9916, 0.9929, 0.9941, 1);
+  --spring-flow-duration: 592ms;
+  /* pop：只给小物件：徽章、点赞、成功标记；过冲 5.4% */
+  --spring-pop: linear(0, 0.0424, 0.1461, 0.2814, 0.4268, 0.5671, 0.6931, 0.7997, 0.8852, 0.9501, 0.9965, 1.027, 1.0449, 1.0529, 1.054, 1.0504, 1.0441, 1.0365, 1.0286, 1.0212, 1.0147, 1.0092, 1);
+  --spring-pop-duration: 351ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-exit: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:#242922;background:#f4f4ee;font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+.oil-heading{max-width:630px;padding:clamp(18px,4vh,40px) 20px 0;margin:auto}
+.oil-heading h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.04em;margin:0}.oil-heading p{margin:6px 0;color:#62695f}
+.oil-canvas{min-height:64vh;padding:16px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.oil-canvas>*{max-width:100%}
+.oil-restart{display:block;margin:6px auto 18px;border:1px solid #cbd0c4;background:transparent;color:#475144;padding:5px 12px;border-radius:20px;cursor:pointer}
+.scroll-scene .oil-canvas{display:block;padding:0;margin:auto;width:min(760px,100%)}.scroll-scene:has(#onetake) .oil-canvas{width:100%}
+html[data-mode="mini"] .oil-heading,html[data-mode="mini"] .oil-restart{display:none}
+html[data-mode="mini"] .oil-canvas{min-height:100dvh;padding:6px}
+html[data-mode="mini"] .scroll-scene .oil-canvas{padding:0}
+button,input,select{font-family:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #538879;outline-offset:2px}
+</style>
+<style>
+.post { position: relative; width: 320px; border-radius: 16px; overflow: hidden; background: #fff; border: 1px solid #e4e4e7; }
+.post-head { display: flex; align-items: center; gap: 8px; padding: 10px 14px; font-size: 13px; font-weight: 600; }
+.post-head i { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #5f7f6c, #22302a); }
+.post-photo { position: relative; height: 190px; overflow: hidden; background: linear-gradient(145deg, #3e5a4b 0%, #22302a 58%, #c8a97e 100%); }
+.post-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px 12px; font-size: 13px; }
+.splash { position: absolute; left: 160px; top: 95px; width: 300px; height: 300px; margin: -150px 0 0 -150px; pointer-events: none; }
+.splash svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.splash .heart { fill: #d65f55; filter: drop-shadow(0 6px 14px rgba(120,24,18,.35)); }
+.splash .ring { fill: none; stroke: #d65f55; opacity: 0; }
+.splash .pop, .splash .drop { opacity: 0; }
+.splash .drop { fill: #d65f55; }
+.splash .glow { position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(circle, rgba(236,120,104,.45), rgba(236,120,104,0) 65%); opacity: 0; }
+.splash svg * { transform-box: fill-box; transform-origin: center; }
+.like { position: relative; width: 24px; height: 22px; }
+.like svg { position: absolute; left: -10px; top: -10px; width: 44px; height: 42px; overflow: visible; }
+.like .outline { fill: none; stroke: #1f2a24; stroke-width: 1.6; transition: stroke 160ms var(--ease-out) 260ms; }
+.like .level { transform: translateY(22px); transition: transform 380ms cubic-bezier(.3,.7,.2,1); }
+.post[data-liked="true"] .like .level { transform: translateY(0); }
+.post[data-liked="true"] .like .outline { stroke: #d0625a; }
+.count { position: relative; display: inline-flex; height: 18px; overflow: hidden; font-variant-numeric: tabular-nums; font-weight: 600; }
+.count .roll { position: relative; display: inline-block; width: .62em; }
+.count .roll b { position: absolute; left: 0; top: 0; font-weight: 600; transition: translate var(--spring-snap-duration) var(--spring-snap), opacity 140ms var(--ease-out); }
+.count .roll .to { translate: 0 100%; opacity: 0; }
+.post[data-liked="true"] .count .from { translate: 0 -100%; opacity: 0; }
+.post[data-liked="true"] .count .to { translate: 0 0; opacity: 1; }
+.like-trigger { margin-left: auto; padding: 6px 12px; border: 0; border-radius: 999px; background: #18181b; color: #fff; font: inherit; font-size: 12px; cursor: pointer; transition: scale 100ms var(--ease-out); }
+.like-trigger:active { scale: 0.96; }
+@media (prefers-reduced-motion: reduce) { .like .level, .count .roll b { transition: none; } }
+</style>
+<style id="oil-reduced" media="(prefers-reduced-motion: reduce)">
+ .like .level, .count .roll b { transition: none; } 
+*,*::before,*::after{animation-iteration-count:1!important;animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+</style>
+</head>
+<body class="single-scene">
+<header class="oil-heading"><h1>红色满溢晕开（点赞）</h1><p>物理感受：双击画面时，大心形像一滴落在画布上的红色颜料先压扁鼓起，停顿蓄力并向外胀满到极限后被戳破，红色顺着心形轮廓向外荡开两圈由粗变细的心形涟漪，同时沿着法线方向甩出 7 颗先拉长再收圆下坠的小液滴，照片底层晕开一团柔和暖色后慢慢退去；下方操作栏的小心形液面同步涨满轻弹，数字顺势上滚。适合场景：摄影、插画、手账与内容社区的双击喜欢。</p></header>
+<main class="oil-canvas" aria-label="红色满溢晕开（点赞）互动示例">
+<div class="post" id="scene-like" data-liked="false">
+  <div class="post-head"><i></i>池畔写生</div>
+  <div class="post-photo">
+    <div class="splash" aria-hidden="true">
+      <span class="glow"></span>
+      <svg viewBox="0 0 260 260">
+        <g transform="translate(15,-30)">
+          <path class="ring r1" d="M130 214 124 208.8C102.8 189.6 88.8 177.2 88.8 160.4 88.8 146.8 99.4 136.2 113 136.2c7.8 0 15.2 3.6 17 9.4 1.8-5.8 9.2-9.4 17-9.4 13.6 0 24.2 10.6 24.2 24.2 0 16.8-14 29.2-35.2 48.4L130 214Z"/>
+          <path class="ring r2" d="M130 214 124 208.8C102.8 189.6 88.8 177.2 88.8 160.4 88.8 146.8 99.4 136.2 113 136.2c7.8 0 15.2 3.6 17 9.4 1.8-5.8 9.2-9.4 17-9.4 13.6 0 24.2 10.6 24.2 24.2 0 16.8-14 29.2-35.2 48.4L130 214Z"/>
+          <g class="pop"><path class="heart" d="M130 214 124 208.8C102.8 189.6 88.8 177.2 88.8 160.4 88.8 146.8 99.4 136.2 113 136.2c7.8 0 15.2 3.6 17 9.4 1.8-5.8 9.2-9.4 17-9.4 13.6 0 24.2 10.6 24.2 24.2 0 16.8-14 29.2-35.2 48.4L130 214Z"/></g>
+          <g class="drops"></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="post-bar">
+    <span class="like" aria-hidden="true">
+      <svg viewBox="-10 -10 44 42">
+        <defs><clipPath id="hc"><path d="M12 21.2 10.5 19.9C5.2 15.1 1.7 12 1.7 8.1 1.7 5 4.1 2.6 7.2 2.6c1.8 0 3.5.8 4.8 2.2 1.3-1.4 3-2.2 4.8-2.2 3.1 0 5.5 2.4 5.5 5.5 0 3.9-3.5 7-8.8 11.8L12 21.2Z"/></clipPath></defs>
+        <g clip-path="url(#hc)"><rect class="level" x="0" y="0" width="24" height="24" fill="#d0625a"/></g>
+        <path class="outline" d="M12 21.2 10.5 19.9C5.2 15.1 1.7 12 1.7 8.1 1.7 5 4.1 2.6 7.2 2.6c1.8 0 3.5.8 4.8 2.2 1.3-1.4 3-2.2 4.8-2.2 3.1 0 5.5 2.4 5.5 5.5 0 3.9-3.5 7-8.8 11.8L12 21.2Z"/>
+      </svg>
+    </span>
+    <span class="count"><span>1,20</span><span class="roll"><b class="from">3</b><b class="to">4</b></span></span>
+    <span style="color:#8a918b">次喜欢</span>
+    <button class="like-trigger" type="button">双击点赞</button>
+  </div>
+</div>
+</main><button type="button" class="oil-restart">重置演示</button>
+<script>
+(() => {
+const root = document.documentElement;
+const query = new URLSearchParams(location.search);
+if (query.get('mode') === 'mini') root.dataset.mode = 'mini';
+root.dataset.effect = String(67);
+const source = '<!doctype html>' + root.outerHTML;
+const systemPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const oilReduced = () => root.dataset.labReduced === 'true' || systemPreference.matches;
+function restart(parentReduced = root.dataset.labReduced === 'true') {
+  const clean = new DOMParser().parseFromString(source, 'text/html').documentElement;
+  clean.dataset.labReduced = String(parentReduced);
+  document.open(); document.write('<!doctype html>' + clean.outerHTML); document.close();
+}
+if (oilReduced()) document.getElementById('oil-reduced').media = 'all';
+systemPreference.addEventListener('change', () => restart(), {once:true});
+addEventListener('message', ({source: sender, data}) => {
+  if (sender !== parent || data?.channel !== 'frontend-slides-lab' || data.action !== 'motion' || typeof data.value !== 'boolean') return;
+  if (data.value !== (root.dataset.labReduced === 'true')) restart(data.value);
+});
+document.querySelector('.oil-restart').addEventListener('click', () => restart());
+(() => {
+const { reduced } = (() => {
+const reduced = () => oilReduced();
+return { reduced };
+})();
+
+document.querySelectorAll('.post').forEach((root) => {
+  const splash = root.querySelector('.splash');
+  const pop = splash.querySelector('.pop');
+  const rings = [...splash.querySelectorAll('.ring')];
+  const glow = splash.querySelector('.glow');
+  const dropsG = splash.querySelector('.drops');
+  const SVG = 'http://www.w3.org/2000/svg';
+  const DROPS = [[100, 150, -150, 38, 4.2], [96, 182, 175, 34, 3.4], [112, 204, 135, 30, 3], [148, 204, 45, 30, 3], [164, 182, 5, 34, 3.4], [160, 150, -30, 38, 4.2], [130, 146, -90, 30, 3.2]];
+  const drops = DROPS.map(([x, y]) => {
+    const c = document.createElementNS(SVG, 'circle');
+    c.setAttribute('class', 'drop'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', '1');
+    dropsG.appendChild(c); return c;
+  });
+  const SOFT = 'cubic-bezier(.2,.75,.3,1)';
+
+  function trigger(x = 160, y = 95) {
+    root.dataset.liked = 'false';
+    void root.offsetWidth;
+    root.dataset.liked = 'true';
+    if (reduced()) return;
+    splash.style.left = `${x}px`; splash.style.top = `${y}px`;
+    pop.animate([
+      { transform: 'scale(.2)', opacity: 0 },
+      { transform: 'scale(1.12, .96)', opacity: 1, offset: .26, easing: 'cubic-bezier(.3,.7,.3,1)' },
+      { transform: 'scale(.96, 1.04)', opacity: 1, offset: .4 },
+      { transform: 'scale(1.0)', opacity: 1, offset: .5, easing: 'cubic-bezier(.5,0,.75,0)' },
+      { transform: 'scale(1.16)', opacity: 1, offset: .66, easing: 'cubic-bezier(.3,0,.2,1)' },
+      { transform: 'scale(.6)', opacity: 0 },
+    ], { duration: 640, fill: 'forwards' });
+    const burst = 420;
+    rings.forEach((r, i) => {
+      r.animate([
+        { transform: 'scale(1)', strokeWidth: 7 - i * 2.5, opacity: .9 - i * .25 },
+        { transform: `scale(${1.6 + i * .35})`, strokeWidth: .5, opacity: 0 },
+      ], { duration: 760 + i * 180, delay: burst + i * 120, easing: SOFT, fill: 'forwards' });
+    });
+    drops.forEach((c, i) => {
+      const [, , deg, dist, r] = DROPS[i];
+      const a = (deg * Math.PI) / 180, dx = Math.cos(a) * dist, dy = Math.sin(a) * dist;
+      c.animate([
+        { transform: `translate(0,0) rotate(${deg}deg) scale(0)`, opacity: 1 },
+        { transform: `translate(${dx * .45}px,${dy * .45}px) rotate(${deg}deg) scale(${r * 1.5}, ${r * .75})`, opacity: 1, offset: .25 },
+        { transform: `translate(${dx * .9}px,${dy * .9}px) rotate(${deg}deg) scale(${r})`, opacity: 1, offset: .6 },
+        { transform: `translate(${dx}px,${dy + 8}px) rotate(${deg}deg) scale(${r * .3})`, opacity: 0 },
+      ], { duration: 720, delay: burst + 10, easing: SOFT, fill: 'forwards' });
+    });
+    glow.animate([{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'scale(1)', offset: .3 }, { opacity: 0, transform: 'scale(1.35)' }], { duration: 1100, delay: burst, easing: SOFT, fill: 'forwards' });
+    root.querySelector('.like svg').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.2)', offset: .4 }, { transform: 'scale(.95)', offset: .72 }, { transform: 'scale(1)' }], { duration: 460, delay: 340, easing: 'cubic-bezier(.3,.7,.3,1)' });
+  }
+
+  root.querySelector('.like-trigger').addEventListener('click', () => trigger());
+  root.querySelector('.post-photo').addEventListener('dblclick', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    trigger(e.clientX - r.left, e.clientY - r.top);
+  });
+});
+})();
+})();
+</script>
+</body>
+</html>

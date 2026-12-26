@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滚动接力行动栏</title>
+<style>
+
+:root { color-scheme: light; --ink:#222523; --muted:#59625a; --paper:#f4f2ea; --rule:#252a2738; --accent:#283e34; --button-ink:#fff; font: 400 16px/1.45 system-ui,sans-serif; color:var(--ink); background:var(--paper); }
+*, *::before, *::after { box-sizing:border-box; }
+body, h1, h2, p, ul { margin:0; }
+a, button { font:inherit; color:inherit; }
+button { cursor:pointer; }
+button:focus-visible, a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+[hidden] { display:none !important; }
+.wrap { width:min(100%,72rem); min-height:100svh; padding:clamp(1rem,5vw,4rem); margin:auto; display:grid; align-content:center; }
+.tagline { max-width:32em; color:var(--muted); }
+.split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(1rem,4vw,4rem); }
+.controls { display:flex; flex-wrap:wrap; gap:.4rem; }
+.controls button, .action { padding:.48em .78em; border-radius:.26em; border:1px solid var(--rule); background:transparent; line-height:1.2; font-size:.85em; }
+.controls button[aria-pressed="true"], .controls .action, .action { background:var(--accent); border-color:var(--accent); color:var(--button-ink); }
+.action[disabled] { opacity:.55; cursor:default; }
+h1 { font-size:clamp(2rem,6.6vw,5.8rem); line-height:.97; letter-spacing:-.055em; font-weight:600; }
+h2 { font-size:clamp(1.3rem,4.8vw,2.1rem); line-height:1.1; letter-spacing:-.03em; }
+.copy { display:grid; align-content:center; justify-items:start; gap:clamp(.55rem,2vw,1.3rem); min-width:0; }
+.status { min-height:1.15em; color:var(--muted); font-size:.82em; }
+@media (max-width:660px) { html:not([data-mode="mini"]) .split { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; } }
+html[data-reduced] *, html[data-reduced] *::before, html[data-reduced] *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
+html[data-mode="mini"] { font-size:11px; }
+html[data-mode="mini"] .wrap { padding:.85rem 1rem; }
+html[data-mode="mini"] h1 { font-size:clamp(1.4rem,7.3vw,2.15rem); }
+html[data-mode="mini"] h2 { font-size:1.15rem; }
+html[data-mode="mini"] .controls button,html[data-mode="mini"] .action { padding:.38em .55em; min-height:24px; }
+html[data-mode="mini"] .copy { gap:.6rem; }
+html[data-mode="mini"] .split { gap:.7rem; }
+@media (max-height:150px) {
+  html[data-mode="mini"] .wrap { padding:.45rem .65rem; }
+  html[data-mode="mini"] .copy { gap:.4rem; }
+  html[data-mode="mini"] .controls { gap:.3rem; }
+  html[data-mode="mini"] .controls button, html[data-mode="mini"] .action { min-height:22px; }
+}
+
+:root { --paper:#e9efe1; --ink:#1d342b; --muted:#36554a; --rule:#55705c65; --accent:#273f32; }
+.panel { min-height:100svh; display:grid; align-content:center; justify-items:start; gap:1.05rem; padding:clamp(1.1rem,8vw,7rem) max(6vw,calc((100vw - 65rem)/2)); }
+.panel:nth-child(2) { background:#dce8d4; }
+.panel:nth-child(3) { background:#c7d9c0; }
+.panel:last-child { background:#eceddb; }
+.panel .action { text-decoration:none; }
+.float { position:fixed; z-index:4; inset:auto max(1rem,calc((100vw - 62rem)/2)) 1rem; background:#f4f8e8; border:1px solid var(--rule); border-radius:.45rem; box-shadow:0 .4rem 1.6rem #263d2430; padding:.52rem .66rem; display:flex; align-items:center; justify-content:space-between; gap:.7rem; }
+html[data-mode="mini"] .panel { padding:.9rem 1rem 2.6rem; gap:.5rem; }
+html[data-mode="mini"] .float { bottom:.35rem; }
+
+</style>
+</head>
+<body>
+
+<main>
+  <section class="panel"><h1>保养你的木器</h1><p class="tagline">一套从清洁到补油的小课。</p><div class="controls"><button type="button" class="action" data-jump="booking" id="intro-cta">查看课程安排</button><button type="button" data-jump="cleaning">先看课程内容 ↓</button></div></section>
+  <section class="panel" id="cleaning" tabindex="-1"><h2>温和清洁</h2><p>辨认表面涂层，先用微湿棉布处理。</p></section>
+  <section class="panel"><h2>薄涂补油</h2><p>练习顺着木纹铺开，避免残留。</p></section>
+  <section class="panel" id="booking" tabindex="-1"><h2>课程安排</h2><p>每周三和周六，单次 45 分钟。</p><button type="button" class="action" id="end-cta">查看携带物品</button><p id="packing" hidden role="status">请带一件待保养木器及一块纯棉布。</p></section>
+</main>
+<aside class="float" hidden><span>木器保养小课</span><button type="button" class="action" data-jump="booking">查看课程安排</button></aside>
+<script>
+
+const page = document.documentElement;
+window.addEventListener('message', event => {
+  if (event.source !== window.parent || event.data?.channel !== 'frontend-slides-lab' || event.data.action !== 'motion') return;
+  page.toggleAttribute('data-reduced', Boolean(event.data.value));
+});
+function pick(group, select) {
+  const buttons = [...group.querySelectorAll('button[data-option]')];
+  group.addEventListener('click', event => {
+    const button = event.target.closest('button[data-option]');
+    if (!button) return;
+    for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+    select(button.dataset.option);
+  });
+}
+
+const handoff = document.querySelector('.float');
+const intro = document.querySelector('#intro-cta');
+const end = document.querySelector('#end-cta');
+let scrollFrame;
+function track() {
+  scrollFrame = 0;
+  const hidden = intro.getBoundingClientRect().bottom > 0 || end.getBoundingClientRect().top < innerHeight - 8;
+  if (handoff.hidden !== hidden) handoff.hidden = hidden;
+}
+function scheduleTrack() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(track);
+}
+window.addEventListener('scroll', scheduleTrack, { passive:true });
+window.addEventListener('resize', scheduleTrack);
+track();
+document.addEventListener('click', event => {
+  const jump = event.target.closest('button[data-jump]');
+  if (!jump) return;
+  const section = document.getElementById(jump.dataset.jump);
+  section.focus({ preventScroll:true });
+  window.scrollTo({top:section.getBoundingClientRect().top + window.scrollY});
+});
+end.addEventListener('click', () => { document.querySelector('#packing').hidden = false; });
+</script>
+</body>
+</html>

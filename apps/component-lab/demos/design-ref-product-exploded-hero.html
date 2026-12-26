@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三维产品拆解首屏</title>
+<style>
+
+:root { color-scheme: light; --ink:#222523; --muted:#59625a; --paper:#f4f2ea; --rule:#252a2738; --accent:#283e34; --button-ink:#fff; font: 400 16px/1.45 system-ui,sans-serif; color:var(--ink); background:var(--paper); }
+*, *::before, *::after { box-sizing:border-box; }
+body, h1, h2, p, ul { margin:0; }
+a, button { font:inherit; color:inherit; }
+button { cursor:pointer; }
+button:focus-visible, a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+[hidden] { display:none !important; }
+.wrap { width:min(100%,72rem); min-height:100svh; padding:clamp(1rem,5vw,4rem); margin:auto; display:grid; align-content:center; }
+.tagline { max-width:32em; color:var(--muted); }
+.split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(1rem,4vw,4rem); }
+.controls { display:flex; flex-wrap:wrap; gap:.4rem; }
+.controls button, .action { padding:.48em .78em; border-radius:.26em; border:1px solid var(--rule); background:transparent; line-height:1.2; font-size:.85em; }
+.controls button[aria-pressed="true"], .controls .action, .action { background:var(--accent); border-color:var(--accent); color:var(--button-ink); }
+.action[disabled] { opacity:.55; cursor:default; }
+h1 { font-size:clamp(2rem,6.6vw,5.8rem); line-height:.97; letter-spacing:-.055em; font-weight:600; }
+h2 { font-size:clamp(1.3rem,4.8vw,2.1rem); line-height:1.1; letter-spacing:-.03em; }
+.copy { display:grid; align-content:center; justify-items:start; gap:clamp(.55rem,2vw,1.3rem); min-width:0; }
+.status { min-height:1.15em; color:var(--muted); font-size:.82em; }
+@media (max-width:660px) { html:not([data-mode="mini"]) .split { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; } }
+html[data-reduced] *, html[data-reduced] *::before, html[data-reduced] *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
+html[data-mode="mini"] { font-size:11px; }
+html[data-mode="mini"] .wrap { padding:.85rem 1rem; }
+html[data-mode="mini"] h1 { font-size:clamp(1.4rem,7.3vw,2.15rem); }
+html[data-mode="mini"] h2 { font-size:1.15rem; }
+html[data-mode="mini"] .controls button,html[data-mode="mini"] .action { padding:.38em .55em; min-height:24px; }
+html[data-mode="mini"] .copy { gap:.6rem; }
+html[data-mode="mini"] .split { gap:.7rem; }
+@media (max-height:150px) {
+  html[data-mode="mini"] .wrap { padding:.45rem .65rem; }
+  html[data-mode="mini"] .copy { gap:.4rem; }
+  html[data-mode="mini"] .controls { gap:.3rem; }
+  html[data-mode="mini"] .controls button, html[data-mode="mini"] .action { min-height:22px; }
+}
+
+:root { --paper:#f0eaff; --ink:#242240; --muted:#514b70; --rule:#58438a59; --accent:#3b3268; }
+.split { grid-template-columns:.94fr 1.06fr; }
+.stage { position:relative; min-height:clamp(180px,38vw,420px); border-radius:1.2rem; border:1px solid #66519664; background:radial-gradient(circle at 49% 43%,#dfc8f8,#bca8e2 54%,#9286c5); display:grid; place-items:center; overflow:hidden; perspective:700px; }
+.floor { position:absolute; width:68%; height:21%; top:68%; border-radius:50%; background:#47307236; filter:blur(10px); transform:rotate(-9deg); }
+.object { position:relative; width:64%; aspect-ratio:1.65; transform-style:preserve-3d; transform:rotate(-18deg); }
+.disc { position:absolute; display:block; inset:24% 3%; border-radius:50%; border:1px solid #b0a4fd; background:#503f90; box-shadow:0 .18em 0 #211c47,0 .4em 0 #3b296e,0 .64em 0 #34275b,0 .85em 0 #2a2449; transition:transform .45s cubic-bezier(.2,.8,.25,1); }
+.base { transform:translate3d(-.3rem,1.35rem,-8px); background:#474172; }
+.driver { transform:translate3d(0,.48rem,12px); background:radial-gradient(ellipse,#1f183d 19%,#846bac 20%,#271b52 39%,#9783c0 43%,#4f386d 52%,#6b50ac 54%); }
+.cover { transform:translate3d(.3rem,-.35rem,30px); background:repeating-radial-gradient(ellipse at 50% 50%,#c4beef 0 2px,#a29bd1 3px 4px); }
+.stage[data-exploded] .base { transform:translate3d(-1.7rem,3.2rem,0); }
+.stage[data-exploded] .driver { transform:translate3d(0,0,12px); }
+.stage[data-exploded] .cover { transform:translate3d(1.7rem,-3rem,30px); }
+html[data-mode="mini"] .stage { min-height:8rem; border-radius:.55rem; }
+html[data-mode="mini"] .object { transform:translateY(-.23rem) rotate(-14deg) scale(.8); }
+html[data-mode="mini"] .stage[data-exploded] .base { transform:translate3d(-.8rem,1.65rem,0); }
+html[data-mode="mini"] .stage[data-exploded] .cover { transform:translate3d(.8rem,-1.65rem,30px); }
+html:not([data-mode="mini"]) .stage[data-exploded] { min-height:clamp(230px,38vw,420px); }
+
+</style>
+</head>
+<body>
+
+<main class="wrap"><div class="split">
+ <div class="copy"><h1>听见层次</h1><p class="tagline">一台桌面音箱的三层结构。</p><div class="controls" aria-label="切换产品视图"><button type="button" data-option="assembled" aria-pressed="true">组装</button><button type="button" data-option="exploded" aria-pressed="false">拆解</button></div><p class="status" aria-live="polite">上盖保护内部组件。</p></div>
+ <div class="stage" role="img" aria-label="音箱组装视图"><span class="floor" aria-hidden="true"></span><div class="object" aria-hidden="true"><span class="disc base"></span><span class="disc driver"></span><span class="disc cover"></span></div></div>
+</div></main>
+<script>
+
+const page = document.documentElement;
+window.addEventListener('message', event => {
+  if (event.source !== window.parent || event.data?.channel !== 'frontend-slides-lab' || event.data.action !== 'motion') return;
+  page.toggleAttribute('data-reduced', Boolean(event.data.value));
+});
+function pick(group, select) {
+  const buttons = [...group.querySelectorAll('button[data-option]')];
+  group.addEventListener('click', event => {
+    const button = event.target.closest('button[data-option]');
+    if (!button) return;
+    for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+    select(button.dataset.option);
+  });
+}
+
+const stage = document.querySelector('.stage');
+pick(document.querySelector('.controls'), mode => {
+  const exploded = mode === 'exploded';
+  stage.toggleAttribute('data-exploded', exploded);
+  stage.setAttribute('aria-label', exploded ? '音箱拆解视图，从上往下是上盖、振膜和共振腔' : '音箱组装视图');
+  document.querySelector('.status').textContent = exploded ? '从上到下：上盖、振膜、共振腔。' : '上盖保护内部组件。';
+});
+</script>
+</body>
+</html>

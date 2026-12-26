@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>落雪谷 · 走进照片</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;height:100%;color:#fff;background:#19304a;font:13px/1.3 system-ui,sans-serif;user-select:none;-webkit-user-select:none;--edge:clamp(16px,3vw,40px)}
+canvas,.veil{position:absolute;inset:0;width:100%;height:100%}
+canvas{outline:none;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.veil{pointer-events:none;background:linear-gradient(180deg,#0b1b3638,transparent 19%,transparent 76%,#0e183542)}
+header,footer{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header{top:max(var(--edge),env(safe-area-inset-top))}footer{bottom:max(var(--edge),env(safe-area-inset-bottom));gap:16px;align-items:flex-end}
+h1{display:flex;align-items:center;gap:12px;font-family:serif;font-size:21px;letter-spacing:.18em;font-weight:500;margin:0;text-shadow:0 1px 12px #19233594}
+h1 svg{width:38px;height:29px}svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px}
+button,.light{pointer-events:auto;cursor:pointer;color:white;background:#14233b9e;backdrop-filter:blur(14px);border:1px solid #ffffff55;box-shadow:0 2px 10px #09142912;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:7px;height:42px;touch-action:none;padding:0 14px;font:inherit}
+button:hover,button.on,button:active,button[aria-pressed=true]{background:#f6f8feef;color:#1a3346;border-color:transparent}button:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
+nav{display:flex;gap:8px}.light{padding:0 17px;height:48px;gap:12px;cursor:default}.light output{min-width:2em}
+input{appearance:none;-webkit-appearance:none;cursor:pointer;margin:0;height:36px;width:clamp(110px,19vw,250px);background:transparent;touch-action:none}
+input::-webkit-slider-runnable-track{height:4px;border-radius:8px;background:linear-gradient(90deg,#ffb58c,#fff4d1,#9cd7ff,#ff866b,#6581d8,#54efcb)}
+input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:16px;height:16px;border:2px solid #fff;background:white;border-radius:50%;margin-top:-6px;box-shadow:0 0 0 4px #ffffff3d,0 1px 4px #0005}
+input::-moz-range-track{height:4px;border-radius:8px;background:linear-gradient(90deg,#ffb58c,#fff4d1,#9cd7ff,#ff866b,#6581d8,#54efcb)}
+input::-moz-range-thumb{width:14px;height:14px;border:0;background:white;border-radius:50%}
+.pad{display:grid;grid-template-columns:repeat(3,42px);gap:4px}.pad button{padding:0;border-radius:12px}.pad button:first-child{grid-column:2}.pad button:nth-child(2){grid-column:1}
+.hint{color:white;text-shadow:0 1px 4px #13223f,0 1px 14px #081223;position:absolute;bottom:0;left:50%;transform:translateX(-50%);line-height:48px;white-space:nowrap;font-size:12px;letter-spacing:.06em}
+@media(max-width:930px),(pointer:coarse){.hint{display:none}.pad button span{display:none}}
+@media(max-width:470px){nav span{display:none}nav button{padding:0;width:42px}h1{font-size:18px}.light{gap:8px;padding:0 12px}.light svg:last-of-type{display:none}input{width:clamp(60px,calc(100vw - 275px),160px)}footer{gap:6px}}
+@media(max-height:355px),(max-width:350px){html,body{--edge:10px}h1{font-size:15px;gap:7px}h1 svg{width:26px;height:22px}.hint,nav span,.light svg{display:none}button,nav button{width:32px;height:32px;padding:0}.pad{grid-template-columns:repeat(3,32px);gap:2px}.pad button{border-radius:8px}.pad button span{display:none}input{width:clamp(48px,calc(100vw - 214px),110px);height:28px}.light{height:34px;font-size:11px;padding:0 10px;gap:9px}}
+@media(max-height:255px){html,body{--edge:8px}button,nav button{width:26px;height:26px}.pad{grid-template-columns:repeat(3,26px)}.light{height:27px;padding:0 8px}input{height:24px;width:clamp(48px,calc(100vw - 180px),92px)}nav{gap:5px}svg{width:15px;height:15px}}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="雪谷立体场景，拖动环视，按 W A S D 或方向键移动，R 回到起点，F 切换线框"></canvas><div class="veil"></div>
+<header>
+<h1><svg viewBox="0 0 40 26" aria-hidden="true"><path d="M2 21L13 7l6 8L28 2l10 19H2M13 21l6-6m5-7 3 3 3-2 3 3"/></svg>落雪谷</h1>
+<nav aria-label="视角">
+<button id="wire" type="button" aria-pressed="false" aria-label="线框" title="切换线框 (F)"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v10"/></svg><span>线框</span></button>
+<button id="reset" type="button" aria-label="回到起点" title="回到起点 (R)"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.4 8"/></svg><span>回到起点</span></button>
+</nav>
+</header>
+<footer>
+<div class="pad" aria-label="按住移动">
+<button type="button" data-key="w" aria-label="前进"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg><span>W</span></button>
+<button type="button" data-key="a" aria-label="左移"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg><span>A</span></button>
+<button type="button" data-key="s" aria-label="后退"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><span>S</span></button>
+<button type="button" data-key="d" aria-label="右移"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><span>D</span></button>
+</div>
+<div class="hint">WASD 移动　·　拖动环视</div>
+<div class="light">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.5 2.5m11 11L20 20M4 20l2.5-2.5m11-11L20 4"/></svg>
+<input id="time" type="range" min="0" max="100" value="65" aria-label="从晨曦到极光夜空">
+<svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3 9 9 0 1 0 21 14Z"/></svg>
+<output id="hour" for="time">日落</output>
+</div>
+</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), view=$('view'), ctx=view.getContext('2d',{alpha:false}), time=$('time');
+const {cos,sin,PI,exp,sqrt,abs,min,max,hypot,pow}=Math, tau=2*PI;
+const clamp=(a,l=0,h=1)=>min(h,max(l,a)), lerp=(a,b,t)=>a+(b-a)*t;
+const random=seed=>()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
+const rand=random(74037), rgb=(a,b,t)=>a.map((c,i)=>Math.round(lerp(c,b[i],t)));
+const color=(a,opacity=1)=>'rgba('+a.join(',')+','+clamp(opacity)+')';
+let w,h,f,skyline,px,pz,py,yaw,tilt,cy,sy,wire=false,night,midday,sky,shade,snow,sun,air;
+function line(points,c,width=1,close=false,fill=null){
+  if(points.some(p=>!p))return;
+  ctx.beginPath();ctx.moveTo(...points[0]);
+  for(let i=1;i<points.length;i++)ctx.lineTo(...points[i]);
+  if(close)ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(c){ctx.lineWidth=width;ctx.strokeStyle=c;ctx.stroke()}
+}
+function poly(p,c,alpha=1){
+  line(p,wire?'rgba(162,222,255,'+alpha+')':null,.68,true,wire?'#112944':c)
+}
+function dot(x,y,r,c){
+  ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill()
+}
+function glow(x,y,r,c,alpha){
+  if(alpha<=0||r<.4)return;
+  let g=ctx.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color(c,alpha));g.addColorStop(.42,color(c,alpha*.35));g.addColorStop(1,color(c,0));
+  ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)
+}
+// A pinhole camera looking along +Z, with a shifted principal point for vertical framing.
+function depth(x,z){return (z-pz)*cy+(x-px)*sy}
+function project(x,y,z,near=0){
+  let d=max(near,depth(x,z));return d>.08?[w/2+((x-px)*cy-(z-pz)*sy)*f/d,skyline+(py-y)*f/d]:null
+}
+function land(x,z){return 5.4/(1+exp((z-9)/3.8))+.35*sin(x*.167)*cos(z*.14)+.22*cos(.33*z+.085*x)+.0045*max(abs(x)-15,0)**2}
+function ground(x,z,dy=0){return project(x,land(x,z)+dy,z)}
+function palette(){
+  let t=+time.value;
+  night=clamp((t-65)/27);midday=clamp(1-abs(t-32)/30);
+  const light=(a,b,c)=>rgb(rgb(a,b,midday),c,night);
+  sky=light([93,128,182],[66,142,214],[6,14,44]);
+  air=light([255,191,155],[213,233,249],[54,81,127]);
+  shade=light([140,161,202],[150,190,220],[32,60,104]);
+  snow=light([255,225,205],[249,253,255],[106,147,191]);
+  sun=light([255,198,146],[255,250,220],[143,191,255]);
+  const title=t<13?'晨曦':t<28?'上午':t<47?'正午':t<60?'午后':t<72?'日落':t<87?'暮色':'极光';
+  $('hour').value=title;time.setAttribute('aria-valuetext',title)
+}
+function skyDome(){
+  let g=ctx.createLinearGradient(0,0,0,max(1,skyline));
+  g.addColorStop(0,wire?'#07152b':color(sky));g.addColorStop(.55,wire?'#0e2442':color(rgb(sky,air,.62)));g.addColorStop(1,wire?'#254866':color(air));
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  const rng=random(345);
+  if(wire)return;
+  if(night>.05){
+    for(let i=0;i<1120;i++){
+      const a=rng()*tau-yaw,u=rng(),v=rng();if(cos(a)<0)continue;
+      dot(w/2+f*Math.tan(a),skyline-f*u*.93/cos(a),.35+v*.85,color([242,247,255],night*v*.92))
+    }
+    for(let i=0;i<2;i++){
+      for(let x=0;x<w;x+=2){
+        let a=yaw+Math.atan((x-w*.5)/f),fold=sin(11*a+.76*sin(17*a)+i*2),
+          base=skyline-f*(.226+i*.09+.077*sin(a*7+i)+.025*fold),
+          length=f*(.13+.075*abs(sin(a*8))+.025*fold);
+        let opacity=night*(.25+.10*fold+.045*sin(a*293))*(1-i*.38);
+        let colorA=i?[157,121,255]:[63,249,202];
+        let g=ctx.createLinearGradient(0,base-length,0,base+length*.32);
+        g.addColorStop(0,color(colorA,0));g.addColorStop(.72,color(colorA,opacity));g.addColorStop(1,color(colorA,0));ctx.fillStyle=g;ctx.fillRect(x,base-length,2,length*1.33)
+      }
+    }
+  }
+  let angle=.25-yaw-.47*clamp(+time.value/65);
+  if(cos(angle)>.1&&night<1){
+    let x=w/2+f*Math.tan(angle),y=skyline-(.206+.28*midday-.16*night)*f/cos(angle);
+    glow(x,y,f*.56,[255,169,105],.48*(1-night));glow(x,y,f*.16,[255,232,143],.85*(1-night));
+    dot(x,y,f*.026,color([255,251,209],1-night))
+  }
+  // Thin, lit clouds at different heights.
+  for(let i=0;i<24;i++){
+    let x=w*(rng()*1.7-.35)-sin(yaw)*w*.39,y=skyline-(.14+rng()*.31)*f,r=f*(.05+rng()*.21);
+    ctx.save();ctx.translate(x,y);ctx.scale(1,.036+rng()*.056);glow(0,0,r,[255,238,224],.09+.24*(1-night));ctx.restore()
+  }
+}
+function mountains(){
+  // Four independently projected, ridged mountain rings. Each ridge has an irregular snow line.
+  for(let layer=0;layer<4;layer++){
+    const rng=random(798+layer), count=wire?94:255, radius=[490,295,170,112][layer],s=layer*.89;
+    const ridge=[],foot=[],cap=[];
+    for(let i=0;i<=count;i++){
+      let angle=yaw+Math.atan((i/count-.5)*(w+140)/f);
+      let x=radius*sin(angle),z=radius*cos(angle);
+      let v=.204-layer*.059+.051*sin(angle*7+s*4)+.032*cos(angle*13+s)+.014*sin(25*angle-s)+.012*sin(41*angle+s)+.008*sin(98*angle)+.009*rng();
+      let top=v*radius+6;
+      ridge.push(project(x,top,z));cap.push(project(x,top-radius*(.018+.056*rng()),z));foot.push(project(x+sin(s+angle)*radius*.065,-radius*.26,z));
+    }
+    const dark=rgb(rgb([90,114,156],[20,37,69],night),air,[.68,.46,.20,.07][layer]);
+    const lit=rgb(dark,snow,[.68,.65,.34,.17][layer]);
+    line([...ridge,[w,h],[0,h]],null,1,true,wire?'#0d233c':color(dark));
+    for(let i=1;i<=count;i++){
+      let a=ridge[i-1],b=ridge[i],d=cap[i],e=cap[i-1];
+      if(!a||!b||!d||!e)continue;
+      let v=clamp((b[1]-a[1])/max(1,b[0]-a[0])*.42+.3);
+      if(!wire){
+        let footpoint=foot[i-(i%9)];line([a,b,footpoint],null,1,true,color(lit,.09+v*.39));
+        if(layer<3)line([a,b,d,e],null,1,true,color(lit,.26+v*.55));
+      }else{line([a,b],'#7cb0da',.7);if(i%4===0)line([a,foot[i]],'#537ca0',.5)}
+    }
+  }
+}
+const houses=[],forest=[],posts=[],scene=[];
+const route=z=>1.45*sin(.19*z)-.35;
+function cabin(x,z,scale,angle){
+  const obj={x,z,y:land(x,z),scale,angle,type:'house',r:scale*3.6,paint:rand()};
+  houses.push(obj);scene.push(obj)
+}
+cabin(-6.4,18,1.02,.41);cabin(7.75,22,1.08,-.47);cabin(-9,29,1.1,-.19);
+cabin(5.8,35,.82,.15);cabin(15,33,.96,-.61);cabin(-18.6,23,.89,.27);
+for(let j=0;j<4;j++)for(let i=-5;i<6;i++){
+  let x=i*10+rand()*2-1;if(abs(x)<4&&j<2)continue;
+  cabin(x,44+j*10+4*rand(),.71+.32*rand(),.96*rand()-.48)
+}
+function pine(x,z,tall){
+  const obj={x,z,y:land(x,z),type:'pine',r:tall*.18,tall,seed:Math.floor(rand()*5)};
+  forest.push(obj);scene.push(obj)
+}
+pine(-5.2,7.5,5.2);pine(-6.9,8.2,6.2);pine(5.7,9.4,4.6);pine(6.9,8.3,6.8);
+pine(-3.4,12.8,2.8);pine(3.2,16.6,3.7);pine(-5.4,24.5,6.7);pine(-6,26,5.2);
+for(let i=0;i<1600;i++){
+  let angle=rand()*tau,dist=7+93*sqrt(rand()),x=sin(angle)*dist,z=cos(angle)*dist;
+  if(z>0&&abs(x)<4+rand()*2||houses.some(o=>hypot(x-o.x,z-o.z)<o.r+1.2))continue;
+  if(dist<45&&abs(x)<14&&z>0)continue;
+  pine(x,z,2.4+rand()*6)
+}
+for(let i=0;i<11;i++){
+  let z=4+i*1.83,x=route(z)-2.4;
+  let post={x,z,y:land(x,z),type:'post',r:.1};if(i)post.prev=posts[i-1];
+  posts.push(post);scene.push(post)
+}
+function groundPlane(){
+  let g=ctx.createLinearGradient(0,skyline,0,h);
+  g.addColorStop(0,color(rgb(shade,air,.56)));g.addColorStop(.32,color(rgb(shade,snow,.45)));g.addColorStop(1,color(rgb(shade,snow,.67)));
+  let contour=[];
+  for(let i=0;i<=65;i++){
+    let a=yaw+Math.atan((i/65-.5)*(w+80)/f),x=px+sin(a)*82,z=pz+cos(a)*82;
+    contour.push(project(x,min(land(x,z),8)+sin(7*a)*1.4,z))
+  }
+  line([...contour,[w,h],[0,h]],null,1,true,wire?'#0d243e':g);
+  if(wire){
+    for(let axis=0;axis<2;axis++)for(let i=-72;i<=86;i+=2){
+      let last;
+      for(let j=-72;j<=86;j+=2){
+        let p=axis?ground(i,j):ground(j,i);
+        if(p&&last)line([last,p],'#315878',.58);
+        last=p
+      }
+    }
+  }
+  for(let i=74;i>=-26;i--){
+    let z=i*.8,x=route(z),z2=z+.84,u=route(z2);
+    if(depth(x,z)<0||depth(u,z2)<0)continue;
+    const side=(x,z,d)=>ground(x+d,z);
+    for(let [a,b,v] of [[-1.56,1.56,.19],[-1.15,-.91,.12],[.91,1.15,.12]]){
+      line([side(x,z,a),side(x,z,b),side(u,z2,b),side(u,z2,a)],wire?'#6795c0':null,.6,true,wire?null:color(shade,v));
+    }
+  }
+  if(wire)return;
+  const rng=random(323);
+  for(let i=0;i<1120;i++){
+    const x=rng()*61-30,z=rng()*77-15,d=depth(x,z),p=ground(x,z);
+    if(!p||d<1||p[0]<0||p[0]>w||p[1]>h)continue;
+    const s=f/d;
+    line([p,[p[0]+s*rng()*.12,p[1]-s*.012]],color(rng()<.5?snow:shade,.55),min(2,s*.008))
+  }
+}
+// Each spruce is an alpha-cutout canopy with deterministic branching and snow-laden boughs.
+const trees=new Map();
+function canopy(seed){
+  const key=seed+'-'+Math.round(night*8)+'-'+wire;
+  if(trees.has(key))return trees.get(key);
+  let pic=document.createElement('canvas');pic.width=244;pic.height=560;
+  let c=pic.getContext('2d'),rng=random(seed+71),b=rgb([34,63,76],[9,22,44],night),a=rgb([71,107,115],[20,55,70],night);
+  c.strokeStyle=wire?'#9bdbf7':color(b);c.lineWidth=6;c.beginPath();c.moveTo(122,14);c.lineTo(122,560);c.stroke();
+  for(let i=0;i<22;i++){
+    let t=i/22,y=488-472*t,h=84-49*t,r=105-98*t;
+    if(wire&&i%3===0)continue;
+    for(let j=0;j<9;j++){
+      const u=cos(j*2.4+t*19)*r*(.7+.34*rng()),shift=rng()*12;
+      let left=122+u,y1=y+shift,right=122+u*.72;
+      c.fillStyle=wire?'#0d2b45':color(rgb(b,a,.15+.83*rng()));
+      c.beginPath();c.moveTo(122,y-h);c.lineTo(left,y1-18);c.lineTo(left+u*.035,y1+3);c.lineTo(right,y1-6);c.lineTo(right+3,y1+1);c.lineTo(122,y1-9);c.closePath();c.fill();
+      if(wire){if(j%2===0){c.lineWidth=1.2;c.stroke()}continue}
+      c.fillStyle=color(rgb(shade,snow,(u<0?.54:.12)+.26*rng()),.92);
+      c.beginPath();c.moveTo(122,y-h-5);c.quadraticCurveTo(right,y1-26,left,y1-14);
+      c.lineTo(left+u*.018,y1-7);c.quadraticCurveTo(right,y1-18,122,y1-28);c.closePath();c.fill();
+    }
+  }
+  trees.set(key,pic);return pic
+}
+function drawPine(o,s,p){
+  let k=o.tall*s;
+  ctx.drawImage(canopy(o.seed),p[0]-.218*k,p[1]-k,.436*k,k);
+}
+function shadow(o,s,p){
+  if(wire)return;
+  let r=s*o.r;
+  ctx.beginPath();ctx.ellipse(p[0]+r*.48,p[1],r*1.32,r*.31,-.09,0,tau);
+  ctx.fillStyle=color([36,64,121],.15);ctx.fill()
+}
+function drawFence(o){
+  let {x,y,z,prev}=o;
+  let p=project(x,y,z),t=project(x,y+1.03,z),k=f/depth(x,z);
+  let c=wire?'#8cc2ec':color(rgb([95,72,69],[17,33,59],night));
+  if(prev)for(let h of [.39,.84]){
+    let a=project(prev.x,prev.y+h,prev.z),b=project(x,y+h,z);
+    line([a,b],c,wire?.8:max(1,.09*k));line([project(prev.x,prev.y+h+.06,prev.z),project(x,y+h+.06,z)],wire?'#7397ac':color(snow),max(.7,.046*k))
+  }
+  line([p,t],c,wire?1:max(1,.13*k));if(t)dot(t[0],t[1],.076*k,wire?'#8cc2ec':color(snow))
+}
+function drawCabin(o,k){
+  const {x,z,y,scale,angle}=o,a=cos(angle),b=sin(angle);
+  const P=(u,v,d)=>project(x+(u*a-d*b)*scale,y+v*scale,z+(d*a+u*b)*scale,.09);
+  const cx=((px-x)*a+(pz-z)*b)/scale,cz=((pz-z)*a-(px-x)*b)/scale;
+  const wood=rgb(o.paint<.5?[139,78,49]:[113,71,59],[37,39,63],night);
+  const dark=rgb(wood,[14,25,44],.44),edge=wire?'#a3d1ee':color(dark);
+  const face=cz>0?1:-1,side=cx>0?1:-1;
+  const pane=color(rgb([255,207,123],[255,175,75],night));
+  function windowAt(q,mid,v,half,ht){
+    const rect=(m,v,r,t)=>[q(m-r,v),q(m+r,v),q(m+r,v+t),q(m-r,v+t)];
+    poly(rect(mid,v-.09,half+.09,ht+.18),color(dark));
+    poly(rect(mid,v,half,ht),pane);
+    line([q(mid,v),q(mid,v+ht)],edge,max(.6,k*.042));
+    line([q(mid-half,v+ht*.56),q(mid+half,v+ht*.56)],edge,max(.5,k*.04));
+    let p=q(mid,v+ht*.5);if(!wire&&p)glow(...p,k*1.35,[255,171,70],.22+.36*night);
+  }
+  // Exposed wall faces are selected in cabin-local coordinates.
+  if(abs(cx)>2.65){
+    const q=(u,v)=>P(2.65*side,v,u);
+    poly([q(-3,-1),q(3,-1),q(3,2.8),q(-3,2.8)],color(dark));
+    if(k>11)for(let v=.23;v<2.8;v+=.23)line([q(-3,v),q(3,v)],wire?'#7397ac':color(wood,.75),max(.6,.033*k));
+    for(let d of [-1.7,0,1.7])windowAt(q,d,.98,.49,.92)
+  }
+  if(abs(cz)>3){
+    const q=(u,v)=>P(u,v,face*3);
+    poly([q(-2.65,-1),q(2.65,-1),q(2.65,2.75),q(0,4.7),q(-2.65,2.75)],color(wood));
+    if(k>11)for(let v=.23;v<4.5;v+=.23){
+      let r=min(2.65,(4.7-v)*1.36);
+      line([q(-r,v),q(r,v)],wire?'#65849e':color(dark,.63),max(.5,.034*k))
+    }
+    poly([q(-.5,-.6),q(.5,-.6),q(.5,2.07),q(-.5,2.07)],color(dark));
+    windowAt(q,0,1.08,.25,.66);windowAt(q,0,3.05,.35,.61);
+    for(let d of [-1.57,1.57])windowAt(q,d,.85,.54,1.03)
+  }
+  // Roof planes and raised snow fascia.
+  for(let sign of [-side,side]){
+    const u=3.05*sign;
+    const q=(v,d)=>P(u,v,d);
+    const snowTint=color(rgb(shade,snow,sign<0?.95:.66));
+    if(sign===side)poly([q(2.47,-3.41),q(2.47,3.41),q(2.72,3.41),q(2.72,-3.41)],color(shade));
+    if((py-y)/scale+cx*sign*.73>4.94)
+      poly([P(0,4.97,-3.41),P(0,4.97,3.41),q(2.72,3.41),q(2.72,-3.41)],snowTint);
+    if(abs(cz)>3.4){
+      let d=face*3.41;
+      poly([P(0,4.67,d),q(2.42,d),q(2.72,d),P(0,4.97,d)],snowTint);
+      line([P(0,4.67,d),q(2.42,d)],edge,max(.7,k*.087))
+    }
+  }
+  if(cx>0||(py-y)/scale>5){
+    let u=.98,d=.9,top=5.46;
+    const cap=v=>[P(u-.25,v,d-.25),P(u+.25,v,d-.25),P(u+.25,v,d+.25),P(u-.25,v,d+.25)];
+    poly([P(u-.25,4.17,d+.25*face),P(u+.25,4.17,d+.25*face),P(u+.25,top,d+.25*face),P(u-.25,top,d+.25*face)],color(wood));
+    poly([P(u+.25*side,4.17,d-.25),P(u+.25*side,4.17,d+.25),P(u+.25*side,top,d+.25),P(u+.25*side,top,d-.25)],color(dark));
+    if((py-y)/scale>top)poly(cap(top),color(snow));
+    let p=P(u,top,d);if(p&&!wire&&o.paint>.3)for(let i=0;i<7;i++)glow(p[0]+.032*k*i*i,p[1]-(.26*i+.39)*k,k*(.39+i*.13),[255,240,237],.23-i*.022)
+  }
+}
+function render(){
+  cy=cos(yaw);sy=sin(yaw);py=land(px,pz)+2.12;
+  skyline=h*.425+f*tilt;
+  palette();skyDome();mountains();groundPlane();
+  const visible=[];
+  for(let o of scene){
+    let d=depth(o.x,o.z);if(d<.19)continue;
+    let p=project(o.x,o.y,o.z),s=f/d;
+    if(o.type!=='post'&&(p[0]+s*o.r*1.5<0||p[0]-s*o.r*1.5>w||p[1]+s*o.r<0||p[1]-s*(o.tall||6)>h))continue;
+    visible.push({o,d,s,p})
+  }
+  visible.sort((a,b)=>b.d-a.d);
+  for(let {o,s,p,d} of visible)if(d<62&&o.type!=='post')shadow(o,s,p);
+  for(let {o,s,p,d} of visible){
+    ctx.globalAlpha=1-.68*clamp((d-32)/77);
+    if(o.type==='pine')drawPine(o,s,p);
+    else if(o.type==='house')drawCabin(o,s*o.scale);
+    else drawFence(o)
+  }
+  ctx.globalAlpha=1;
+  if(!wire){
+    let g=ctx.createLinearGradient(0,skyline-.052*f,0,skyline+.13*f);
+    g.addColorStop(0,color(air,0));g.addColorStop(.36,color(air,.24));g.addColorStop(1,color(air,0));
+    ctx.fillStyle=g;ctx.fillRect(0,0,w,h)
+  }
+}
+const arrows={ArrowLeft:'a',ArrowRight:'d',ArrowUp:'w',ArrowDown:'s'};
+const buttons=[...document.querySelectorAll('[data-key]')];
+let keys=new Set(),taps=new Set(),drag=null,previous=0,loop=0;
+function clearMove(){keys.clear();taps.clear();drag=null;for(let b of buttons)b.classList.remove('on')}
+function home(){
+  clearMove();px=pz=yaw=tilt=0;wire=false;$('wire').setAttribute('aria-pressed','false');time.value=65;schedule()
+}
+function mode(){wire=!wire;$('wire').setAttribute('aria-pressed',String(wire));schedule()}
+function safe(x,z){
+  return x>=-30&&x<=30&&z>=-11&&z<=38&&houses.every(o=>{
+    let u=x-o.x,v=z-o.z,a=cos(o.angle),b=sin(o.angle);
+    return abs(u*a+v*b)>3.54*o.scale+.45||abs(v*a-u*b)>3.85*o.scale+.45
+  })&&forest.every(o=>o.tall<1||hypot(x-o.x,z-o.z)>.2+o.tall*.069)
+}
+function tick(t){
+  loop=0;
+  const dt=clamp((t-previous)/1000,.008,.065);previous=t;
+  const active=k=>Number(keys.has(k)||taps.has(k));
+  let a=active('d')-active('a'),b=active('w')-active('s');
+  taps.clear();
+  if(a||b){
+    let dist=dt*5.8/hypot(a,b),dx=dist*(a*cos(yaw)+b*sin(yaw)),dz=dist*(b*cos(yaw)-a*sin(yaw));
+    if(safe(px+dx,pz))px+=dx;
+    if(safe(px,pz+dz))pz+=dz;
+    schedule()
+  }
+  render()
+}
+function schedule(){if(!loop)loop=requestAnimationFrame(tick)}
+function resize(){
+  w=Math.max(1,view.clientWidth);h=Math.max(1,view.clientHeight);f=Math.min(h*1.065,w*.96);
+  const ratio=Math.min(2,devicePixelRatio||1,2200/max(w,h));
+  view.width=Math.round(w*ratio);view.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.lineJoin='round';ctx.lineCap='round';schedule()
+}
+function move(key,down){
+  if(down){keys.add(key);taps.add(key)}else keys.delete(key);
+  for(let b of buttons)if(b.dataset.key===key)b.classList.toggle('on',down);
+  schedule()
+}
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.target===time&&arrows[e.key])return;
+  let k=arrows[e.key]||e.key.toLowerCase();
+  if(['w','a','s','d'].includes(k)){e.preventDefault();move(k,true)}
+  if(k==='r'&&!e.repeat)home();if(k==='f'&&!e.repeat)mode()
+});
+addEventListener('keyup',e=>{const k=arrows[e.key]||e.key.toLowerCase();if(keys.has(k))move(k,false)});
+addEventListener('blur',clearMove);document.addEventListener('visibilitychange',clearMove);
+for(let b of buttons){
+  b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);move(b.dataset.key,true)});
+  b.addEventListener('lostpointercapture',()=>move(b.dataset.key,false));
+  b.addEventListener('click',e=>{if(!e.detail){move(b.dataset.key,true);setTimeout(()=>move(b.dataset.key,false),180)}})
+}
+view.addEventListener('pointerdown',e=>{
+  if(drag)return;view.focus({preventScroll:true});view.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,tilt}
+});
+view.addEventListener('pointermove',e=>{
+  if(drag&&e.pointerId===drag.id){
+    yaw=drag.yaw+(drag.x-e.clientX)*1.28/f;
+    tilt=clamp(drag.tilt+(e.clientY-drag.y)/f,-.30*h/f,.32*h/f);schedule()
+  }
+});
+view.addEventListener('lostpointercapture',()=>drag=null);
+$('reset').addEventListener('click',home);$('wire').addEventListener('click',mode);
+time.addEventListener('input',schedule);
+addEventListener('message',e=>{if(e.source===parent&&e.data?.channel==='frontend-slides-lab'&&e.data.action==='reset')home()});
+// Nothing moves autonomously, including in reduced-motion mode and card previews.
+new ResizeObserver(resize).observe(view);home();resize()
+</script>
+</body>
+</html>
+

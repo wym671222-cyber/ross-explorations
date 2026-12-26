@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Bento 断点重排</title>
+<style>
+*{box-sizing:border-box}
+html{font:15px/1.45 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;min-width:0;min-height:100svh;display:grid;place-items:center;background:var(--stage);color:var(--ink)}
+main{width:min(100%,880px);padding:clamp(18px,4vw,42px)}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+html[data-mode="mini"] main{padding:5px}
+@media(max-width:339px){html{font-size:12px}}
+:root{--stage:#e7efe9;--ink:#142e27;--focus:#195b47}
+main{max-width:720px}
+.header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+h1{font-size:clamp(18px,4vw,31px);line-height:1;letter-spacing:-.04em}
+.segment{display:flex;gap:2px;background:#cfdfd6;padding:2px;border-radius:20px}
+.segment button{border:0;padding:5px 9px;border-radius:20px;background:transparent;white-space:nowrap}
+.segment button[aria-pressed="true"]{background:#193a30;color:white}
+.viewport{border-radius:11px;margin-inline:auto;container-type:inline-size;width:100%;transition:width .24s ease}
+.viewport[data-narrow]{width:52%;min-width:166px;max-width:218px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+article{min-width:0;min-height:66px;display:grid;align-content:center;gap:3px;padding:10px;background:#f7faf4;border:1px solid #ccded3;border-radius:8px}
+.story{grid-column:span 3;min-height:94px;border:0;background:#b8d1cb;background-image:radial-gradient(circle at 90% 85%,#d6ece7 0 23%,transparent 23% 40%,#a8c6be 40% 55%,transparent 55%)}
+.story h2{font-size:clamp(18px,6cqw,34px);line-height:1;letter-spacing:-.045em}
+.action{border-color:#1a3c31;background:#1a3c31;color:#fff}
+.fact{grid-column:span 2}
+article h2{font-size:1rem;line-height:1.2}
+article p{font-size:.72rem}
+@container (max-width:238px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.story,.action{grid-column:span 2}.fact{grid-column:auto}.story{min-height:52px}.action{min-height:30px}}
+html[data-mode="mini"] .header{margin-bottom:8px}
+html[data-mode="mini"] .grid{gap:4px}
+html[data-mode="mini"] h1{font-size:15px}
+html[data-mode="mini"] .segment button{font-size:10px;padding:3px 6px}
+html[data-mode="mini"] article{min-height:33px;padding:5px}
+html[data-mode="mini"] .story{min-height:57px}
+html[data-mode="mini"] .action{min-height:32px}
+html[data-mode="mini"] .viewport[data-narrow] .story{min-height:42px}
+html[data-mode="mini"] .viewport[data-narrow] .action{min-height:25px}
+html[data-mode="mini"] .viewport[data-narrow] .fact{min-height:27px}
+html[data-mode="mini"] article h2{font-size:11px}
+html[data-mode="mini"] .story h2{font-size:18px}
+html[data-mode="mini"] article p{font-size:9px}
+</style>
+</head>
+<body>
+<main>
+<div class="header">
+  <h1>活动版式</h1>
+  <div class="segment" role="group" aria-label="演示尺寸">
+    <button type="button" aria-pressed="true" data-size="wide">宽屏</button>
+    <button type="button" aria-pressed="false" data-size="narrow">窄屏</button>
+  </div>
+</div>
+<div class="viewport">
+  <div class="grid">
+    <article class="story"><h2>周末版画课</h2><p>亲手印出一张小版画</p></article>
+    <article class="action"><h2>报名入口</h2><p>需提前预约</p></article>
+    <article class="fact"><h2>时间</h2><p>周六 · 14:00</p></article>
+    <article class="fact"><h2>地点</h2><p>河岸工坊 · 二楼</p></article>
+  </div>
+</div>
+</main>
+<script>const buttons = [...document.querySelectorAll('[data-size]')];
+const viewport = document.querySelector('.viewport');
+buttons.forEach(button => button.addEventListener('click', () => {
+  viewport.toggleAttribute('data-narrow', button.dataset.size === 'narrow');
+  buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+}));</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "anker-innovation-enterprise-ai-transformation",
+    "title": "安克创新如何把 AI 从单点试用推向组织变革",
+    "summary": "安克先让 AI 生成素材、辅助客服回信，随后抽调业务骨干，把上市、备货和售后的判断写入正式流程。六条业务流程和三个硬件场景展示了这件事怎样做成、哪里需要人接管，以及投入和成效能核实到什么程度。",
+    "subject": "安克创新",
+    "topics": [
+      "知识检索",
+      "数据分析",
+      "流程自动化",
+      "质量与评测",
+      "人机协作",
+      "组织推广",
+      "软件开发",
+      "风险与合规"
+    ],
+    "sources": [
+      {
+        "label": "V00｜WaytoAGI 安克创新 AI 全景课完整合集（12 条）",
+        "url": "https://space.bilibili.com/259768893/lists/8177398?type=season"
+      },
+      {
+        "label": "A01｜阳萌 2023 年 AI Ready 演讲全文（飞书）",
+        "url": "https://www.feishu.cn/content/wechat_post_5510"
+      },
+      {
+        "label": "A02｜安克招聘官网转型时间线（可切换各年）",
+        "url": "https://career.anker.com.cn/culture-stage/"
+      },
+      {
+        "label": "A03｜AWS × 安克企业 AI 转型与 AIME",
+        "url": "https://aws.amazon.com/cn/solutions/case-studies/anker-innovations/"
+      },
+      {
+        "label": "A04｜安克官方 ATIT、人才机制与 2026-07-01 业务数据",
+        "url": "https://static-internet.anker-in.com/page/2072302341699416065"
+      },
+      {
+        "label": "A05｜安克 2023 年 AIGC 营销、客服与跨角色协同",
+        "url": "https://www.anker.com.cn/posts/70"
+      },
+      {
+        "label": "A06｜2023 年 ESG 报告，客服规模，第 35 页",
+        "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2024-04-25/30332312-1fc1-45bb-9dd2-0a9f561822ea.PDF#page=35"
+      },
+      {
+        "label": "A07｜2024 年 ESG 报告，客服数据与投诉闭环，PDF 第 40–41 页",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223379908.PDF#page=40"
+      },
+      {
+        "label": "A08｜2025 年可持续发展报告，人工复核与实时质检，第 50 页",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-10/1225090998.PDF#page=50"
+      },
+      {
+        "label": "A09｜2025 年可持续发展报告，客服流程及成效，第 51 页",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-04-10/1225090998.PDF#page=51"
+      },
+      {
+        "label": "A10｜2026 年 11 月投资者问答，流程协同，Q8",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-11-10/1225665300.PDF#page=5"
+      },
+      {
+        "label": "A11｜2026 年三季度报告，MindBase 及安防套件，第 9 页",
+        "url": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225645146.PDF#page=9"
+      },
+      {
+        "label": "A12｜AWS × 安克，Anka 产品侧通用 Agent 能力",
+        "url": "https://aws.amazon.com/cn/solutions/case-studies/anker-anka/"
+      },
+      {
+        "label": "A13｜龚银访谈，早期内容平台重做与场景筛选（InfoQ）",
+        "url": "https://www.infoq.cn/news/VuEb1ZUh7RzecR62ksM5"
+      },
+      {
+        "label": "A14｜供应链负责人钟伟平访谈（虎嗅智库，经新浪转载）",
+        "url": "https://finance.sina.com.cn/wm/2026-10-27/doc-iniwsmwu3759230.shtml"
+      },
+      {
+        "label": "A15｜首届黑客松官方规则与赛题",
+        "url": "https://career.anker.com.cn/hackathon/"
+      },
+      {
+        "label": "A16｜WaytoAGI 社区方黑客松赛后复盘",
+        "url": "https://aiotwan.com/events/anker-hackathon-2026/"
+      },
+      {
+        "label": "A17｜AWS × 安克数智化驾驶舱与数据权限",
+        "url": "https://aws.amazon.com/cn/solutions/case-studies/anker-case-study/"
+      },
+      {
+        "label": "A18｜安克 AI 录音豆与飞书妙记集成（飞书）",
+        "url": "https://www.feishu.cn/content/article/7597268954498763996"
+      },
+      {
+        "label": "V01｜产研重构与人机分工",
+        "url": "https://www.bilibili.com/video/BV1SR5v6pE8M/?t=1222"
+      },
+      {
+        "label": "V02｜AI 建设者与 Agent 系统",
+        "url": "https://www.bilibili.com/video/BV1o8Gt6zEtg/?t=1439"
+      },
+      {
+        "label": "V03｜AI 赋能者与营销日常",
+        "url": "https://www.bilibili.com/video/BV1wgGy6bE1H/?t=1187"
+      },
+      {
+        "label": "V04｜AI 变革者与组织落地",
+        "url": "https://www.bilibili.com/video/BV1uSVm6HEtP/?t=467"
+      },
+      {
+        "label": "V05｜数据条件与规模化落地",
+        "url": "https://www.bilibili.com/video/BV1V9EX6QETY/?t=1458"
+      },
+      {
+        "label": "V06｜AI 硬件与产品竞争力",
+        "url": "https://www.bilibili.com/video/BV16tjo6MEoz/?t=1080"
+      },
+      {
+        "label": "V07｜黑客松工具开箱夜完整回看",
+        "url": "https://www.bilibili.com/video/BV1MHh66uEJ8/?t=972"
+      },
+      {
+        "label": "V08｜客服识别故障照片",
+        "url": "https://www.bilibili.com/video/BV1MJh666ESm/"
+      },
+      {
+        "label": "V09｜录音豆生成绘本",
+        "url": "https://www.bilibili.com/video/BV14Jh666E9j/?t=18"
+      },
+      {
+        "label": "V10｜安防一句话结论",
+        "url": "https://www.bilibili.com/video/BV1YGh66LETr/?t=22"
+      },
+      {
+        "label": "V11｜储能赛题加速模拟",
+        "url": "https://www.bilibili.com/video/BV1aGh66LExr/"
+      },
+      {
+        "label": "V12｜客服退款保留人工节点",
+        "url": "https://www.bilibili.com/video/BV1gGh66LErz/?t=17"
+      },
+      {
+        "label": "A19｜soundcore 产品说明，通话质量客观测试与芯片数据口径",
+        "url": "https://www.soundcore.com/liberty-5-pro-series"
+      },
+      {
+        "label": "A20｜Liberty 5 Pro Max 官方产品页，充电盒录音的适用范围",
+        "url": "https://www.soundcore.com/products/d1204-liberty-5-pro-max-ai-recording-earbuds"
+      },
+      {
+        "label": "A21｜虎嗅智库 · 供应链闭门会现场照片与钟伟平的新品预测分享（新浪财经转载）",
+        "url": "https://finance.sina.com.cn/wm/2026-09-20/doc-inisnnkv2478705.shtml"
+      }
+    ],
+    "provenance": {
+      "introduction": "AI战略小咨询的王怡茗（Ross Wang）根据公开资料梳理了安克创新怎样把 AI 纳入正式业务流程，以及企业转型中的人员分工。",
+      "role": "案例整理与分析",
+      "person": "https://aiross.wang/#ross-wang",
+      "name": "王怡茗",
+      "alternateName": "Ross Wang",
+      "account": "AI战略小咨询",
+      "project": "https://aiross.wang/projects/ai-practice-cases",
+      "url": "https://aiross.wang/apps/ai-practice-cases/cases/anker-innovation-enterprise-ai-transformation.html",
+      "markdown": "https://aiross.wang/apps/ai-practice-cases/cases/anker-innovation-enterprise-ai-transformation.md"
+    }
+  },
+  {
+    "id": "dedao-zhiheng-finance-monthly-report",
+    "title": "得到公司财务如何用AI自建月报系统",
+    "summary": "得到的两位财务分析师从查数机器人起步，把第一份 8,643 行的经营流水草表交给人工对账，再把计算规则写进「知衡」。据公司复盘，单份月报从取数到交付的工时由约 4 人天降到约 1 人天。",
+    "subject": "得到财务分析师秦雅君、张君怡",
+    "topics": [
+      "流程自动化",
+      "数据分析",
+      "质量与评测",
+      "人机协作"
+    ],
+    "sources": [
+      {
+        "label": "D01｜快刀青衣署名复盘（虎嗅，9 月 24 日）",
+        "url": "https://www.huxiu.com/article/4893632.html"
+      },
+      {
+        "label": "D02｜快刀青衣署名复盘（新浪财经，9 月 28 日转载）",
+        "url": "https://finance.sina.com.cn/wm/2026-09-28/doc-initkxux9678455.shtml"
+      }
+    ],
+    "provenance": {
+      "introduction": "AI战略小咨询的王怡茗（Ross Wang）根据公开资料梳理了得到公司的财务团队怎样用 AI 改造月报流程。",
+      "role": "案例整理与分析",
+      "person": "https://aiross.wang/#ross-wang",
+      "name": "王怡茗",
+      "alternateName": "Ross Wang",
+      "account": "AI战略小咨询",
+      "project": "https://aiross.wang/projects/ai-practice-cases",
+      "url": "https://aiross.wang/apps/ai-practice-cases/cases/dedao-zhiheng-finance-monthly-report.html",
+      "markdown": "https://aiross.wang/apps/ai-practice-cases/cases/dedao-zhiheng-finance-monthly-report.md"
+    }
+  }
+]

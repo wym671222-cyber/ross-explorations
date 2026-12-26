@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>播放器控件</title>
+<!-- MIT License
+
+Copyright (c) 2026 oil-oil
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>
+:root {
+  /* snap：开关、选中滑块、勾选、小控件换位；过冲 0% */
+  --spring-snap: linear(0, 0.0543, 0.1756, 0.3201, 0.4626, 0.59, 0.697, 0.7828, 0.8491, 0.8987, 0.9346, 0.9598, 0.977, 0.9883, 1);
+  --spring-snap-duration: 229ms;
+  /* glide：面板、抽屉、气泡、展开收起；过冲 0% */
+  --spring-glide: linear(0, 0.0246, 0.0841, 0.1626, 0.2493, 0.3371, 0.4216, 0.5002, 0.5716, 0.6352, 0.6912, 0.7399, 0.7819, 0.8178, 0.8483, 0.8741, 0.8958, 0.9139, 0.9291, 0.9417, 0.9521, 0.9608, 0.9679, 0.9738, 0.9786, 0.9826, 0.9858, 0.9885, 0.9906, 0.9924, 0.9939, 1);
+  --spring-glide-duration: 497ms;
+  /* flow：视图切换、大面积位移、首屏主角；过冲 0% */
+  --spring-flow: linear(0, 0.0177, 0.0621, 0.123, 0.1927, 0.2662, 0.3397, 0.4107, 0.4778, 0.54, 0.5969, 0.6483, 0.6943, 0.7353, 0.7714, 0.8032, 0.831, 0.8552, 0.8762, 0.8943, 0.91, 0.9234, 0.935, 0.9448, 0.9533, 0.9605, 0.9666, 0.9718, 0.9762, 0.9799, 0.9831, 0.9858, 0.9881, 0.99, 0.9916, 0.9929, 0.9941, 1);
+  --spring-flow-duration: 592ms;
+  /* pop：只给小物件：徽章、点赞、成功标记；过冲 5.4% */
+  --spring-pop: linear(0, 0.0424, 0.1461, 0.2814, 0.4268, 0.5671, 0.6931, 0.7997, 0.8852, 0.9501, 0.9965, 1.027, 1.0449, 1.0529, 1.054, 1.0504, 1.0441, 1.0365, 1.0286, 1.0212, 1.0147, 1.0092, 1);
+  --spring-pop-duration: 351ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-exit: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:#242922;background:#f4f4ee;font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+.oil-heading{max-width:630px;padding:clamp(18px,4vh,40px) 20px 0;margin:auto}
+.oil-heading h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.04em;margin:0}.oil-heading p{margin:6px 0;color:#62695f}
+.oil-canvas{min-height:64vh;padding:16px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.oil-canvas>*{max-width:100%}
+.oil-restart{display:block;margin:6px auto 18px;border:1px solid #cbd0c4;background:transparent;color:#475144;padding:5px 12px;border-radius:20px;cursor:pointer}
+.scroll-scene .oil-canvas{display:block;padding:0;margin:auto;width:min(760px,100%)}.scroll-scene:has(#onetake) .oil-canvas{width:100%}
+html[data-mode="mini"] .oil-heading,html[data-mode="mini"] .oil-restart{display:none}
+html[data-mode="mini"] .oil-canvas{min-height:100dvh;padding:6px}
+html[data-mode="mini"] .scroll-scene .oil-canvas{padding:0}
+button,input,select{font-family:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #538879;outline-offset:2px}
+</style>
+<style>
+.media-ctrl { display: flex; align-items: center; gap: 10px; width: 320px; padding: 10px 12px; border: 1px solid #e4e4e7; border-radius: 12px; background: #fff; font-variant-numeric: tabular-nums; }
+.mc-play { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #18181b; color: #fff; cursor: pointer; transition: scale 100ms var(--ease-out); }
+.mc-play:active { scale: 0.92; }
+.mc-ico { grid-area: 1 / 1; font-size: 11px; transition: scale var(--spring-snap-duration) var(--spring-snap), rotate var(--spring-snap-duration) var(--spring-snap), opacity 130ms var(--ease-out); }
+.mc-ico.is-pause { opacity: 0; scale: 0.82; rotate: -14deg; }
+.media-ctrl[data-playing="true"] .mc-ico.is-play { opacity: 0; scale: 0.82; rotate: 14deg; }
+.media-ctrl[data-playing="true"] .mc-ico.is-pause { opacity: 1; scale: 1; rotate: 0deg; }
+.mc-bar { position: relative; flex: 1; height: 20px; display: flex; align-items: center; cursor: pointer; }
+.mc-track { width: 100%; height: 4px; border-radius: 99px; background: #e4e4e7; overflow: hidden; transition: scale var(--spring-snap-duration) var(--spring-snap); }
+.mc-fill { display: block; width: 100%; height: 100%; background: #18181b; transform-origin: left center; scale: var(--p, 0.32) 1; transition: scale var(--spring-snap-duration) var(--spring-snap); }
+.mc-thumb { position: absolute; left: calc(var(--p, 0.32) * 100%); width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #18181b; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0,0,0,.25); scale: 0.75; opacity: 0; transition: left var(--spring-snap-duration) var(--spring-snap), scale var(--spring-snap-duration) var(--spring-snap), opacity 140ms var(--ease-out); }
+.media-ctrl[data-scrub="true"] .mc-track { scale: 1 1.4; }
+.mc-bar:hover .mc-thumb, .media-ctrl[data-scrub="true"] .mc-thumb { scale: 1; opacity: 1; }
+.mc-time { font-size: 12px; color: #52525b; }
+.mc-seek { padding: 5px 9px; border: 1px solid #d4d4d8; border-radius: 7px; background: #fafafa; font: inherit; font-size: 11px; cursor: pointer; transition: scale 100ms var(--ease-out); }
+.mc-seek:active { scale: 0.96; }
+@media (prefers-reduced-motion: reduce) { .mc-ico, .mc-track, .mc-fill, .mc-thumb { rotate: 0deg !important; scale: 1 !important; transition: none; } .mc-fill { scale: var(--p, 0.32) 1 !important; } }
+</style>
+<style id="oil-reduced" media="(prefers-reduced-motion: reduce)">
+ .mc-ico, .mc-track, .mc-fill, .mc-thumb { rotate: 0deg !important; scale: 1 !important; transition: none; } .mc-fill { scale: var(--p, 0.32) 1 !important; } 
+*,*::before,*::after{animation-iteration-count:1!important;animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+</style>
+</head>
+<body class="single-scene">
+<header class="oil-heading"><h1>播放器控件</h1><p>播放三角形与暂停双竖线在同一个按钮内接力变形，拖动或悬停进度条时轨道微微加粗、圆钮浮出并在松手时干脆吸附到位。</p></header>
+<main class="oil-canvas" aria-label="播放器控件互动示例">
+<div class="media-ctrl" data-playing="false" data-scrub="false" style="--p:0.32">
+  <button class="mc-play" type="button" aria-label="播放或暂停">
+    <span class="mc-ico is-play">▶</span>
+    <span class="mc-ico is-pause" aria-hidden="true">❚❚</span>
+  </button>
+  <div class="mc-bar" role="slider" aria-label="播放进度" aria-valuenow="32" tabindex="0">
+    <div class="mc-track"><span class="mc-fill"></span></div>
+    <span class="mc-thumb"></span>
+  </div>
+  <span class="mc-time">01:18</span>
+  <button class="mc-seek" type="button">拖动吸附进度</button>
+</div>
+</main><button type="button" class="oil-restart">重置演示</button>
+<script>
+(() => {
+const root = document.documentElement;
+const query = new URLSearchParams(location.search);
+if (query.get('mode') === 'mini') root.dataset.mode = 'mini';
+root.dataset.effect = String(110);
+const source = '<!doctype html>' + root.outerHTML;
+const systemPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const oilReduced = () => root.dataset.labReduced === 'true' || systemPreference.matches;
+function restart(parentReduced = root.dataset.labReduced === 'true') {
+  const clean = new DOMParser().parseFromString(source, 'text/html').documentElement;
+  clean.dataset.labReduced = String(parentReduced);
+  document.open(); document.write('<!doctype html>' + clean.outerHTML); document.close();
+}
+if (oilReduced()) document.getElementById('oil-reduced').media = 'all';
+systemPreference.addEventListener('change', () => restart(), {once:true});
+addEventListener('message', ({source: sender, data}) => {
+  if (sender !== parent || data?.channel !== 'frontend-slides-lab' || data.action !== 'motion' || typeof data.value !== 'boolean') return;
+  if (data.value !== (root.dataset.labReduced === 'true')) restart(data.value);
+});
+document.querySelector('.oil-restart').addEventListener('click', () => restart());
+(() => {
+const { press } = (() => {
+const SETTLE = 0.005;
+
+function spring(response, bounce = 0) {
+  const omega = (2 * Math.PI) / response;
+  const zeta = 1 - bounce;
+  const x = (t) => {
+    if (zeta >= 1) return 1 - Math.exp(-omega * t) * (1 + omega * t);
+    const wd = omega * Math.sqrt(1 - zeta * zeta);
+    return 1 - Math.exp(-zeta * omega * t) * (Math.cos(wd * t) + ((zeta * omega) / wd) * Math.sin(wd * t));
+  };
+  let duration = 0;
+  for (let t = 4; t >= 0; t -= 0.001) if (Math.abs(1 - x(t)) > SETTLE) { duration = t + 0.001; break; }
+  const n = Math.min(40, Math.max(12, Math.round((duration * 1000) / 16)));
+  const pts = [];
+  for (let i = 0; i <= n; i++) pts.push(i === n ? 1 : Number(x((duration * i) / n).toFixed(4)));
+  return { easing: `linear(${pts.join(", ")})`, duration: Math.round(duration * 1000) };
+}
+
+const feel = {
+  snap: spring(0.28, 0.12),
+  glide: spring(0.42, 0),
+  flow: spring(0.5, 0),
+  pop: spring(0.32, 0.32),
+  out: { easing: "cubic-bezier(0.23, 1, 0.32, 1)", duration: 200 },
+  exit: { easing: "cubic-bezier(0.55, 0, 1, 0.45)", duration: 140 },
+};
+
+const pick = (f) => (typeof f === "string" ? feel[f] : f) || feel.glide;
+
+const reduced = () => oilReduced();
+
+const opacityOnly = (frames) => frames.map((f) => ("opacity" in f ? { opacity: f.opacity, offset: f.offset } : { offset: f.offset }));
+
+function play(el, frames, { feel: f = "glide", duration, delay = 0, fill = "both" } = {}) {
+  const k = pick(f);
+  let keyframes = frames;
+  if (reduced()) keyframes = opacityOnly(frames);
+  const previous = el.getAnimations().filter((a) => a.id === "motion-kit");
+  const running = previous.filter((a) => a.playState === "running");
+  if (running.length) {
+    // 真正的打断：旧动画还在播。只接管旧动画正在动的属性，用当前画面作起点，避免跳回；
+    // 旧动画不碰的属性保留新动画自己的起点（例如按下缩放不应改掉裁切形变的起点）
+    const busy = new Set(running.flatMap((a) => a.effect.getKeyframes().flatMap((k) => Object.keys(k))));
+    const cs = getComputedStyle(el);
+    const first = { ...keyframes[0] };
+    for (const key of Object.keys(keyframes[keyframes.length - 1])) if (key !== "offset" && key !== "easing" && busy.has(key)) first[key] = cs[key];
+    keyframes = [first, ...keyframes.slice(1)];
+  }
+  // 已经播完、停在最后一帧的旧动画一并清掉，不让它们叠在元素上
+  previous.forEach((a) => a.cancel());
+  const anim = el.animate(keyframes, { duration: duration ?? k.duration, easing: k.easing, delay, fill });
+  anim.id = "motion-kit";
+  return anim.finished.catch(() => {}).then(() => anim);
+}
+
+function press(el, { scale = 0.97 } = {}) {
+  const down = () => play(el, [{ transform: "scale(1)" }, { transform: `scale(${scale})` }], { feel: "out", duration: 90 });
+  const up = () => play(el, [{ transform: `scale(${scale})` }, { transform: "scale(1)" }], { feel: "snap" });
+  const key = (e) => { if (e.key === " " || e.key === "Enter") (e.type === "keydown" ? down : up)(); };
+  el.addEventListener("pointerdown", down);
+  el.addEventListener("pointerup", up);
+  el.addEventListener("pointerleave", up);
+  el.addEventListener("keydown", key);
+  el.addEventListener("keyup", key);
+  return () => {
+    el.removeEventListener("pointerdown", down); el.removeEventListener("pointerup", up);
+    el.removeEventListener("pointerleave", up); el.removeEventListener("keydown", key); el.removeEventListener("keyup", key);
+  };
+}
+
+const offsetFrom = (from, distance) => ({ up: `0 ${distance}px`, down: `0 ${-distance}px`, left: `${distance}px 0`, right: `${-distance}px 0` })[from] || "0 0";
+
+async function exit(el, { to = "down", distance = 6, scale = 1, feel: f = "glide", remove = false } = {}) {
+  const d = Math.round(pick(f).duration * 0.65);
+  const anim = await play(el, [
+    { opacity: 1, translate: "0 0", scale: "1" },
+    { opacity: 0, translate: offsetFrom(to === "down" ? "down" : to, -distance), scale: String(scale) },
+  ], { feel: "exit", duration: Math.min(d, 260) });
+  if (anim.playState === "finished") remove ? el.remove() : (el.hidden = true);
+  return anim;
+}
+return { press };
+})();
+
+document.querySelectorAll('.media-ctrl').forEach((ctrl) => {
+  const playBtn = ctrl.querySelector('.mc-play');
+  const time = ctrl.querySelector('.mc-time');
+  press(playBtn, { scale: 0.92 });
+  playBtn.addEventListener('click', () => {
+    ctrl.dataset.playing = ctrl.dataset.playing !== 'true';
+  });
+  ctrl.querySelector('.mc-seek').addEventListener('click', () => {
+    const next = ctrl.dataset.scrub !== 'true';
+    ctrl.dataset.scrub = next;
+    ctrl.style.setProperty('--p', next ? '0.68' : '0.32');
+    time.textContent = next ? '02:46' : '01:18';
+  });
+});
+})();
+})();
+</script>
+</body>
+</html>

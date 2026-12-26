@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>信号回转 · 交互预览</title>
+<style>
+:root { --loader-ink: #64488c; --background: #f2f2f3; }
+[data-theme="dark"] { --loader-ink: #e8e8ed; --background: #151517; }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: var(--background); }
+</style>
+<script>
+    addEventListener('message', event => {
+      if (event.source !== parent || event.data?.channel !== 'frontend-slides-lab' || event.data.action !== 'motion') return;
+      const root = document.documentElement;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      root.dataset.galleryActive = String(!reduced && event.data.value !== true);
+    });
+  </script>
+</head>
+<body>
+<div role="status" aria-label="Loading">
+  <div>
+    <template shadowrootmode="open">
+<style>.um-signal-return {
+  display: block;
+  position: relative;
+  width: var(--size);
+  aspect-ratio: 1;
+  color: var(--color);
+}
+@media (prefers-reduced-motion: reduce) {
+  .um-signal-return *, .um-signal-return *::before, .um-signal-return *::after {
+    animation-play-state: paused !important;
+  }
+}
+
+.um-signal-return .route {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  clip-path: var(--rail);
+  opacity: .28;
+}
+.um-signal-return .route-out { --rail: polygon(10% 61%, 30.5% 61%, 57.5% 28%, 90% 28%, 90% 30%, 58.5% 30%, 31.5% 63%, 10% 63%); }
+.um-signal-return .route-back { --rail: polygon(10% 72%, 39.5% 72%, 66.5% 39%, 90% 39%, 90% 41%, 67.5% 41%, 40.5% 74%, 10% 74%); }
+.um-signal-return .terminal {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  width: 13%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  transform: translate(-50%, -50%);
+  animation: um-return-ping var(--period) ease-out var(--delay) infinite;
+}
+.um-signal-return .terminal-start { --top: 67.5%; --left: 10%; --delay: 0s; }
+.um-signal-return .terminal-end { --top: 34.5%; --left: 90%; --delay: calc(var(--period) * -.5); }
+.um-signal-return .signal {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 12%;
+  height: 5%;
+  border-radius: 50%;
+  background: currentColor;
+  offset-path: polygon(10% 62%, 31% 62%, 58% 29%, 90% 29%, 90% 40%, 67% 40%, 40% 73%, 10% 73%);
+  animation: um-return-trip var(--period) linear infinite;
+}
+@keyframes um-return-trip {
+  0%, 8% { offset-distance: 0%; }
+  48%, 58% { offset-distance: 50%; }
+  96%, 100% { offset-distance: 100%; }
+}
+@keyframes um-return-ping {
+  0%, 88% { transform: translate(-50%, -50%) scale(.8); opacity: .8; }
+  18%, 76% { transform: translate(-50%, -50%) scale(1.6); opacity: .18; }
+}
+</style><span class="um-signal-return" style="--size:108px;--color:var(--loader-ink);--period:2.65s"><span class="route route-out"></span><span class="route route-back"></span><span class="terminal terminal-start"></span><span class="terminal terminal-end"></span><span class="signal"></span></span>
+<style>
+  :host-context([data-gallery-active="false"]) *, :host-context([data-gallery-active="false"]) *::before, :host-context([data-gallery-active="false"]) *::after {
+    animation-play-state: paused !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+  </style>
+<style>@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-play-state: paused !important; } }</style>
+    </template>
+  </div>
+</div>
+</body>
+<!--
+Source and license: Original by UI Moments · MIT
+
+MIT License
+
+Copyright (c) 2026 guanmo-ai
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</html>

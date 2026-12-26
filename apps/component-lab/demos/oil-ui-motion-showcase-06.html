@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日周月切换</title>
+<!-- MIT License
+
+Copyright (c) 2026 oil-oil
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>
+:root {
+  /* snap：开关、选中滑块、勾选、小控件换位；过冲 0% */
+  --spring-snap: linear(0, 0.0543, 0.1756, 0.3201, 0.4626, 0.59, 0.697, 0.7828, 0.8491, 0.8987, 0.9346, 0.9598, 0.977, 0.9883, 1);
+  --spring-snap-duration: 229ms;
+  /* glide：面板、抽屉、气泡、展开收起；过冲 0% */
+  --spring-glide: linear(0, 0.0246, 0.0841, 0.1626, 0.2493, 0.3371, 0.4216, 0.5002, 0.5716, 0.6352, 0.6912, 0.7399, 0.7819, 0.8178, 0.8483, 0.8741, 0.8958, 0.9139, 0.9291, 0.9417, 0.9521, 0.9608, 0.9679, 0.9738, 0.9786, 0.9826, 0.9858, 0.9885, 0.9906, 0.9924, 0.9939, 1);
+  --spring-glide-duration: 497ms;
+  /* flow：视图切换、大面积位移、首屏主角；过冲 0% */
+  --spring-flow: linear(0, 0.0177, 0.0621, 0.123, 0.1927, 0.2662, 0.3397, 0.4107, 0.4778, 0.54, 0.5969, 0.6483, 0.6943, 0.7353, 0.7714, 0.8032, 0.831, 0.8552, 0.8762, 0.8943, 0.91, 0.9234, 0.935, 0.9448, 0.9533, 0.9605, 0.9666, 0.9718, 0.9762, 0.9799, 0.9831, 0.9858, 0.9881, 0.99, 0.9916, 0.9929, 0.9941, 1);
+  --spring-flow-duration: 592ms;
+  /* pop：只给小物件：徽章、点赞、成功标记；过冲 5.4% */
+  --spring-pop: linear(0, 0.0424, 0.1461, 0.2814, 0.4268, 0.5671, 0.6931, 0.7997, 0.8852, 0.9501, 0.9965, 1.027, 1.0449, 1.0529, 1.054, 1.0504, 1.0441, 1.0365, 1.0286, 1.0212, 1.0147, 1.0092, 1);
+  --spring-pop-duration: 351ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-exit: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:#242922;background:#f4f4ee;font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+.oil-heading{max-width:630px;padding:clamp(18px,4vh,40px) 20px 0;margin:auto}
+.oil-heading h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.04em;margin:0}.oil-heading p{margin:6px 0;color:#62695f}
+.oil-canvas{min-height:64vh;padding:16px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.oil-canvas>*{max-width:100%}
+.oil-restart{display:block;margin:6px auto 18px;border:1px solid #cbd0c4;background:transparent;color:#475144;padding:5px 12px;border-radius:20px;cursor:pointer}
+.scroll-scene .oil-canvas{display:block;padding:0;margin:auto;width:min(760px,100%)}.scroll-scene:has(#onetake) .oil-canvas{width:100%}
+html[data-mode="mini"] .oil-heading,html[data-mode="mini"] .oil-restart{display:none}
+html[data-mode="mini"] .oil-canvas{min-height:100dvh;padding:6px}
+html[data-mode="mini"] .scroll-scene .oil-canvas{padding:0}
+button,input,select{font-family:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #538879;outline-offset:2px}
+</style>
+<style>
+.product{--ink:#273b32;--green:#41654f;--paper:#f8f6ed;position:relative;isolation:isolate;width:min(354px,100%);overflow:hidden;border:1px solid #dedfd4;border-radius:16px;background:var(--paper);padding:18px;color:var(--ink);box-shadow:0 10px 30px #203d3010}.product h2,.product h3,.product p{margin:0}.product button{font:inherit;color:inherit;cursor:pointer}.act{min-height:32px;padding:6px 13px;border:0;border-radius:999px;background:var(--ink);color:white!important}.soft{font-size:12px;color:#667469}.product button:focus-visible{outline:2px solid #35806e;outline-offset:2px}.product button:active{scale:.97}.range{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:3px;background:#e0e5d8;border-radius:9px}.range i{position:absolute;left:3px;top:3px;bottom:3px;width:calc((100% - 6px)/3);border-radius:6px;background:#fff;transition:translate .25s var(--spring-snap)}.range button{position:relative;background:none;border:none;padding:6px}.stats{padding:14px 4px 0}.bars{height:42px;display:flex;align-items:flex-end;gap:7px;margin-top:4px}.bars i{flex:1;background:#7b9a79;border-radius:3px;transition:height .26s}
+</style>
+<style id="oil-reduced" media="(prefers-reduced-motion: reduce)">
+
+*,*::before,*::after{animation-iteration-count:1!important;animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+</style>
+</head>
+<body class="single-scene">
+<header class="oil-heading"><h1>日周月切换</h1><p>同一块选中底色滑到新的时间范围，下面的数据视图同步切换。</p></header>
+<main class="oil-canvas" aria-label="日周月切换互动示例">
+<section class="product"><div class="range"><i></i><button aria-pressed="true">日</button><button aria-pressed="false">周</button><button aria-pressed="false">月</button></div><div class="stats"><b>今日 · 24 次</b><div class="bars"></div></div></section>
+</main><button type="button" class="oil-restart">重置演示</button>
+<script>
+(() => {
+const root = document.documentElement;
+const query = new URLSearchParams(location.search);
+if (query.get('mode') === 'mini') root.dataset.mode = 'mini';
+root.dataset.effect = String(126);
+const source = '<!doctype html>' + root.outerHTML;
+const systemPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const oilReduced = () => root.dataset.labReduced === 'true' || systemPreference.matches;
+function restart(parentReduced = root.dataset.labReduced === 'true') {
+  const clean = new DOMParser().parseFromString(source, 'text/html').documentElement;
+  clean.dataset.labReduced = String(parentReduced);
+  document.open(); document.write('<!doctype html>' + clean.outerHTML); document.close();
+}
+if (oilReduced()) document.getElementById('oil-reduced').media = 'all';
+systemPreference.addEventListener('change', () => restart(), {once:true});
+addEventListener('message', ({source: sender, data}) => {
+  if (sender !== parent || data?.channel !== 'frontend-slides-lab' || data.action !== 'motion' || typeof data.value !== 'boolean') return;
+  if (data.value !== (root.dataset.labReduced === 'true')) restart(data.value);
+});
+document.querySelector('.oil-restart').addEventListener('click', () => restart());
+(() => {
+const datasets=[[30,50,42,66,78,70,90],[58,35,67,81,64,94,72],[80,58,36,54,66,86,100]], titles=['今日 · 24 次','本周 · 168 次','本月 · 720 次'];const bars=document.querySelector('.bars');datasets[0].forEach(v=>{const el=document.createElement('i');el.style.height=v+'%';bars.append(el);});const buttons=[...document.querySelectorAll('.range button')];buttons.forEach((btn,i)=>btn.onclick=()=>{buttons.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));document.querySelector('.range i').style.translate=i*100+'% 0';document.querySelector('.stats b').textContent=titles[i];[...bars.children].forEach((b,n)=>b.style.height=datasets[i][n]+'%');});
+})();
+})();
+</script>
+</body>
+</html>

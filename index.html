@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI战略小咨询 · Ross Wang 的个人探索，收录 AI 实践案例、提示词、组件实验室、办公工具和生活实验。">
+<meta name="theme-color" content="#f8ca51">
+<title>个人探索 · AI战略小咨询 · Ross Wang</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f8ca51' stroke='%2317233c' stroke-width='2.6' stroke-linejoin='round' d='M2 5H12L17 10H30V27H2Z'/%3E%3Cpath stroke='%2317233c' stroke-width='2.6' d='M2 14H30'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#17233c;--muted:#4d5264;--yellow:#f8ca51;--paper:#fff6dd;--white:#fffefa;--blue:#2b50c9;--pink:#ff94be;--aqua:#61dcd4;--rule:#17233c42}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--yellow);color:var(--ink);font:16px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+body,h1,h2,p,ul{margin:0}
+body{background-image:radial-gradient(#b7883144 1px,transparent 1px);background-size:6px 6px;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+svg{flex:none;display:block;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1160px,100% - 96px);margin:auto}
+header{background:var(--paper);border-bottom:2px solid}
+header .wrap{display:flex;align-items:center;min-height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:850;letter-spacing:-.5px}
+.brand i{font:italic 900 21px/1 Arial,sans-serif;letter-spacing:-.6px}
+.brand b{font:900 23px/1 Arial,sans-serif}
+.brand svg{width:32px;height:32px}
+main{padding:44px 0 56px}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:32px}
+h1{display:flex;align-items:center;gap:12px;font-size:clamp(44px,5.5vw,64px);font-weight:900;line-height:1.12;letter-spacing:-.045em}
+h1 svg{width:.75em;height:.75em;align-self:flex-start;transform:rotate(8deg)}
+.heading p{margin-top:8px;font-size:16px;font-weight:550;text-wrap:pretty}
+.search{display:flex;align-items:center;gap:12px;min-height:52px;background:var(--white);border:2px solid;box-shadow:4px 4px 0;border-radius:12px;padding:0 12px 0 16px;width:min(36%,380px)}
+.search>svg{width:22px}
+.search:focus-within{box-shadow:4px 4px 0 var(--blue);border-color:var(--blue)}
+input{flex:1;min-width:0;border:none;outline:none!important;appearance:none;padding:8px 0;font-size:16px;line-height:1.5;background:none}
+input::-webkit-search-cancel-button{display:none}
+input::placeholder{color:#585966;opacity:1}
+kbd{font:700 14px/24px ui-monospace,monospace;color:var(--muted);width:24px;border:1px solid var(--rule);border-radius:4px;text-align:center}
+.clear{background:none;border:0;width:40px;height:44px;display:grid;place-items:center;margin-right:-8px}
+.clear svg{width:20px}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.filters{display:flex;gap:4px;flex:1}
+.filters button{min-height:48px;min-width:108px;padding:4px 24px;background:var(--aqua);border:2px solid;border-bottom:0;border-radius:12px 16px 0 0;font-size:16px;font-weight:750;position:relative}
+.filters button:nth-child(2){background:var(--pink)}
+.filters button:nth-child(3){background:#b6c7ff}
+.filters button:nth-child(4){background:var(--aqua)}
+.filters button:nth-child(5){background:#ffdca6}
+.filters button[aria-pressed=true]{background:var(--paper);z-index:1}
+.filters button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -3px;height:5px;background:var(--paper)}
+.filters button:focus-visible{z-index:2}
+.count{font-size:15px;font-weight:650;white-space:nowrap;text-align:right;margin-right:4px}
+.count strong{font:900 italic 20px/1 Arial,sans-serif;margin:0 2px}
+.sheet{border:2px solid;border-radius:0 16px 16px 16px;box-shadow:6px 6px 0 var(--ink);background:var(--paper);padding:8px 32px}
+ul:not(:has(.project:not([hidden]) ~ .project:not([hidden]))){grid-template-columns:1fr;background:none}
+ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;padding:0;background:linear-gradient(var(--rule),var(--rule)) center/1px calc(100% - 40px) no-repeat}
+.project{position:relative;display:grid;align-items:center;grid-template-columns:56px 1fr;gap:20px;padding:24px 36px 24px 0;border-top:1px solid var(--rule);min-height:108px}
+.project:nth-child(-n+2 of :not([hidden])){border-top-color:transparent}
+h2{font-size:20px;line-height:1.4;letter-spacing:-.02em;font-weight:750;text-wrap:balance;overflow-wrap:anywhere}
+.open::after{content:"";position:absolute;inset:4px -12px;border-radius:8px}
+.open:focus-visible{outline:none}
+.open:focus-visible::after{outline:3px solid var(--blue)}
+.project p{font-size:15px;line-height:1.6;color:var(--muted);margin-top:4px;text-wrap:pretty}
+.icon{width:56px;transition:transform .2s}
+.arrow{width:20px;stroke-width:2.3}
+.open .arrow{position:absolute;right:0;top:calc(50% - 10px);transition:transform .2s}
+.portal{display:inline-flex;align-items:center;gap:4px;color:var(--blue);font-size:14px;font-weight:650;position:relative;min-height:40px;margin-bottom:-8px}
+.portal svg{width:16px}
+.portal:hover{text-decoration:underline}
+@media(hover:hover){
+.project:has(.open:hover) .open,.filters button:hover{color:var(--blue)}
+.filters button:hover{border-color:var(--ink)}
+.project:has(.open:hover) .icon{transform:rotate(-7deg) scale(1.06)}
+.open:hover .arrow{transform:translate(2px,-2px)}
+}
+.empty{padding:64px 0;text-align:center}
+.empty p{font-weight:700;font-size:20px}
+.empty button{margin-top:16px;padding:8px 20px;min-height:44px;background:var(--blue);color:white;font-weight:650;border:2px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--ink)}
+.empty button:active{translate:2px 2px;box-shadow:1px 1px 0 var(--ink)}
+@media(max-width:1100px){
+.wrap{width:calc(100% - 64px)}
+.sheet{padding:4px 24px}
+ul{column-gap:40px}
+.project{grid-template-columns:48px 1fr;gap:16px;padding-right:28px}
+.icon{width:48px}
+h2{font-size:19px}
+.filters button{min-width:92px;padding:4px 16px}
+}
+@media(max-width:840px){
+.wrap{width:calc(100% - 48px)}
+main{padding:32px 0 40px}
+.heading{margin-bottom:24px}
+.heading p{font-size:15px}
+.search{width:40%;min-height:48px}
+ul{grid-template-columns:1fr;background:none}
+.project{min-height:96px;padding:20px 32px 20px 0}
+.project:nth-child(2 of :not([hidden])){border-color:var(--rule)}
+}
+@media(max-width:680px){
+.wrap{width:calc(100% - 40px)}
+header .wrap{min-height:52px}
+.brand{gap:8px;font-size:16px}
+.brand i{font-size:18px}
+.brand svg{width:28px;height:28px}
+main{position:relative;padding:24px 0 36px}
+h1{font-size:40px;gap:8px}
+.heading{align-items:stretch;flex-direction:column;gap:16px}
+.heading p{margin-top:4px;font-size:14px}
+.search{width:100%;gap:8px;min-height:48px;box-shadow:3px 3px 0;border-radius:8px;padding-left:12px}
+.search>svg{width:20px}
+kbd{display:none}
+.count{position:absolute;right:0;top:40px;font-size:13px;margin:0}
+.count strong{font-size:18px}
+.filters{gap:2px}
+.filters button{flex:1;min-width:0;min-height:44px;white-space:nowrap;padding:4px 0;font-size:14px;border-radius:8px 10px 0 0}
+.filters button:nth-child(2){flex:1.32}
+.sheet{border-radius:0 0 12px 12px;padding:0 16px;box-shadow:4px 4px 0}
+.project{padding:20px 24px 20px 0;grid-template-columns:44px 1fr;gap:12px}
+.icon{width:44px}
+h2{font-size:18px}
+.project p{font-size:14px}
+.open .arrow{width:18px}
+}
+@media(max-width:375px){
+.wrap{width:calc(100% - 32px)}
+.sheet{padding:0 12px}
+h1{font-size:36px}
+.heading p{font-size:13px}
+.project{gap:8px;grid-template-columns:36px 1fr;padding-right:24px}
+.icon{width:36px}
+h2{font-size:17px}
+.filters button{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<noscript><style>.search,.tools{display:none}.sheet{border-radius:16px}</style></noscript>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true" stroke-width="2.3"><path fill="var(--yellow)" d="M2 6H13L18 11H33V30H2Z"/><path fill="var(--blue)" d="M2 14H34L31 30H2Z"/><path d="M8 20H17" stroke="var(--white)"/></svg>AI战略小咨询<b>·</b><i>Ross Wang</i></div>
+</div></header>
+<main class="wrap">
+<div class="heading">
+<div><h1>个人探索<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M23 3Q24 20 43 21Q24 22 23 42Q22 22 3 21Q22 20 23 3Z" fill="var(--white)" stroke-width="3"/><path d="M38 32V44M32 38H44" stroke-width="4"/></svg></h1>
+<p>找提示词、试组件，看看 AI 的实际用法。</p></div>
+<div class="search" role="search">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M16 16L22 22"/></svg>
+<input type="search" id="search" aria-label="搜索项目" placeholder="搜索项目或关键词" autocomplete="off" aria-controls="projects">
+<kbd aria-hidden="true">/</kbd>
+<button class="clear" aria-label="清空搜索" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+</div>
+</div>
+<div class="tools">
+<div class="filters" role="group" aria-label="项目分类"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="study" aria-pressed="false">AI 学习</button><button type="button" data-filter="create" aria-pressed="false">创作</button><button type="button" data-filter="office" aria-pressed="false">办公</button><button type="button" data-filter="life" aria-pressed="false">生活</button></div>
+<div class="count" role="status" aria-live="polite" aria-atomic="true">共 <strong>14</strong> 项</div>
+</div>
+<div class="sheet">
+<ul id="projects" aria-label="探索项目"><li class="project" data-group="study" data-search="企业 转型 落地 方法 工作流 案例库 组织">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-7 32 32)"><path fill="var(--blue)" d="M7 15Q7 12 11 12H26L31 18H52Q56 18 56 22V49Q56 53 52 53H11Q7 53 7 49Z"/><path fill="var(--white)" d="M15 27V8H40L49 17V34H15Z"/><path d="M40 8V17H49M22 18H32M22 23H37"/><path fill="var(--yellow)" d="M7 28H28L33 23H57Q61 23 60 27L56 49Q55 53 51 53H11Q8 53 8 49Z"/><path fill="var(--white)" d="M16 34H32V40H16Z"/></g></svg>
+  <div><h2><a class="open" href="./apps/ai-practice-cases/">AI 实践案例库<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg></a></h2>
+  <p>按行业和岗位查案例，看团队怎么做、效果如何。</p></div></li>
+<li class="project" data-group="create" data-search="prompt 文生图 AI Markdown 图片">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--ink)" d="M11 13H55Q60 13 60 19V43Q60 49 54 49H33L21 58V49H11Q6 49 6 43V19Q6 13 11 13Z"/><path fill="var(--aqua)" d="M9 10H52Q57 10 57 16V40Q57 46 51 46H30L18 55V46H9Q4 46 4 40V16Q4 10 9 10Z"/><path stroke-width="3.6" d="M16 21L23 28L16 35M30 35H42"/><path fill="var(--white)" d="M49 3Q50 13 59 14Q50 15 49 25Q48 15 39 14Q48 13 49 3Z"/></svg>
+  <div><h2><a class="open" href="./apps/prompt-wiki/">提示词百科<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg></a></h2>
+  <p>按使用场景找提示词，查看示例，复制原文。</p></div></li>
+<li class="project" data-group="create" data-search="HTML PPT 组件库 布局 交互 设计 数据可视化 前端 AI">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(6 32 32)"><rect x="7" y="7" width="22" height="22" rx="4" fill="var(--blue)"/><path fill="var(--pink)" d="M45 4L59 28H32Z"/><circle cx="18" cy="45" r="11" fill="var(--aqua)"/><path fill="var(--yellow)" d="M35 34L60 43L51 47L55 56L49 59L44 50L38 57Z"/></g></svg>
+  <div><h2><a class="open" href="./apps/component-lab/">组件实验室<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg></a></h2>
+  <p>试用网页动效、图表和汇报版式，查看演示源码。</p></div></li>
+<li class="project" data-group="create" data-search="影音 音频 配音 声音 音乐 视频 prompt AI">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--pink)" d="M10 12H44Q49 12 49 17V45Q49 50 44 50H10Q5 50 5 45V17Q5 12 10 12Z"/><path fill="var(--white)" d="M21 21L36 31L21 40Z"/><path d="M12 12V50M42 12V50M5 21H12M5 30H12M5 40H12M42 21H49M42 30H49"/><circle fill="var(--yellow)" cx="47" cy="45" r="14"/><path d="M40 43V47M45 37V52M50 41V49M55 43V47"/></svg>
+  <div><h2><a class="open" href="./apps/prompt-wiki/?view=av">声音与影像<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg></a></h2>
+  <p>试听音乐、观看视频样例，复制创作提示词。</p></div></li>
+<li class="project" data-group="office" data-search="求职 招聘 JD PDF 岗位">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-7 32 32)"><rect fill="var(--blue)" x="16" y="9" width="37" height="50" rx="4"/><rect fill="var(--white)" x="11" y="5" width="37" height="50" rx="4"/><circle cx="24" cy="18" r="5" fill="var(--yellow)"/><path d="M16 29C16 21 32 21 32 29ZM36 17H42M36 23H42M18 37H39M18 43H30"/></g><circle fill="var(--aqua)" cx="46" cy="45" r="13"/><path stroke-width="3" d="M40 45L44 49L53 40"/></svg>
+  <div><h2><a class="open" href="./apps/resume-workbench/">简历对位<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg></a></h2>
+  <p>用示例体验岗位分析与排版，刷新后清空输入。</p></div></li>
+<li class="project" data-group="study" data-search="Skill Agent 多智能体 自动化 AI 办公">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--white)" d="M9 14Q8 10 15 7H52V49L46 56H12Q8 56 8 52Z"/><path fill="var(--blue)" d="M9 15H46V56H12Q8 56 8 52Z"/><path d="M16 16V56M9 15L16 7M46 15L52 7M46 48L52 41"/><path fill="var(--yellow)" d="M34 11V29L39 25L43 29V11Z"/><path stroke="var(--white)" d="M22 39H39M22 45H31"/></svg>
+  <div><h2><a class="open" href="https://wym671222-cyber.github.io/anjian-workbuddy-bluebook-site/">WorkBuddy 蓝皮书<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg></a></h2>
+  <p>跟着办公实例，学习用技能和智能体协作。</p></div></li>
+<li class="project" data-group="office" data-search="协作 门户 项目管理 运营 看板">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect fill="var(--aqua)" x="4" y="9" width="55" height="39" rx="5"/><path fill="var(--white)" d="M10 15H53V42H10Z"/><path fill="var(--yellow)" d="M25 48H38L42 55H21Z"/><path d="M16 55H48M17 36V29M24 36V24M31 36V30M38 36V21M45 36V25"/><path fill="var(--pink)" d="M40 21L56 5L59 18Z"/></svg>
+  <div><h2><a class="open" href="./apps/ai-operations/">AI 协会实时工作台<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg></a></h2>
+  <p>用示例数据查看项目进展与团队动态。</p><a class="portal" href="./apps/ai-portal/">打开 AI 协会工作门户<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg></a></div></li>
+<li class="project" data-group="office" data-search="工作 周报 导出 排序">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(6 32 32)"><rect fill="var(--white)" x="6" y="11" width="50" height="44" rx="5"/><path fill="var(--pink)" d="M6 23V16Q6 11 11 11H51Q56 11 56 16V23Z"/><path d="M17 6V16M45 6V16M14 31H19M26 31H31M38 31H43M14 38H19M26 38H31M14 45H19M26 45H31"/></g><circle fill="var(--yellow)" cx="47" cy="45" r="12"/><path d="M47 38V45L53 48"/></svg>
+  <div><h2><a class="open" href="./apps/ai-weekly/">AI 协会周报协作系统<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg></a></h2>
+  <p>筛选、排序并导出示例周报，体验团队协作。</p></div></li>
+<li class="project" data-group="office" data-search="公文 编制 生成器 Word 文档 AI">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="11" width="36" height="48" rx="4" fill="var(--aqua)"/><rect x="13" y="6" width="36" height="48" rx="4" fill="var(--white)"/><path d="M20 15H34M20 22H41M20 29H32M20 36H26"/><path fill="var(--yellow)" d="M30 39L51 14L59 21L38 46L27 51Z"/><path fill="var(--pink)" d="M51 14L54 10Q55 9 57 11L62 15Q63 16 62 18L59 21Z"/><path d="M30 39L38 46"/></svg>
+  <div><h2><a class="open" href="./apps/proposal-writer/">议案编制器<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg></a></h2>
+  <p>从模板开始写议案，调整格式后导出文档。</p></div></li>
+<li class="project" data-group="office" data-search="PowerPoint 幻灯片 演示文档 Word PDF AI 客户端 Windows">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--white)" d="M9 14H55V44H9Z"/><path fill="var(--yellow)" d="M5 8H59V15H5ZM6 43H58V48H6Z"/><path d="M32 48V59M32 48L18 59M32 48L46 59"/><path fill="var(--pink)" d="M25 20V29H34A9 9 0 1 1 25 20Z"/><path d="M39 26H49M39 32H46"/></svg>
+  <div><h2><a class="open" href="./apps/ppt-assistant/">安居建业 PPT 助手<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg></a></h2>
+  <p>查看桌面版演示，了解如何从材料生成演示文稿。</p></div></li>
+<li class="project" data-group="study" data-search="AI 课程 训练 大语言模型 LLM">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--aqua)" d="M10 23Q10 15 18 15H46Q54 15 54 23V42Q54 51 46 51H18Q10 51 10 42Z"/><path fill="var(--ink)" d="M22 23H42Q49 23 49 30Q49 37 42 37H22Q15 37 15 30Q15 23 22 23Z"/><path stroke="var(--white)" d="M24 28V32M40 28V32"/><path d="M32 15V10M27 43Q32 46 37 43"/><circle fill="var(--yellow)" cx="32" cy="7" r="4"/><path fill="var(--pink)" d="M10 27H4V39H10ZM54 27H60V39H54Z"/></svg>
+  <div><h2><a class="open" href="./apps/minimind/">MiniMind · 大模型交互实验<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg></a></h2>
+  <p>动手算一遍，看看语言模型如何预测下一个词。</p></div></li>
+<li class="project" data-group="life" data-search="测评 自我 探索 画像">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--aqua)" d="M32 4L56 18V46L32 60L8 46V18Z"/><path stroke-width="1.5" d="M32 4V60M8 18L56 46M8 46L56 18"/><path fill="var(--pink)" d="M32 10L45 25L51 43L32 46L14 42L21 25Z"/><circle fill="var(--yellow)" cx="32" cy="32" r="5"/></svg>
+  <div><h2><a class="open" href="https://wym671222-cyber.github.io/yale-talent-radar/">天赋雷达<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg></a></h2>
+  <p>回答 40 道问题，从八个维度了解自己的优势。</p></div></li>
+<li class="project" data-group="life" data-search="景点 旅游 出行 旅行 收藏">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--aqua)" d="M4 16L22 9L40 16L58 9V47L40 54L22 47L4 54Z"/><path fill="var(--white)" d="M22 9L40 16V54L22 47Z"/><path d="M9 44L17 32L30 41L36 35L45 39L53 27" stroke-dasharray="3 5"/><path fill="var(--pink)" d="M32 4C15 4 17 23 32 35C47 23 49 4 32 4Z"/><circle fill="var(--white)" cx="32" cy="16" r="5"/></svg>
+  <div><h2><a class="open" href="./apps/scenic-map/">景区点评地图<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg></a></h2>
+  <p>按地区与点评标签，找找下一趟旅行的目的地。</p></div></li>
+<li class="project" data-group="life" data-search="资源 检索 找书 云盘">
+  <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--aqua)" d="M15 43C0 43 0 23 15 21C19 3 44 3 47 23C61 22 64 43 49 43Z"/><path d="M40 41L55 56" stroke-width="9"/><path d="M40 41L55 56" stroke="var(--yellow)" stroke-width="4"/><circle cx="32" cy="33" r="13" fill="var(--white)"/><path d="M25 34Q25 27 32 27"/></svg>
+  <div><h2><a class="open" href="https://aiross.wang/netdisk-search">网盘搜索<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg></a></h2>
+  <p>在原站搜索网盘分享、磁力链接和开放电子书。</p></div></li></ul>
+<div class="empty" hidden><p>没有找到匹配的项目</p><button type="button">查看全部项目</button></div>
+</div>
+</main>
+<script>
+'use strict';
+const find = sel => document.querySelector(sel);
+const search = find('#search');
+const clear = find('.clear');
+const groups = [...document.querySelectorAll('[data-filter]')];
+const normal = value => value.normalize('NFKC').toLowerCase().replace(/[\s·-]+/g,'');
+const items = [...document.querySelectorAll('.project')].map(node => ({
+  node, words:normal(node.textContent + ' ' + node.dataset.search)
+}));
+let current = 'all';
+function update(){
+  const query=search.value.trim().split(/\s+/u).map(normal);
+  let total=0;
+  for(const {node,words} of items){
+    node.hidden=(current!=='all' && node.dataset.group!==current) || !query.every(word=>words.includes(word));
+    if(!node.hidden) total++;
+  }
+  for(const tab of groups) tab.setAttribute('aria-pressed',String(current===tab.dataset.filter));
+  find('.count strong').textContent=total;
+  find('.empty').hidden=total!==0;
+  clear.hidden=!search.value;
+  find('kbd').hidden=!clear.hidden;
+}
+function reset(){search.value='';update();search.focus()}
+for(const tab of groups) tab.addEventListener('click',()=>{current=tab.dataset.filter;update()});
+search.addEventListener('input',update);
+clear.addEventListener('click',reset);
+find('.empty button').addEventListener('click',()=>{current='all';reset()});
+document.addEventListener('keydown',event=>{
+  if(event.key==='/' && event.target!==search && !event.altKey && !event.ctrlKey && !event.metaKey){
+    event.preventDefault();search.focus()
+  }
+  if(event.key==='Escape' && event.target===search && !event.isComposing) reset();
+});
+window.addEventListener('pageshow',update);
+update();
+</script>
+</body>
+</html>

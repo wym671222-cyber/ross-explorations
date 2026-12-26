@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>沙丘光影对比</title>
+<style>
+  :root { font: 12px/1.3 system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .compare { --split: 54%; position: relative; isolation: isolate; overflow: hidden; height: 100dvh; min-height: 96px; background: #14273f; }
+  .scene { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(158deg, var(--sky-top), var(--sky-horizon) 80%); }
+  .day { --sky-top: #f6c387; --sky-horizon: #ffdfb1; --orb: #fff1bd; --far: #d58c5a; --mid: #bc603d; --front: #9e422d; --near: #c46742; clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+  .night { --sky-top: #121b3b; --sky-horizon: #54638c; --orb: #f0eff9; --far: #485481; --mid: #303c67; --front: #1c284f; --near: #283965; }
+  .sun { position: absolute; top: 15%; left: 48%; width: clamp(35px, 16vh, 88px); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: var(--orb); box-shadow: 0 0 36px color-mix(in srgb, var(--orb), transparent 30%); }
+  .slope { position: absolute; inset: 0; }
+  .far { background: var(--far); clip-path: polygon(0 56%, 12% 59%, 24% 60%, 33% 57%, 42% 50%, 52% 48%, 64% 51%, 75% 55%, 87% 57%, 100% 55%, 100% 100%, 0 100%); }
+  .mid { background: linear-gradient(125deg, var(--mid), var(--far)); clip-path: polygon(0 68%, 10% 61%, 21% 57%, 31% 60%, 44% 68%, 51% 69%, 65% 66%, 74% 63%, 87% 65%, 100% 73%, 100% 100%, 0 100%); }
+  .front { background: linear-gradient(140deg, var(--near), var(--front)); clip-path: polygon(0 80%, 14% 86%, 25% 84%, 37% 77%, 48% 73%, 58% 74%, 70% 80%, 82% 83%, 94% 79%, 100% 77%, 100% 100%, 0 100%); }
+  .grain { opacity: .19; background: repeating-linear-gradient(105deg, #ffffff0d 0 1px, transparent 1px 4px); }
+  .tag { position: absolute; z-index: 1; top: 12px; margin: 0; padding: 4px 8px; border: 1px solid #ffffff55; border-radius: 12px; color: #fff; background: #19252c80; font-size: 10px; letter-spacing: .1em; }
+  .tag:first-of-type { left: 12px; }
+  .tag:nth-of-type(2) { right: 12px; }
+  .divider { position: absolute; z-index: 2; top: 0; bottom: 0; left: var(--split); width: 1px; background: #fff; pointer-events: none; }
+  .knob { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 34px; height: 34px; transform: translate(-50%, -50%); border: 1px solid #fff; border-radius: 50%; color: #283449; background: #fbf4e8; font: 21px/1 system-ui, sans-serif; box-shadow: 0 2px 10px #1d274475; }
+  input { position: absolute; z-index: 3; inset: 0 -22px; width: calc(100% + 44px); height: 100%; margin: 0; opacity: 0; cursor: ew-resize; appearance: none; }
+  input::-webkit-slider-thumb { width: 44px; height: 44px; appearance: none; }
+  input::-moz-range-thumb { width: 44px; height: 44px; border: 0; }
+  .compare:focus-within .knob { outline: 2px solid #121e41; outline-offset: 2px; }
+</style>
+<body>
+<main class="compare" aria-label="沙丘光影对比">
+  <div class="scene night" aria-hidden="true">
+    <i class="sun"></i><i class="slope far"></i><i class="slope mid"></i><i class="slope front"></i><i class="slope grain"></i>
+  </div>
+  <div class="scene day" aria-hidden="true">
+    <i class="sun"></i><i class="slope far"></i><i class="slope mid"></i><i class="slope front"></i><i class="slope grain"></i>
+  </div>
+  <p class="tag" aria-hidden="true">暖色</p>
+  <p class="tag" aria-hidden="true">冷色</p>
+  <div class="divider" aria-hidden="true"><span class="knob">↔</span></div>
+  <input type="range" min="0" max="100" value="54" aria-label="暖色场景显示比例">
+</main>
+<script>
+  const comparison = document.querySelector(".compare");
+  const range = comparison.querySelector("input");
+  function updateSplit() {
+    comparison.style.setProperty("--split", range.value + "%");
+    range.setAttribute("aria-valuetext", "暖色 " + range.value + "%");
+  }
+  range.addEventListener("input", updateSplit);
+  updateSplit();
+</script>
+</body>
+</html>

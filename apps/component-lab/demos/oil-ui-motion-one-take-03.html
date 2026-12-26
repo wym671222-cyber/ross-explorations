@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滚动驱动的购物一镜到底</title>
+<!-- MIT License
+
+Copyright (c) 2026 oil-oil
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>
+:root {
+  /* snap：开关、选中滑块、勾选、小控件换位；过冲 0% */
+  --spring-snap: linear(0, 0.0543, 0.1756, 0.3201, 0.4626, 0.59, 0.697, 0.7828, 0.8491, 0.8987, 0.9346, 0.9598, 0.977, 0.9883, 1);
+  --spring-snap-duration: 229ms;
+  /* glide：面板、抽屉、气泡、展开收起；过冲 0% */
+  --spring-glide: linear(0, 0.0246, 0.0841, 0.1626, 0.2493, 0.3371, 0.4216, 0.5002, 0.5716, 0.6352, 0.6912, 0.7399, 0.7819, 0.8178, 0.8483, 0.8741, 0.8958, 0.9139, 0.9291, 0.9417, 0.9521, 0.9608, 0.9679, 0.9738, 0.9786, 0.9826, 0.9858, 0.9885, 0.9906, 0.9924, 0.9939, 1);
+  --spring-glide-duration: 497ms;
+  /* flow：视图切换、大面积位移、首屏主角；过冲 0% */
+  --spring-flow: linear(0, 0.0177, 0.0621, 0.123, 0.1927, 0.2662, 0.3397, 0.4107, 0.4778, 0.54, 0.5969, 0.6483, 0.6943, 0.7353, 0.7714, 0.8032, 0.831, 0.8552, 0.8762, 0.8943, 0.91, 0.9234, 0.935, 0.9448, 0.9533, 0.9605, 0.9666, 0.9718, 0.9762, 0.9799, 0.9831, 0.9858, 0.9881, 0.99, 0.9916, 0.9929, 0.9941, 1);
+  --spring-flow-duration: 592ms;
+  /* pop：只给小物件：徽章、点赞、成功标记；过冲 5.4% */
+  --spring-pop: linear(0, 0.0424, 0.1461, 0.2814, 0.4268, 0.5671, 0.6931, 0.7997, 0.8852, 0.9501, 0.9965, 1.027, 1.0449, 1.0529, 1.054, 1.0504, 1.0441, 1.0365, 1.0286, 1.0212, 1.0147, 1.0092, 1);
+  --spring-pop-duration: 351ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-exit: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:#242922;background:#f4f4ee;font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+.oil-heading{max-width:630px;padding:clamp(18px,4vh,40px) 20px 0;margin:auto}
+.oil-heading h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.04em;margin:0}.oil-heading p{margin:6px 0;color:#62695f}
+.oil-canvas{min-height:64vh;padding:16px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.oil-canvas>*{max-width:100%}
+.oil-restart{display:block;margin:6px auto 18px;border:1px solid #cbd0c4;background:transparent;color:#475144;padding:5px 12px;border-radius:20px;cursor:pointer}
+.scroll-scene .oil-canvas{display:block;padding:0;margin:auto;width:min(760px,100%)}.scroll-scene:has(#onetake) .oil-canvas{width:100%}
+html[data-mode="mini"] .oil-heading,html[data-mode="mini"] .oil-restart{display:none}
+html[data-mode="mini"] .oil-canvas{min-height:100dvh;padding:6px}
+html[data-mode="mini"] .scroll-scene .oil-canvas{padding:0}
+button,input,select{font-family:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #538879;outline-offset:2px}
+</style>
+<style>
+.ot { position: relative; height: 420vh; }
+.ot-sticky { position: sticky; top: 0; height: 100vh; display: grid; place-items: center; overflow: hidden; }
+.ot-frame { position: relative; width: 1040px; height: 620px; transform-origin: center; }
+.ot-screen { position: absolute; inset: 0; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 2px 6px rgba(31,41,38,.06), 0 40px 90px -40px rgba(31,41,38,.5); }
+.ot-caption { position: absolute; left: 0; right: 0; bottom: -64px; height: 30px; text-align: center; font: 500 22px/30px "Songti SC", "STSong", Georgia, serif; color: #1f2a24; }
+.ot-caption span { position: absolute; inset: 0; opacity: 0; }
+.ot-top { position: absolute; left: 0; right: 0; top: 0; height: 56px; display: flex; align-items: center; gap: 26px; padding: 0 28px; border-bottom: 1px solid #efede6; background: #fff; z-index: 3; }
+.ot-brand { font: 500 17px/1 "Songti SC", "STSong", Georgia, serif; }
+.ot-nav { display: flex; gap: 18px; font-size: 13px; color: #8a918b; }
+.ot-bag { position: relative; margin-left: auto; width: 26px; height: 26px; display: grid; place-items: center; }
+.ot-bag svg { width: 20px; height: 20px; fill: none; stroke: #1f2a24; stroke-width: 1.6; stroke-linejoin: round; }
+.ot-badge { position: absolute; top: -4px; right: -7px; width: 16px; height: 16px; border-radius: 50%; background: #3e5a4b; color: #fff; font-size: 10px; font-weight: 600; line-height: 16px; text-align: center; }
+.ot-grid { position: absolute; left: 28px; right: 28px; top: 84px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 28px; }
+.ot-item .img { height: 176px; border-radius: 8px; background-size: cover; background-position: center; }
+.ot-item h5 { margin: 12px 0 2px; font: 500 16px/1.3 "Songti SC", "STSong", Georgia, serif; }
+.ot-item p { margin: 0; font-size: 13px; color: #8a918b; }
+.ot-item.is-pick .img { visibility: hidden; }
+.ot-detail { position: absolute; left: 560px; top: 120px; width: 420px; }
+.ot-detail .cat { font-size: 12px; color: #8a918b; letter-spacing: .06em; }
+.ot-detail h3 { margin: 8px 0 0; font: 500 38px/1.15 "Songti SC", "STSong", Georgia, serif; letter-spacing: -.01em; }
+.ot-detail .desc { margin: 16px 0 0; color: #3c4840; line-height: 1.8; }
+.ot-detail .price { margin: 22px 0 0; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ot-detail .add { display: block; width: 100%; height: 48px; margin-top: 28px; border: 0; border-radius: 999px; background: #22302a; color: #faf8f1; font-size: 15px; }
+.ot-scrim { position: absolute; inset: 56px 0 0 0; z-index: 4; background: #faf8f1; opacity: 0; pointer-events: none; }
+.ot-drawer { position: absolute; top: 56px; right: 0; bottom: 0; width: 360px; padding: 26px 26px 24px; background: #fff; box-shadow: -24px 0 50px -30px rgba(31,41,38,.35); border-left: 1px solid #efede6; display: flex; flex-direction: column; z-index: 5; }
+.ot-drawer h4 { margin: 0 0 18px; font: 500 20px/1.2 "Songti SC", "STSong", Georgia, serif; }
+.ot-row { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid #efede6; }
+.ot-row .thumb { width: 58px; height: 58px; border-radius: 50%; }
+.ot-row b { display: block; font-weight: 600; font-size: 14px; }
+.ot-row small { color: #8a918b; font-size: 12px; }
+.ot-row .p { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ot-total { margin-top: auto; display: flex; justify-content: space-between; font-size: 14px; color: #3c4840; }
+.ot-total b { color: #1f2a24; font-size: 18px; }
+.ot-checkout { position: relative; height: 48px; margin-top: 16px; border: 0; border-radius: 999px; background: #3e5a4b; color: #fff; font-size: 15px; }
+.ot-done { position: absolute; inset: 0; z-index: 7; background: #3e5a4b; color: #f6f8f4; display: grid; place-items: center; text-align: center; }
+.ot-done svg { width: 74px; height: 74px; fill: none; stroke: #f6f8f4; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ot-done circle { stroke-dasharray: 220; }
+.ot-done path { stroke-dasharray: 60; }
+.ot-done h3 { margin: 18px 0 6px; font: 500 34px/1.2 "Songti SC", "STSong", Georgia, serif; }
+.ot-done p { margin: 0; opacity: .8; }
+.ot-float { position: absolute; z-index: 6; left: 0; top: 0; background: linear-gradient(135deg, #5f7f6c, #22302a); will-change: left, top, width, height; }
+@media (prefers-reduced-motion: reduce) { .ot { height: auto; } .ot-sticky { position: static; height: auto; padding: 40px 0 120px; } }
+.ot-sticky{display:flex;align-items:center;justify-content:center}.ot-frame{flex:none}
+</style>
+<style id="oil-reduced" media="(prefers-reduced-motion: reduce)">
+ .ot { height: auto; } .ot-sticky { position: static; height: auto; padding: 40px 0 120px; } 
+*,*::before,*::after{animation-iteration-count:1!important;animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+</style>
+</head>
+<body class="scroll-scene">
+<header class="oil-heading"><h1>滚动驱动的购物一镜到底</h1><p>滚动推动一个镜头从商品列表挑中器物、放大成详情、收进滑入的购物袋，再到结算按钮长成完成页，全程不切镜头且可随时倒放。</p></header>
+<main class="oil-canvas" aria-label="滚动驱动的购物一镜到底互动示例">
+<section class="ot" id="onetake">
+  <div class="ot-sticky">
+    <div class="ot-frame">
+      <div class="ot-screen">
+        <div class="ot-top"><span class="ot-brand">暮色器物</span><nav class="ot-nav"><span>新品</span><span>器皿</span><span>茶具</span></nav>
+          <span class="ot-bag"><svg viewBox="0 0 20 20"><path d="M4 7h12l-1 10H5L4 7Z"/><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"/></svg><span class="ot-badge">1</span></span></div>
+        <div class="ot-grid">
+          <div class="ot-item"><div class="img" style="background:#d6d3c9"></div><h5>暮色陶瓶</h5><p>¥ 320</p></div>
+          <div class="ot-item is-pick"><div class="img" id="k0"></div><h5>雾青执壶</h5><p>¥ 268</p></div>
+          <div class="ot-item"><div class="img" style="background:#cbd2c9"></div><h5>手札茶盏</h5><p>¥ 128</p></div>
+          <div class="ot-item"><div class="img" style="background:#ddd8ce"></div><h5>画室小碟</h5><p>¥ 96</p></div>
+          <div class="ot-item"><div class="img" style="background:#c7cfc8"></div><h5>晨雾公道杯</h5><p>¥ 158</p></div>
+          <div class="ot-item"><div class="img" style="background:#d2cec4"></div><h5>池畔花器</h5><p>¥ 240</p></div>
+        </div>
+        <div class="ot-detail"><span class="cat">茶具 · 手作</span><h3>雾青执壶</h3><p class="desc">手拉坯，青瓷釉，壶身留着窑火的流痕。480ml，适合两三人慢慢喝。</p><p class="price">¥ 268</p><button class="add" type="button">加入购物袋</button></div>
+        <div class="ot-scrim" aria-hidden="true"></div>
+        <aside class="ot-drawer"><h4>购物袋</h4><div class="ot-row"><span class="thumb" id="k2"></span><span><b>雾青执壶</b><small>× 1</small></span><span class="p">¥ 268</span></div>
+          <div class="ot-total"><span>合计</span><b>¥ 268</b></div><button class="ot-checkout" type="button">去结算</button></aside>
+        <div class="ot-done"><div><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="35"/><path d="M25 41 35 51 56 30"/></svg><h3>订单已提交</h3><p>预计三天内送达</p></div></div>
+        <span class="ot-float" aria-hidden="true"></span>
+      </div>
+      <div class="ot-caption" aria-live="polite"><span>在列表里挑中一件</span><span>它放大成详情</span><span>收进购物袋</span><span>一路走到下单完成</span></div>
+    </div>
+  </div>
+</section>
+</main><button type="button" class="oil-restart">重置演示</button>
+<script>
+(() => {
+const root = document.documentElement;
+const query = new URLSearchParams(location.search);
+if (query.get('mode') === 'mini') root.dataset.mode = 'mini';
+root.dataset.effect = String(64);
+const source = '<!doctype html>' + root.outerHTML;
+const systemPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const oilReduced = () => root.dataset.labReduced === 'true' || systemPreference.matches;
+function restart(parentReduced = root.dataset.labReduced === 'true') {
+  const clean = new DOMParser().parseFromString(source, 'text/html').documentElement;
+  clean.dataset.labReduced = String(parentReduced);
+  document.open(); document.write('<!doctype html>' + clean.outerHTML); document.close();
+}
+if (oilReduced()) document.getElementById('oil-reduced').media = 'all';
+systemPreference.addEventListener('change', () => restart(), {once:true});
+addEventListener('message', ({source: sender, data}) => {
+  if (sender !== parent || data?.channel !== 'frontend-slides-lab' || data.action !== 'motion' || typeof data.value !== 'boolean') return;
+  if (data.value !== (root.dataset.labReduced === 'true')) restart(data.value);
+});
+document.querySelector('.oil-restart').addEventListener('click', () => restart());
+(() => {
+const { scrub, seg, ease, lerp, lerpRect } = (() => {
+const reduced = () => oilReduced();
+
+function scrub(section, render, { follow = 0.16, still = 0.45 } = {}) {
+  if (reduced()) { render(still); return () => {}; }
+  let target = 0, current = 0, raf = 0;
+  const progress = () => { const r = section.getBoundingClientRect(); const span = r.height - innerHeight; return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0; };
+  const loop = () => {
+    current += (target - current) * follow;
+    if (Math.abs(target - current) < 0.0005) current = target;
+    render(current);
+    raf = current === target ? 0 : requestAnimationFrame(loop);
+  };
+  const onScroll = () => { target = progress(); if (!raf) raf = requestAnimationFrame(loop); };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+  render(current);
+  return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+}
+
+const segment = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+const lerp = (a, b, t) => a + (b - a) * t;
+
+const lerpRect = (a, b, t) => ({ x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), w: lerp(a.w, b.w, t), h: lerp(a.h, b.h, t) });
+return { scrub, seg: segment, ease, lerp, lerpRect };
+})();
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const out = (t) => 1 - Math.pow(1 - t, 3);
+
+const section = document.getElementById('onetake');
+const frame = section.querySelector('.ot-frame');
+const screen = section.querySelector('.ot-screen');
+const $ = (s) => screen.querySelector(s);
+const float = $('.ot-float');
+const items = [...screen.querySelectorAll('.ot-item')];
+const pick = $('.ot-item.is-pick');
+const detailParts = [...$('.ot-detail').children];
+const drawer = $('.ot-drawer');
+const addBtn = $('.add');
+const checkout = $('.ot-checkout');
+const done = $('.ot-done');
+const doneParts = { circle: done.querySelector('circle'), tick: done.querySelector('path'), h: done.querySelector('h3'), p: done.querySelector('p') };
+const captions = [...section.querySelectorAll('.ot-caption span')];
+const badge = $('.ot-badge');
+
+let K0, K1, K2, CO, lastP = 0;
+function rectOf(el) {
+  const s = screen.getBoundingClientRect(), r = el.getBoundingClientRect(), k = s.width / screen.offsetWidth;
+  return { x: (r.left - s.left) / k, y: (r.top - s.top) / k, w: r.width / k, h: r.height / k };
+}
+function measure() {
+  drawer.style.transform = 'none';
+  K0 = rectOf(document.getElementById('k0'));
+  K1 = { x: 28, y: 84, w: 496, h: 508 };
+  K2 = rectOf(document.getElementById('k2'));
+  CO = rectOf(checkout);
+  const scale = Math.min(1, (innerWidth - 32) / 1040, (innerHeight - Math.min(100, innerHeight * .14)) / 620);
+  frame.style.transform = `scale(${scale})`;
+}
+
+function render(p) {
+  lastP = p;
+  const lift = ease(seg(p, .06, .16)), toDetail = ease(seg(p, .18, .40));
+  const press = seg(p, .46, .52), toBag = ease(seg(p, .52, .70)), drawerIn = out(seg(p, .50, .64));
+  const expand = ease(seg(p, .76, .90)), tick = out(seg(p, .86, .97));
+  let x, y, w, h, radius;
+  if (p < .52) {
+    ({ x, y, w, h } = lerpRect(K0, K1, toDetail));
+    y -= lift * 8 * (1 - toDetail);
+    radius = lerp(8, 12, toDetail);
+  } else {
+    const drawerShift = (1 - drawerIn) * 360, t = toBag;
+    x = lerp(K1.x, K2.x + drawerShift, t); y = lerp(K1.y, K2.y, t) - Math.sin(t * Math.PI) * 70;
+    w = lerp(K1.w, K2.w, t); h = lerp(K1.h, K2.h, t); radius = lerp(12, K2.w / 2, Math.min(1, t * 1.3));
+  }
+  Object.assign(float.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px`, borderRadius: `${radius}px`,
+    boxShadow: `0 ${lerp(2, 22, lift * (1 - toDetail))}px ${lerp(6, 40, lift * (1 - toDetail))}px -${lerp(0, 16, lift)}px rgba(31,41,38,${.18 + .2 * lift * (1 - toDetail)})` });
+  items.forEach((el, i) => {
+    if (el === pick) { el.querySelectorAll('h5,p').forEach((t) => (t.style.opacity = 1 - seg(toDetail, 0, .4))); return; }
+    const d = Math.abs(i - 1) * .12, t = clamp((toDetail - d) / (1 - d));
+    el.style.opacity = 1 - t; el.style.transform = `translateY(${t * 24}px) scale(${1 - t * .04})`;
+  });
+  detailParts.forEach((el, i) => { const t = out(seg(p, .30 + i * .015, .42 + i * .015)); el.style.opacity = t; el.style.transform = `translateX(${(1 - t) * 24}px)`; });
+  addBtn.style.transform = `scale(${1 - .03 * Math.sin(press * Math.PI)})`;
+  drawer.style.transform = `translateX(${(1 - drawerIn) * 100}%)`;
+  $('.ot-scrim').style.opacity = .72 * drawerIn;
+  drawer.style.visibility = drawerIn > 0 ? 'visible' : 'hidden';
+  const arrived = seg(toBag, .85, 1);
+  badge.style.transform = `scale(${arrived > 0 && arrived < 1 ? 1 + .25 * Math.sin(arrived * Math.PI) : 1})`;
+  badge.textContent = toBag > .92 ? '2' : '1';
+  const inset = { t: lerp(CO.y, 0, expand), r: lerp(1040 - CO.x - CO.w, 0, expand), b: lerp(620 - CO.y - CO.h, 0, expand), l: lerp(CO.x, 0, expand) };
+  done.style.clipPath = `inset(${inset.t}px ${inset.r}px ${inset.b}px ${inset.l}px round ${lerp(24, 14, expand)}px)`;
+  done.style.visibility = p > .76 ? 'visible' : 'hidden';
+  doneParts.circle.style.strokeDashoffset = 220 * (1 - out(seg(p, .84, .95)));
+  doneParts.tick.style.strokeDashoffset = 60 * (1 - tick);
+  [doneParts.h, doneParts.p].forEach((el, i) => { const t = out(seg(p, .88 + i * .02, .97 + i * .02)); el.style.opacity = t; el.style.transform = `translateY(${(1 - t) * 10}px)`; });
+  float.style.opacity = expand > .6 ? 0 : 1;
+  const chapter = p < .18 ? 0 : p < .46 ? 1 : p < .74 ? 2 : 3;
+  captions.forEach((c, i) => { c.style.opacity = i === chapter ? 1 : 0; c.style.transform = `translateY(${i === chapter ? 0 : 6}px)`; });
+}
+
+measure();
+addEventListener('resize', () => { measure(); render(lastP); });
+scrub(section, render, { follow: 0.16, still: 0.45 });
+})();
+})();
+</script>
+</body>
+</html>

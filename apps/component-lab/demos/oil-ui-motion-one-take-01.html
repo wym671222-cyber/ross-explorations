@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>搜索：按钮长成输入框再长成结果面板</title>
+<!-- MIT License
+
+Copyright (c) 2026 oil-oil
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>
+:root {
+  /* snap：开关、选中滑块、勾选、小控件换位；过冲 0% */
+  --spring-snap: linear(0, 0.0543, 0.1756, 0.3201, 0.4626, 0.59, 0.697, 0.7828, 0.8491, 0.8987, 0.9346, 0.9598, 0.977, 0.9883, 1);
+  --spring-snap-duration: 229ms;
+  /* glide：面板、抽屉、气泡、展开收起；过冲 0% */
+  --spring-glide: linear(0, 0.0246, 0.0841, 0.1626, 0.2493, 0.3371, 0.4216, 0.5002, 0.5716, 0.6352, 0.6912, 0.7399, 0.7819, 0.8178, 0.8483, 0.8741, 0.8958, 0.9139, 0.9291, 0.9417, 0.9521, 0.9608, 0.9679, 0.9738, 0.9786, 0.9826, 0.9858, 0.9885, 0.9906, 0.9924, 0.9939, 1);
+  --spring-glide-duration: 497ms;
+  /* flow：视图切换、大面积位移、首屏主角；过冲 0% */
+  --spring-flow: linear(0, 0.0177, 0.0621, 0.123, 0.1927, 0.2662, 0.3397, 0.4107, 0.4778, 0.54, 0.5969, 0.6483, 0.6943, 0.7353, 0.7714, 0.8032, 0.831, 0.8552, 0.8762, 0.8943, 0.91, 0.9234, 0.935, 0.9448, 0.9533, 0.9605, 0.9666, 0.9718, 0.9762, 0.9799, 0.9831, 0.9858, 0.9881, 0.99, 0.9916, 0.9929, 0.9941, 1);
+  --spring-flow-duration: 592ms;
+  /* pop：只给小物件：徽章、点赞、成功标记；过冲 5.4% */
+  --spring-pop: linear(0, 0.0424, 0.1461, 0.2814, 0.4268, 0.5671, 0.6931, 0.7997, 0.8852, 0.9501, 0.9965, 1.027, 1.0449, 1.0529, 1.054, 1.0504, 1.0441, 1.0365, 1.0286, 1.0212, 1.0147, 1.0092, 1);
+  --spring-pop-duration: 351ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-exit: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:#242922;background:#f4f4ee;font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+.oil-heading{max-width:630px;padding:clamp(18px,4vh,40px) 20px 0;margin:auto}
+.oil-heading h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.04em;margin:0}.oil-heading p{margin:6px 0;color:#62695f}
+.oil-canvas{min-height:64vh;padding:16px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.oil-canvas>*{max-width:100%}
+.oil-restart{display:block;margin:6px auto 18px;border:1px solid #cbd0c4;background:transparent;color:#475144;padding:5px 12px;border-radius:20px;cursor:pointer}
+.scroll-scene .oil-canvas{display:block;padding:0;margin:auto;width:min(760px,100%)}.scroll-scene:has(#onetake) .oil-canvas{width:100%}
+html[data-mode="mini"] .oil-heading,html[data-mode="mini"] .oil-restart{display:none}
+html[data-mode="mini"] .oil-canvas{min-height:100dvh;padding:6px}
+html[data-mode="mini"] .scroll-scene .oil-canvas{padding:0}
+button,input,select{font-family:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #538879;outline-offset:2px}
+</style>
+<style>
+.win-search { position: relative; width: 360px; height: 270px; border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid #e6e3da; }
+.ws-top { height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid #efede6; }
+.ws-top b { font: 600 15px/1 "Songti SC", Georgia, serif; }
+.ws-top small { color: #8a918b; font-size: 12px; }
+.ws-demo-btn { position: absolute; left: 16px; bottom: 10px; z-index: 7; padding: 5px 10px; border: 0; border-radius: 999px; background: #1f2a24; color: #fff; font: inherit; font-size: 11px; cursor: pointer; transition: scale 100ms var(--ease-out); }
+.ws-demo-btn:active { scale: 0.96; }
+.ws-content { padding: 14px 16px; }
+.ws-hero { position: relative; height: 118px; border-radius: 10px; overflow: hidden; background: #efede6; }
+.ws-hero .img { position: absolute; inset: 0; }
+.ws-hero .cap { position: absolute; left: 10px; bottom: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.9); font-size: 11px; font-weight: 600; }
+.ws-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+.ws-grid i { height: 48px; border-radius: 7px; }
+.ws-dim { position: absolute; inset: 48px 0 0 0; background: #faf8f1; opacity: 0; pointer-events: none; transition: opacity 220ms var(--ease-out); }
+.win-search[data-open="true"] .ws-dim { opacity: .58; }
+.ws-surface { position: absolute; z-index: 5; right: 14px; top: 6px; width: 36px; height: 36px; border-radius: 18px; background: #f2f1ec; overflow: hidden; cursor: pointer; transition: width var(--spring-glide-duration) var(--spring-glide), height var(--spring-glide-duration) var(--spring-glide), border-radius var(--spring-glide-duration) var(--spring-glide), background-color 200ms var(--ease-out), box-shadow 240ms var(--ease-out); }
+.win-search[data-field="true"] .ws-surface { width: 250px; }
+.win-search[data-open="true"] .ws-surface { height: 180px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(31,41,38,.08), 0 18px 36px -16px rgba(25,32,28,.38); }
+.ws-lens { position: absolute; left: 9px; top: 9px; width: 18px; height: 18px; transition: translate var(--spring-glide-duration) var(--spring-glide); }
+.win-search[data-field="true"] .ws-lens { translate: 4px 0; }
+.ws-lens svg { width: 18px; height: 18px; fill: none; stroke: #1f2a24; stroke-width: 1.8; stroke-linecap: round; }
+.ws-field { position: absolute; left: 36px; right: 12px; top: 0; height: 36px; display: flex; align-items: center; font-size: 13px; white-space: nowrap; opacity: 0; transition: opacity 160ms var(--ease-out); }
+.win-search[data-field="true"] .ws-field { opacity: 1; transition-delay: 120ms; }
+.ws-field .ph { color: #a3a9a2; }
+.ws-field .caret { width: 1.5px; height: 15px; margin-left: 1px; background: #3e5a4b; }
+.ws-rule { position: absolute; left: 10px; right: 10px; top: 36px; height: 1px; background: #efede6; scale: 0 1; transition: scale 260ms var(--ease-out); }
+.win-search[data-open="true"] .ws-rule { scale: 1 1; }
+.ws-results { position: absolute; left: 6px; right: 6px; top: 42px; }
+.ws-row { position: relative; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 8px; border-radius: 9px; opacity: 0; translate: 0 -10px; transition: opacity 200ms var(--ease-out), translate var(--spring-glide-duration) var(--spring-glide); }
+.ws-row i { width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0; }
+.ws-row b { font-size: 12.5px; font-weight: 500; }
+.ws-row small { margin-left: auto; color: #a3a9a2; font-size: 11px; }
+.win-search[data-open="true"] .ws-row { opacity: 1; translate: 0 0; }
+.win-search[data-open="true"] .ws-row:nth-child(2) { transition-delay: 35ms; }
+.win-search[data-open="true"] .ws-row:nth-child(3) { transition-delay: 70ms; }
+.ws-hl { position: absolute; left: 6px; right: 6px; top: 42px; height: 42px; border-radius: 9px; background: #f2f1ec; opacity: 0; translate: 0 calc(var(--i, 0) * 42px); transition: translate var(--spring-snap-duration) var(--spring-snap), opacity 160ms var(--ease-out); }
+.win-search[data-open="true"] .ws-hl { opacity: 1; }
+.win-search[data-closing="true"] .ws-surface { transition: height 200ms var(--ease-exit), width 240ms var(--ease-exit) 90ms, border-radius 200ms var(--ease-exit), background-color 140ms var(--ease-out) 190ms, box-shadow 160ms var(--ease-out); }
+.win-search[data-closing="true"] .ws-row, .win-search[data-closing="true"] .ws-hl { transition: opacity 100ms var(--ease-exit), translate 140ms var(--ease-exit); transition-delay: 0ms !important; }
+.win-search[data-closing="true"] .ws-field { transition-delay: 0ms; transition-duration: 100ms; }
+.ws-fly { position: absolute; z-index: 9; left: 0; top: 0; border-radius: 10px; pointer-events: none; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .ws-surface, .ws-lens, .ws-row, .ws-hl, .ws-rule { transition-property: opacity, background-color !important; } }
+</style>
+<style id="oil-reduced" media="(prefers-reduced-motion: reduce)">
+ .ws-surface, .ws-lens, .ws-row, .ws-hl, .ws-rule { transition-property: opacity, background-color !important; } 
+*,*::before,*::after{animation-iteration-count:1!important;animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+</style>
+</head>
+<body class="single-scene">
+<header class="oil-heading"><h1>搜索：按钮长成输入框再长成结果面板</h1><p>从点下搜索按钮到挑中结果更新主图，始终是右上角那块表面在长宽、长高、收拢，选中的缩略图直接飞向主图槽位长成大图。</p></header>
+<main class="oil-canvas" aria-label="搜索：按钮长成输入框再长成结果面板互动示例">
+<div class="win-search" id="scene-search" data-field="false" data-open="false" data-closing="false">
+  <div class="ws-top"><b>素材库</b><small>128 幅</small><button class="ws-demo-btn" type="button">演示搜索一镜到底</button></div>
+  <div class="ws-content">
+    <div class="ws-hero"><div class="img" style="background:linear-gradient(135deg,#5f7f6c,#22302a)"></div><span class="cap">晨雾池塘</span></div>
+    <div class="ws-grid">
+      <i style="background:linear-gradient(135deg,#7d9483,#31453b)"></i>
+      <i style="background:linear-gradient(135deg,#a39887,#4a443b)"></i>
+      <i style="background:linear-gradient(135deg,#6b7f82,#29383a)"></i>
+      <i style="background:linear-gradient(135deg,#8d7e6a,#3d352b)"></i>
+    </div>
+  </div>
+  <div class="ws-dim"></div>
+  <div class="ws-surface">
+    <span class="ws-lens"><svg viewBox="0 0 18 18"><circle cx="7.5" cy="7.5" r="5.2"/><path d="m11.5 11.5 4 4"/></svg></span>
+    <div class="ws-field"><span class="q"></span><span class="caret"></span><span class="ph">搜索素材</span></div>
+    <span class="ws-rule"></span>
+    <span class="ws-hl"></span>
+    <div class="ws-results">
+      <div class="ws-row" data-idx="0"><i style="background:linear-gradient(135deg,#5f7f6c,#22302a)"></i><b>晨雾池塘</b><small>油画 · 风景</small></div>
+      <div class="ws-row" data-idx="1"><i style="background:linear-gradient(135deg,#4b606e,#1f2b33)"></i><b>暮色渡口</b><small>油画 · 水岸</small></div>
+      <div class="ws-row" data-idx="2"><i style="background:linear-gradient(135deg,#7d9483,#31453b)"></i><b>睡莲水面</b><small>油画 · 局部</small></div>
+    </div>
+  </div>
+  <span class="ws-fly" aria-hidden="true"></span>
+</div>
+</main><button type="button" class="oil-restart">重置演示</button>
+<script>
+(() => {
+const root = document.documentElement;
+const query = new URLSearchParams(location.search);
+if (query.get('mode') === 'mini') root.dataset.mode = 'mini';
+root.dataset.effect = String(62);
+const source = '<!doctype html>' + root.outerHTML;
+const systemPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const oilReduced = () => root.dataset.labReduced === 'true' || systemPreference.matches;
+function restart(parentReduced = root.dataset.labReduced === 'true') {
+  const clean = new DOMParser().parseFromString(source, 'text/html').documentElement;
+  clean.dataset.labReduced = String(parentReduced);
+  document.open(); document.write('<!doctype html>' + clean.outerHTML); document.close();
+}
+if (oilReduced()) document.getElementById('oil-reduced').media = 'all';
+systemPreference.addEventListener('change', () => restart(), {once:true});
+addEventListener('message', ({source: sender, data}) => {
+  if (sender !== parent || data?.channel !== 'frontend-slides-lab' || data.action !== 'motion' || typeof data.value !== 'boolean') return;
+  if (data.value !== (root.dataset.labReduced === 'true')) restart(data.value);
+});
+document.querySelector('.oil-restart').addEventListener('click', () => restart());
+(() => {
+const { enter, flip, play, reduced } = (() => {
+const SETTLE = 0.005;
+
+function spring(response, bounce = 0) {
+  const omega = (2 * Math.PI) / response;
+  const zeta = 1 - bounce;
+  const x = (t) => {
+    if (zeta >= 1) return 1 - Math.exp(-omega * t) * (1 + omega * t);
+    const wd = omega * Math.sqrt(1 - zeta * zeta);
+    return 1 - Math.exp(-zeta * omega * t) * (Math.cos(wd * t) + ((zeta * omega) / wd) * Math.sin(wd * t));
+  };
+  let duration = 0;
+  for (let t = 4; t >= 0; t -= 0.001) if (Math.abs(1 - x(t)) > SETTLE) { duration = t + 0.001; break; }
+  const n = Math.min(40, Math.max(12, Math.round((duration * 1000) / 16)));
+  const pts = [];
+  for (let i = 0; i <= n; i++) pts.push(i === n ? 1 : Number(x((duration * i) / n).toFixed(4)));
+  return { easing: `linear(${pts.join(", ")})`, duration: Math.round(duration * 1000) };
+}
+
+const feel = {
+  snap: spring(0.28, 0.12),
+  glide: spring(0.42, 0),
+  flow: spring(0.5, 0),
+  pop: spring(0.32, 0.32),
+  out: { easing: "cubic-bezier(0.23, 1, 0.32, 1)", duration: 200 },
+  exit: { easing: "cubic-bezier(0.55, 0, 1, 0.45)", duration: 140 },
+};
+
+const pick = (f) => (typeof f === "string" ? feel[f] : f) || feel.glide;
+
+const reduced = () => oilReduced();
+
+const opacityOnly = (frames) => frames.map((f) => ("opacity" in f ? { opacity: f.opacity, offset: f.offset } : { offset: f.offset }));
+
+function play(el, frames, { feel: f = "glide", duration, delay = 0, fill = "both" } = {}) {
+  const k = pick(f);
+  let keyframes = frames;
+  if (reduced()) keyframes = opacityOnly(frames);
+  const previous = el.getAnimations().filter((a) => a.id === "motion-kit");
+  const running = previous.filter((a) => a.playState === "running");
+  if (running.length) {
+    // 真正的打断：旧动画还在播。只接管旧动画正在动的属性，用当前画面作起点，避免跳回；
+    // 旧动画不碰的属性保留新动画自己的起点（例如按下缩放不应改掉裁切形变的起点）
+    const busy = new Set(running.flatMap((a) => a.effect.getKeyframes().flatMap((k) => Object.keys(k))));
+    const cs = getComputedStyle(el);
+    const first = { ...keyframes[0] };
+    for (const key of Object.keys(keyframes[keyframes.length - 1])) if (key !== "offset" && key !== "easing" && busy.has(key)) first[key] = cs[key];
+    keyframes = [first, ...keyframes.slice(1)];
+  }
+  // 已经播完、停在最后一帧的旧动画一并清掉，不让它们叠在元素上
+  previous.forEach((a) => a.cancel());
+  const anim = el.animate(keyframes, { duration: duration ?? k.duration, easing: k.easing, delay, fill });
+  anim.id = "motion-kit";
+  return anim.finished.catch(() => {}).then(() => anim);
+}
+
+const offsetFrom = (from, distance) => ({ up: `0 ${distance}px`, down: `0 ${-distance}px`, left: `${distance}px 0`, right: `${-distance}px 0` })[from] || "0 0";
+
+function enter(el, { from = "up", distance = 10, scale = 1, feel: f = "glide", delay = 0, origin } = {}) {
+  if (origin) el.style.transformOrigin = origin;
+  el.hidden = false;
+  return play(el, [
+    { opacity: 0, translate: offsetFrom(from, distance), scale: String(scale) },
+    { opacity: 1, translate: "0 0", scale: "1" },
+  ], { feel: f, delay });
+}
+
+async function exit(el, { to = "down", distance = 6, scale = 1, feel: f = "glide", remove = false } = {}) {
+  const d = Math.round(pick(f).duration * 0.65);
+  const anim = await play(el, [
+    { opacity: 1, translate: "0 0", scale: "1" },
+    { opacity: 0, translate: offsetFrom(to === "down" ? "down" : to, -distance), scale: String(scale) },
+  ], { feel: "exit", duration: Math.min(d, 260) });
+  if (anim.playState === "finished") remove ? el.remove() : (el.hidden = true);
+  return anim;
+}
+
+const rectOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
+
+/**
+ * 让 el 从 first 的位置和大小，变到它现在的位置和大小（FLIP）。
+ * 用法：const first = measure(el); 改变布局（换容器、展开、换页内视图）；await flip(el, first);
+ * first 也可以是另一个元素（例如列表里的缩略图），用来做「缩略图长成详情」。
+ */
+
+function measure(el) { return { ...rectOf(el), radius: getComputedStyle(el).borderRadius }; }
+
+function flip(el, first, { feel: f = "glide", radius = true } = {}) {
+  const a = first instanceof Element ? measure(first) : first;
+  const b = measure(el);
+  if (!b.w || !b.h) return Promise.resolve();
+  const dx = a.x - b.x, dy = a.y - b.y, sx = a.w / b.w, sy = a.h / b.h;
+  const frames = [
+    { transformOrigin: "0 0", transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, ...(radius ? { borderRadius: a.radius } : {}) },
+    { transformOrigin: "0 0", transform: "none", ...(radius ? { borderRadius: b.radius } : {}) },
+  ];
+  if (reduced()) return play(el, [{ opacity: 0 }, { opacity: 1 }], { feel: "out" });
+  return play(el, frames, { feel: f });
+}
+
+// ---------- 连续形变：用裁切把一块区域变成另一个形状 ----------
+
+/**
+ * 让 el 的可见区域从 from（一个元素或 {x,y,w,h} 的屏幕矩形）的位置和形状，长成 el 自己（reverse: true 时反过来收回去）。
+ * 用 clip-path 而不是缩放，圆角和文字不会被拉变形：按钮长成面板、进度条收成右端的圆、卡片收回列表槽位都用它。
+ */
+return { enter, flip, play, reduced };
+})();
+
+document.querySelectorAll('.win-search').forEach((root) => {
+  const q = root.querySelector('.q'), ph = root.querySelector('.ph');
+  const hero = root.querySelector('.ws-hero'), heroImg = root.querySelector('.ws-hero .img'), heroCap = root.querySelector('.ws-hero .cap');
+  const fly = root.querySelector('.ws-fly');
+
+  function flyToHero(row) {
+    const thumb = row.querySelector('i');
+    const src = thumb.style.background;
+    if (reduced()) {
+      heroImg.style.background = src;
+      heroCap.textContent = row.querySelector('b').textContent;
+      return;
+    }
+    const winR = root.getBoundingClientRect(), from = thumb.getBoundingClientRect(), to = hero.getBoundingClientRect();
+    fly.style.background = src;
+    fly.style.opacity = '1';
+    play(fly, [
+      { left: `${from.left - winR.left}px`, top: `${from.top - winR.top}px`, width: `${from.width}px`, height: `${from.height}px`, borderRadius: '6px' },
+      { left: `${to.left - winR.left}px`, top: `${to.top - winR.top}px`, width: `${to.width}px`, height: `${to.height}px`, borderRadius: '10px' },
+    ], { feel: 'flow' }).then(() => {
+      heroImg.style.background = src;
+      heroCap.textContent = row.querySelector('b').textContent;
+      enter(heroCap, { from: 'up', distance: 6, feel: 'out' });
+      play(fly, [{ opacity: 1 }, { opacity: 0 }], { duration: 120 });
+    });
+  }
+
+  function runSequence() {
+    if (root.dataset.open === 'true') {
+      const row = root.querySelector('.ws-row:nth-child(2)');
+      root.style.setProperty('--i', '1');
+      flyToHero(row);
+      root.dataset.closing = 'true';
+      root.dataset.open = 'false';
+      setTimeout(() => { root.dataset.field = 'false'; }, 110);
+      setTimeout(() => { root.dataset.closing = 'false'; q.textContent = ''; ph.style.display = ''; root.style.setProperty('--i', '0'); }, 420);
+      return;
+    }
+    root.dataset.closing = 'false';
+    root.dataset.field = 'true';
+    setTimeout(() => {
+      ph.style.display = 'none';
+      q.textContent = '油画';
+      root.dataset.open = 'true';
+    }, 180);
+  }
+
+  root.querySelector('.ws-demo-btn').addEventListener('click', runSequence);
+  root.querySelector('.ws-surface').addEventListener('click', runSequence);
+});
+})();
+})();
+</script>
+</body>
+</html>

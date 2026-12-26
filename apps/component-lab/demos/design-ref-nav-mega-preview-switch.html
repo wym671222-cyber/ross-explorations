@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>分栏预览 Mega Menu</title>
+<style>
+*{box-sizing:border-box}
+html{font:15px/1.45 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;min-width:0;min-height:100svh;display:grid;place-items:center;background:var(--stage);color:var(--ink)}
+main{width:min(100%,880px);padding:clamp(18px,4vw,42px)}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+html[data-mode="mini"] main{padding:5px}
+@media(max-width:339px){html{font-size:12px}}
+:root{--stage:#edf3f7;--ink:#102735;--focus:#166588;--rule:#ccdae0}
+main{max-width:760px}
+.shell{overflow:hidden;background:#f9fcfe;border:1px solid var(--rule);border-radius:12px}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 13px;border-bottom:1px solid var(--rule)}
+header strong{font-weight:750;letter-spacing:-.055em;font-size:1.28rem}
+button{border:0;background:none;padding:5px 6px;text-align:left;border-radius:5px;line-height:1.25}
+button:hover{background:#deedf3}
+header button{font-weight:650;white-space:nowrap}
+.panel{display:grid;grid-template-columns:minmax(56px,.72fr) 1fr 1.15fr;gap:8px;padding:8px}
+nav{display:flex;flex-direction:column;gap:2px;align-self:start}
+nav button[aria-pressed="true"]{background:#d9eaf3;color:#10375a;font-weight:650}
+.destinations{display:flex;flex-direction:column;align-self:start;gap:2px}
+.destinations button{font-weight:620}
+aside{min-width:0;overflow:hidden;border-radius:8px;background:#dcebef;padding:7px}
+aside::before{content:"";display:block;height:35px;margin-bottom:5px;border-radius:4px;background:var(--preview);background-image:repeating-radial-gradient(ellipse at 30% 110%,#ffffff50 0 1px,transparent 1px 8px)}
+aside h2{font-size:.98rem;line-height:1.1}
+aside p,.body p{margin-top:3px;color:#345263;font-size:.75rem}
+.body{min-height:56px;padding:10px 13px;background:#eef6f7}
+.body h1{font-size:1.12rem}
+html[data-mode="mini"] header{padding:3px 7px}
+html[data-mode="mini"] header strong{font-size:14px}
+html[data-mode="mini"] button{font-size:10px;padding:4px}
+html[data-mode="mini"] .panel{padding:5px;gap:4px}
+html[data-mode="mini"] aside{padding:4px}
+html[data-mode="mini"] aside::before{height:25px;margin-bottom:3px}
+html[data-mode="mini"] aside h2{font-size:10px}
+html[data-mode="mini"] aside p{font-size:9px}
+html[data-mode="mini"] .body{min-height:26px;padding:4px 7px}
+html[data-mode="mini"] .body :is(h1,p){font-size:10px;margin:0}
+@media(max-width:479px){html:not([data-mode="mini"]) .panel{grid-template-columns:.65fr 1fr}html:not([data-mode="mini"]) aside{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+<div class="shell">
+  <header><strong>潮线</strong><button type="button" id="toggle" aria-expanded="true" aria-controls="mega">浏览 ▾</button></header>
+  <div class="panel" id="mega">
+    <nav aria-label="栏目">
+      <button type="button" data-section="journal" aria-pressed="true">航线</button>
+      <button type="button" data-section="workshop" aria-pressed="false">工坊</button>
+      <button type="button" data-section="club" aria-pressed="false">社群</button>
+    </nav>
+    <div class="destinations" aria-label="栏目子页面"></div>
+    <aside aria-label="栏目推荐"><h2 id="feature"></h2><p id="detail"></p></aside>
+  </div>
+  <div class="body"><h1 id="current" tabindex="-1">从这里出发</h1></div>
+</div>
+</main>
+<script>const topics = {
+  journal: {links:['近岸入门','离岸深潜','潮汐日历'], title:'近岸观察', detail:'第一次出行建议', color:'#97c6db'},
+  workshop: {links:['工具说明','标本制作','出行准备'], title:'轻装工坊', detail:'从基础工具开始', color:'#dac19f'},
+  club: {links:['一起出海','活动日历','作品交流'], title:'相约潮线', detail:'查看本周活动', color:'#b5d0b0'}
+};
+const panel = document.getElementById('mega');
+const toggle = document.getElementById('toggle');
+const destinations = document.querySelector('.destinations');
+const buttons = [...panel.querySelectorAll('[data-section]')];
+const title = document.getElementById('current');
+function setOpen(open) {
+  toggle.setAttribute('aria-expanded', String(open));
+  panel.hidden = !open;
+}
+function showTopic(section) {
+  const topic = topics[section];
+  document.getElementById('feature').textContent = topic.title;
+  document.getElementById('detail').textContent = topic.detail;
+  document.querySelector('aside').style.setProperty('--preview', topic.color);
+  buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.section === section)));
+  destinations.replaceChildren(...topic.links.map(label => {
+    const link = document.createElement('button');
+    link.type = 'button';
+    link.textContent = label;
+    link.addEventListener('click', () => { title.textContent = label; setOpen(false); title.focus(); });
+    return link;
+  }));
+}
+buttons.forEach(button => button.addEventListener('click', () => showTopic(button.dataset.section)));
+toggle.addEventListener('click', () => setOpen(panel.hidden));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !panel.hidden) { event.preventDefault(); setOpen(false); toggle.focus(); }
+});
+showTopic('journal');</script>
+</body>
+</html>

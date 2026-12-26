@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>落地页字体搭配对照</title>
+<style>
+
+:root { color-scheme: light; --ink:#222523; --muted:#59625a; --paper:#f4f2ea; --rule:#252a2738; --accent:#283e34; --button-ink:#fff; font: 400 16px/1.45 system-ui,sans-serif; color:var(--ink); background:var(--paper); }
+*, *::before, *::after { box-sizing:border-box; }
+body, h1, h2, p, ul { margin:0; }
+a, button { font:inherit; color:inherit; }
+button { cursor:pointer; }
+button:focus-visible, a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+[hidden] { display:none !important; }
+.wrap { width:min(100%,72rem); min-height:100svh; padding:clamp(1rem,5vw,4rem); margin:auto; display:grid; align-content:center; }
+.tagline { max-width:32em; color:var(--muted); }
+.split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(1rem,4vw,4rem); }
+.controls { display:flex; flex-wrap:wrap; gap:.4rem; }
+.controls button, .action { padding:.48em .78em; border-radius:.26em; border:1px solid var(--rule); background:transparent; line-height:1.2; font-size:.85em; }
+.controls button[aria-pressed="true"], .controls .action, .action { background:var(--accent); border-color:var(--accent); color:var(--button-ink); }
+.action[disabled] { opacity:.55; cursor:default; }
+h1 { font-size:clamp(2rem,6.6vw,5.8rem); line-height:.97; letter-spacing:-.055em; font-weight:600; }
+h2 { font-size:clamp(1.3rem,4.8vw,2.1rem); line-height:1.1; letter-spacing:-.03em; }
+.copy { display:grid; align-content:center; justify-items:start; gap:clamp(.55rem,2vw,1.3rem); min-width:0; }
+.status { min-height:1.15em; color:var(--muted); font-size:.82em; }
+@media (max-width:660px) { html:not([data-mode="mini"]) .split { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; } }
+html[data-reduced] *, html[data-reduced] *::before, html[data-reduced] *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
+html[data-mode="mini"] { font-size:11px; }
+html[data-mode="mini"] .wrap { padding:.85rem 1rem; }
+html[data-mode="mini"] h1 { font-size:clamp(1.4rem,7.3vw,2.15rem); }
+html[data-mode="mini"] h2 { font-size:1.15rem; }
+html[data-mode="mini"] .controls button,html[data-mode="mini"] .action { padding:.38em .55em; min-height:24px; }
+html[data-mode="mini"] .copy { gap:.6rem; }
+html[data-mode="mini"] .split { gap:.7rem; }
+@media (max-height:150px) {
+  html[data-mode="mini"] .wrap { padding:.45rem .65rem; }
+  html[data-mode="mini"] .copy { gap:.4rem; }
+  html[data-mode="mini"] .controls { gap:.3rem; }
+  html[data-mode="mini"] .controls button, html[data-mode="mini"] .action { min-height:22px; }
+}
+
+:root { --paper:#f8f0e7; --ink:#402c2b; --muted:#654b46; --rule:#9e716277; --accent:#863a35; }
+.wrap { justify-items:center; text-align:center; }
+.controls { justify-content:center; }
+.sample { width:min(100%,52rem); padding:clamp(1rem,4vw,3rem) 0; margin-block:1.25rem .65rem; border-block:1px solid var(--rule); }
+.sample h1 { font-family:var(--head,Georgia,serif); font-weight:500; font-size:clamp(2.4rem,10vw,8rem); line-height:1; }
+.sample p { margin:.7rem auto 0; max-width:31em; color:var(--muted); font-family:var(--body,system-ui,sans-serif); }
+.sample[data-pair="sans"] { --head:Arial,sans-serif; --body:Georgia,serif; }
+.sample[data-pair="mono"] { --head:"Courier New",monospace; --body:Arial,sans-serif; }
+html[data-mode="mini"] .sample { padding:.75rem 0; margin:.65rem 0 .45rem; }
+html[data-mode="mini"] .sample h1 { font-size:3rem; }
+html[data-mode="mini"] .sample p { margin:.2rem auto 0; }
+@media (max-height:150px) {
+  html[data-mode="mini"] .sample { padding:.5rem 0; margin:.5rem 0 .35rem; }
+  html[data-mode="mini"] .sample h1 { font-size:2.5rem; }
+}
+
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <div class="controls" aria-label="切换标题与正文字体">
+    <button type="button" data-option="serif" aria-pressed="true">衬线主标题</button>
+    <button type="button" data-option="sans" aria-pressed="false">无衬线主标题</button>
+    <button type="button" data-option="mono" aria-pressed="false">等宽主标题</button>
+  </div>
+  <section class="sample" data-pair="serif" lang="en"><h1>Stay a little.</h1><p>A short field guide to noticing what usually goes by.</p></section>
+  <p class="status" aria-live="polite">标题 Georgia · 正文 System UI</p>
+</main>
+<script>
+
+const page = document.documentElement;
+window.addEventListener('message', event => {
+  if (event.source !== window.parent || event.data?.channel !== 'frontend-slides-lab' || event.data.action !== 'motion') return;
+  page.toggleAttribute('data-reduced', Boolean(event.data.value));
+});
+function pick(group, select) {
+  const buttons = [...group.querySelectorAll('button[data-option]')];
+  group.addEventListener('click', event => {
+    const button = event.target.closest('button[data-option]');
+    if (!button) return;
+    for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+    select(button.dataset.option);
+  });
+}
+
+const names = { serif:'Georgia · 正文 System UI', sans:'Arial · 正文 Georgia', mono:'Courier New · 正文 Arial' };
+pick(document.querySelector('.controls'), pair => {
+  document.querySelector('.sample').dataset.pair = pair;
+  document.querySelector('.status').textContent = '标题 ' + names[pair];
+});
+</script>
+</body>
+</html>

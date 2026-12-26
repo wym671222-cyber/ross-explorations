@@ -1,0 +1,23 @@
+# 蒙娜丽莎特展 · 三十厘米
+
+黑暗中只打亮画布局部，用靠近看画的距离组织展览。
+
+组件实验室整理与展示 · AI战略小咨询（王怡茗，Ross Wang）
+
+本站条目　https://aiross.wang/apps/component-lab/#oil-ui-style-close-light
+
+项目说明　https://aiross.wang/projects/component-lab
+
+类别　网页风格
+
+场景　官网
+
+可运行演示　https://aiross.wang/apps/component-lab/demos/oil-ui-styles-exhibitions.html?effect=10
+
+## 复现提示词
+
+采用「三十厘米」的视觉方向，制作一张可独立运行的蒙娜丽莎展览首页。
+
+以暖黑铺满首屏，把《蒙娜丽莎》的鼻尖与嘴角局部放大，保留右上侧如手电筒的一束暖光。左下用细衬线大字分两行写展名，日期与馆名退到边沿；指针缓缓移动时侧光随之微调，减少动效偏好下固定光位。
+
+为主要按钮提供可打开和关闭的展签，优先采用系统字和可离线使用的图像；照顾小屏、键盘焦点和字号。请对照示意图核对构图与视觉关系。

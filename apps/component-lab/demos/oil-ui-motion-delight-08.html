@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>太阳变月亮</title>
+<!-- MIT License
+
+Copyright (c) 2026 oil-oil
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>
+:root {
+  /* snap：开关、选中滑块、勾选、小控件换位；过冲 0% */
+  --spring-snap: linear(0, 0.0543, 0.1756, 0.3201, 0.4626, 0.59, 0.697, 0.7828, 0.8491, 0.8987, 0.9346, 0.9598, 0.977, 0.9883, 1);
+  --spring-snap-duration: 229ms;
+  /* glide：面板、抽屉、气泡、展开收起；过冲 0% */
+  --spring-glide: linear(0, 0.0246, 0.0841, 0.1626, 0.2493, 0.3371, 0.4216, 0.5002, 0.5716, 0.6352, 0.6912, 0.7399, 0.7819, 0.8178, 0.8483, 0.8741, 0.8958, 0.9139, 0.9291, 0.9417, 0.9521, 0.9608, 0.9679, 0.9738, 0.9786, 0.9826, 0.9858, 0.9885, 0.9906, 0.9924, 0.9939, 1);
+  --spring-glide-duration: 497ms;
+  /* flow：视图切换、大面积位移、首屏主角；过冲 0% */
+  --spring-flow: linear(0, 0.0177, 0.0621, 0.123, 0.1927, 0.2662, 0.3397, 0.4107, 0.4778, 0.54, 0.5969, 0.6483, 0.6943, 0.7353, 0.7714, 0.8032, 0.831, 0.8552, 0.8762, 0.8943, 0.91, 0.9234, 0.935, 0.9448, 0.9533, 0.9605, 0.9666, 0.9718, 0.9762, 0.9799, 0.9831, 0.9858, 0.9881, 0.99, 0.9916, 0.9929, 0.9941, 1);
+  --spring-flow-duration: 592ms;
+  /* pop：只给小物件：徽章、点赞、成功标记；过冲 5.4% */
+  --spring-pop: linear(0, 0.0424, 0.1461, 0.2814, 0.4268, 0.5671, 0.6931, 0.7997, 0.8852, 0.9501, 0.9965, 1.027, 1.0449, 1.0529, 1.054, 1.0504, 1.0441, 1.0365, 1.0286, 1.0212, 1.0147, 1.0092, 1);
+  --spring-pop-duration: 351ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-exit: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:#242922;background:#f4f4ee;font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+.oil-heading{max-width:630px;padding:clamp(18px,4vh,40px) 20px 0;margin:auto}
+.oil-heading h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.04em;margin:0}.oil-heading p{margin:6px 0;color:#62695f}
+.oil-canvas{min-height:64vh;padding:16px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.oil-canvas>*{max-width:100%}
+.oil-restart{display:block;margin:6px auto 18px;border:1px solid #cbd0c4;background:transparent;color:#475144;padding:5px 12px;border-radius:20px;cursor:pointer}
+.scroll-scene .oil-canvas{display:block;padding:0;margin:auto;width:min(760px,100%)}.scroll-scene:has(#onetake) .oil-canvas{width:100%}
+html[data-mode="mini"] .oil-heading,html[data-mode="mini"] .oil-restart{display:none}
+html[data-mode="mini"] .oil-canvas{min-height:100dvh;padding:6px}
+html[data-mode="mini"] .scroll-scene .oil-canvas{padding:0}
+button,input,select{font-family:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #538879;outline-offset:2px}
+</style>
+<style>
+.celestial-btn { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border: 1px solid #d4d4d8; border-radius: 999px; background: #faf8f1; color: #1f2a24; font: inherit; cursor: pointer; transition: scale 100ms var(--ease-out), background-color 240ms var(--ease-out), color 240ms var(--ease-out), border-color 240ms var(--ease-out); }
+.celestial-btn:active { scale: 0.96; }
+.cb-sky { width: 22px; height: 22px; overflow: visible; }
+.cb-rays { transform-origin: 12px 12px; scale: 1; rotate: 0deg; opacity: 1; transition: scale 180ms var(--ease-out), rotate var(--spring-snap-duration) var(--spring-snap), opacity 160ms var(--ease-out); }
+.cb-disc { transform-origin: 12px 12px; scale: 1; transition: scale var(--spring-snap-duration) var(--spring-snap); }
+.cb-bite { translate: 0 0; transition: translate var(--spring-snap-duration) var(--spring-snap); }
+.cb-stars circle { transform-origin: center; opacity: 0; scale: 0.5; transition: opacity 140ms var(--ease-exit), scale 140ms var(--ease-exit); }
+.celestial-btn[data-night="true"] { background: #1f2a24; color: #faf8f1; border-color: #3e5a4b; }
+.celestial-btn[data-night="true"] .cb-rays { scale: 0.45; rotate: -45deg; opacity: 0; transition: scale 160ms var(--ease-exit), rotate 160ms var(--ease-exit), opacity 130ms var(--ease-exit); }
+.celestial-btn[data-night="true"] .cb-disc { scale: 1.12; }
+.celestial-btn[data-night="true"] .cb-bite { translate: -5.2px 4.6px; }
+.celestial-btn[data-night="true"] .cb-stars circle { opacity: 0.9; scale: 1; transition: opacity 220ms 140ms var(--ease-out), scale var(--spring-pop-duration) 140ms var(--spring-pop); }
+.celestial-btn[data-night="true"] .cb-stars .s2 { transition-delay: 190ms; }
+.celestial-btn[data-night="true"] .cb-stars .s3 { transition-delay: 240ms; }
+@media (prefers-reduced-motion: reduce) { .celestial-btn, .cb-rays, .cb-disc, .cb-bite, .cb-stars circle { transition: none; } }
+</style>
+<style id="oil-reduced" media="(prefers-reduced-motion: reduce)">
+ .celestial-btn, .cb-rays, .cb-disc, .cb-bite, .cb-stars circle { transition: none; } 
+*,*::before,*::after{animation-iteration-count:1!important;animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+</style>
+</head>
+<body class="single-scene">
+<header class="oil-heading"><h1>太阳变月亮</h1><p>物理感受：切到夜间时，太阳先把四周的光芒收回圆盘，同时右上角一颗隐形圆滑进来把太阳&quot;咬&quot;成一弯新月，顶栏边角亮起三颗小星，轻轻闪一下便静止。适合场景：日间/夜间模式切换、阅读器护眼夜读开关、睡眠模式。</p></header>
+<main class="oil-canvas" aria-label="太阳变月亮互动示例">
+<button class="celestial-btn" type="button" data-night="false" aria-label="切换日夜模式">
+  <svg class="cb-sky" viewBox="0 0 24 24" aria-hidden="true">
+    <defs>
+      <mask id="moon-bite">
+        <rect width="24" height="24" fill="#fff"/>
+        <circle class="cb-bite" cx="20" cy="4" r="5.2" fill="#000"/>
+      </mask>
+    </defs>
+    <g class="cb-rays" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+      <line x1="12" y1="2.2" x2="12" y2="4.2"/><line x1="12" y1="19.8" x2="12" y2="21.8"/>
+      <line x1="2.2" y1="12" x2="4.2" y2="12"/><line x1="19.8" y1="12" x2="21.8" y2="12"/>
+      <line x1="5.1" y1="5.1" x2="6.5" y2="6.5"/><line x1="17.5" y1="17.5" x2="18.9" y2="18.9"/>
+      <line x1="18.9" y1="5.1" x2="17.5" y2="6.5"/><line x1="6.5" y1="17.5" x2="5.1" y2="18.9"/>
+    </g>
+    <circle class="cb-disc" cx="12" cy="12" r="5.2" fill="currentColor" mask="url(#moon-bite)"/>
+    <g class="cb-stars" fill="currentColor">
+      <circle class="s1" cx="4.5" cy="6" r="1"/><circle class="s2" cx="19" cy="17.5" r="0.85"/><circle class="s3" cx="6" cy="18.5" r="0.75"/>
+    </g>
+  </svg>
+  <span class="cb-text">日间画室</span>
+</button>
+</main><button type="button" class="oil-restart">重置演示</button>
+<script>
+(() => {
+const root = document.documentElement;
+const query = new URLSearchParams(location.search);
+if (query.get('mode') === 'mini') root.dataset.mode = 'mini';
+root.dataset.effect = String(74);
+const source = '<!doctype html>' + root.outerHTML;
+const systemPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const oilReduced = () => root.dataset.labReduced === 'true' || systemPreference.matches;
+function restart(parentReduced = root.dataset.labReduced === 'true') {
+  const clean = new DOMParser().parseFromString(source, 'text/html').documentElement;
+  clean.dataset.labReduced = String(parentReduced);
+  document.open(); document.write('<!doctype html>' + clean.outerHTML); document.close();
+}
+if (oilReduced()) document.getElementById('oil-reduced').media = 'all';
+systemPreference.addEventListener('change', () => restart(), {once:true});
+addEventListener('message', ({source: sender, data}) => {
+  if (sender !== parent || data?.channel !== 'frontend-slides-lab' || data.action !== 'motion' || typeof data.value !== 'boolean') return;
+  if (data.value !== (root.dataset.labReduced === 'true')) restart(data.value);
+});
+document.querySelector('.oil-restart').addEventListener('click', () => restart());
+(() => {
+document.querySelectorAll('.celestial-btn').forEach((btn) => {
+  const text = btn.querySelector('.cb-text');
+  btn.addEventListener('click', () => {
+    const night = btn.dataset.night !== 'true';
+    btn.dataset.night = night;
+    text.textContent = night ? '暮色夜读' : '日间画室';
+  });
+});
+})();
+})();
+</script>
+</body>
+</html>

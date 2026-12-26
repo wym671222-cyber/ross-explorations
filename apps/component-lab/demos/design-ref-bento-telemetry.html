@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>主指标与旁证 Bento</title>
+<style>
+*{box-sizing:border-box}
+html{font:15px/1.45 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;min-width:0;min-height:100svh;display:grid;place-items:center;background:var(--stage);color:var(--ink)}
+main{width:min(100%,880px);padding:clamp(18px,4vw,42px)}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+html[data-mode="mini"] main{padding:5px}
+@media(max-width:339px){html{font-size:12px}}
+:root{--stage:#1a2525;--ink:#f5f7e6;--focus:#e5e962;--card:#263433;--muted:#c0caba}
+main{max-width:760px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+h1{font-size:clamp(17px,5vw,36px);line-height:1.1;letter-spacing:-.05em}
+.window{display:flex;gap:2px;padding:2px;border:1px solid #56665f;border-radius:30px}
+.window button{background:none;border:none;border-radius:20px;padding:5px 8px;white-space:nowrap}
+.window button[aria-pressed="true"]{color:#243026;background:#e5e962}
+.metrics{display:grid;grid-template-columns:1.9fr 1fr;gap:7px}
+section,article{min-width:0;padding:12px;background:var(--card);border:1px solid #3b4c46;border-radius:9px}
+section{grid-row:span 3;display:flex;flex-direction:column}
+h2{font-weight:500;font-size:.84rem;color:var(--muted)}
+article{display:flex;justify-content:space-between;align-items:baseline;gap:3px}
+article p{font-size:clamp(12px,3.6vw,25px);letter-spacing:-.035em;font-variant-numeric:tabular-nums;font-weight:650}
+.bars{flex:1;display:grid;grid-template-columns:repeat(7,1fr);align-items:end;gap:5px;min-height:106px;margin-top:8px;padding:5px 4px 0;border-bottom:1px solid #67766e;background:repeating-linear-gradient(0deg,transparent 0 24%,#46534e 24% 25%)}
+.bars i{height:var(--height);background:#92bcb0;border-radius:4px 4px 0 0;transition:height .25s ease}
+.bars i:last-child{background:#e5e962}
+.axis{display:flex;justify-content:space-between;color:var(--muted);font-size:.65rem;margin-top:4px}
+html[data-mode="mini"] header{margin-bottom:6px}
+html[data-mode="mini"] h1{font-size:15px}
+html[data-mode="mini"] .window button{font-size:10px;padding:3px 7px}
+html[data-mode="mini"] .metrics{gap:4px}
+html[data-mode="mini"] :is(article,section){padding:5px;border-radius:6px}
+html[data-mode="mini"] .bars{min-height:clamp(46px,36vh,64px);margin-top:3px}
+html[data-mode="mini"] h2{font-size:10px}
+@media(max-width:440px){html:not([data-mode="mini"]) .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}html:not([data-mode="mini"]) section{grid-column:1/-1;grid-row:auto}html:not([data-mode="mini"]) article{flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>阅读完成量</h1>
+  <div class="window" role="group" aria-label="统计时段">
+    <button type="button" data-period="week" aria-pressed="true">7 天</button>
+    <button type="button" data-period="month" aria-pressed="false">30 天</button>
+  </div>
+</header>
+<div class="metrics">
+  <section aria-labelledby="chart-title">
+    <h2 id="chart-title">按日趋势</h2>
+    <div class="bars" role="img" aria-label="从周一到周日，共七个数据点">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="axis" aria-hidden="true"><span id="start-label">周一</span><span>今天</span></div>
+  </section>
+  <article><h2>最近</h2><p id="latest"></p></article>
+  <article><h2>峰值</h2><p id="peak"></p></article>
+  <article><h2>完成率</h2><p id="rate"></p></article>
+</div>
+<p id="status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+</main>
+<script>const ranges = {
+  week: {values:[26,40,37,54,49,68,61], rate:82, mode:'按日趋势', date:'周一', title:'最近 7 天'},
+  month: {values:[42,67,55,74,79,70,88], rate:91, mode:'按区间趋势', date:'30 天前', title:'最近 30 天'}
+};
+const buttons = [...document.querySelectorAll('[data-period]')];
+const chart = document.querySelector('.bars');
+function showRange(period) {
+  const range = ranges[period];
+  const latest = range.values.at(-1);
+  const peak = Math.max(...range.values);
+  document.getElementById('chart-title').textContent = range.mode;
+  document.getElementById('start-label').textContent = range.date;
+  document.getElementById('latest').textContent = latest;
+  document.getElementById('peak').textContent = peak;
+  document.getElementById('rate').textContent = range.rate + '%';
+  [...chart.children].forEach((bar, index) => bar.style.setProperty('--height', range.values[index] + '%'));
+  chart.setAttribute('aria-label', range.title + '的示例数据为 ' + range.values.join('、'));
+  document.getElementById('status').textContent = range.title + '，最新 ' + latest + '，峰值 ' + peak + '，完成率 ' + range.rate + '%';
+  buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.period === period)));
+}
+buttons.forEach(button => button.addEventListener('click', () => showRange(button.dataset.period)));
+showRange('week');</script>
+</body>
+</html>

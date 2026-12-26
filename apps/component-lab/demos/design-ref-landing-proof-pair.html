@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>落地页前后效果证据</title>
+<style>
+
+:root { color-scheme: light; --ink:#222523; --muted:#59625a; --paper:#f4f2ea; --rule:#252a2738; --accent:#283e34; --button-ink:#fff; font: 400 16px/1.45 system-ui,sans-serif; color:var(--ink); background:var(--paper); }
+*, *::before, *::after { box-sizing:border-box; }
+body, h1, h2, p, ul { margin:0; }
+a, button { font:inherit; color:inherit; }
+button { cursor:pointer; }
+button:focus-visible, a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+[hidden] { display:none !important; }
+.wrap { width:min(100%,72rem); min-height:100svh; padding:clamp(1rem,5vw,4rem); margin:auto; display:grid; align-content:center; }
+.tagline { max-width:32em; color:var(--muted); }
+.split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(1rem,4vw,4rem); }
+.controls { display:flex; flex-wrap:wrap; gap:.4rem; }
+.controls button, .action { padding:.48em .78em; border-radius:.26em; border:1px solid var(--rule); background:transparent; line-height:1.2; font-size:.85em; }
+.controls button[aria-pressed="true"], .controls .action, .action { background:var(--accent); border-color:var(--accent); color:var(--button-ink); }
+.action[disabled] { opacity:.55; cursor:default; }
+h1 { font-size:clamp(2rem,6.6vw,5.8rem); line-height:.97; letter-spacing:-.055em; font-weight:600; }
+h2 { font-size:clamp(1.3rem,4.8vw,2.1rem); line-height:1.1; letter-spacing:-.03em; }
+.copy { display:grid; align-content:center; justify-items:start; gap:clamp(.55rem,2vw,1.3rem); min-width:0; }
+.status { min-height:1.15em; color:var(--muted); font-size:.82em; }
+@media (max-width:660px) { html:not([data-mode="mini"]) .split { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; } }
+html[data-reduced] *, html[data-reduced] *::before, html[data-reduced] *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
+html[data-mode="mini"] { font-size:11px; }
+html[data-mode="mini"] .wrap { padding:.85rem 1rem; }
+html[data-mode="mini"] h1 { font-size:clamp(1.4rem,7.3vw,2.15rem); }
+html[data-mode="mini"] h2 { font-size:1.15rem; }
+html[data-mode="mini"] .controls button,html[data-mode="mini"] .action { padding:.38em .55em; min-height:24px; }
+html[data-mode="mini"] .copy { gap:.6rem; }
+html[data-mode="mini"] .split { gap:.7rem; }
+@media (max-height:150px) {
+  html[data-mode="mini"] .wrap { padding:.45rem .65rem; }
+  html[data-mode="mini"] .copy { gap:.4rem; }
+  html[data-mode="mini"] .controls { gap:.3rem; }
+  html[data-mode="mini"] .controls button, html[data-mode="mini"] .action { min-height:22px; }
+}
+
+:root { --paper:#f1ecd9; --ink:#252b1a; --muted:#54583e; --rule:#60673568; --accent:#35441d; }
+.copy h1 { font-size:clamp(2.1rem,6.2vw,5rem); }
+.chart { min-width:0; background:#e5dfc1; border:1px solid var(--rule); padding:clamp(.8rem,3vw,2.25rem); }
+.chart dl { display:grid; gap:.65rem; margin:.8rem 0; }
+.chart dt { font-size:.83em; }
+.chart dd { margin:.15rem 0 0; }
+.reading { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.5em; }
+.bar { height:1.1rem; width:var(--percent); background:#9c986b; transition:width .25s ease; border-radius:.2rem; }
+.chart dl div+div .bar { background:#405327; }
+.note { color:var(--muted); font-size:.8em; }
+html[data-mode="mini"] .chart { padding:.55rem; }
+html[data-mode="mini"] .chart dl { margin:.4rem 0; gap:.35rem; }
+html[data-mode="mini"] .chart .bar { height:.54rem; }
+
+</style>
+</head>
+<body>
+
+<main class="wrap"><div class="split">
+  <div class="copy"><h1>让交接顺一点</h1><p class="tagline">同一份工作，换一种交付流程。</p><div class="controls" aria-label="比较指标"><button type="button" data-option="time" aria-pressed="true">耗时</button><button type="button" data-option="steps" aria-pressed="false">步骤</button></div></div>
+  <section class="chart" aria-live="polite"><h2>交接耗时</h2><dl><div><dt>原流程</dt><dd class="reading"><span class="bar" style="--percent:80%" aria-hidden="true"></span><strong>40 分钟</strong></dd></div><div><dt>新流程</dt><dd class="reading"><span class="bar" style="--percent:32%" aria-hidden="true"></span><strong>16 分钟</strong></dd></div></dl><p class="note">演示数据 · 相同的 8 份文件</p></section>
+</div></main>
+<script>
+
+const page = document.documentElement;
+window.addEventListener('message', event => {
+  if (event.source !== window.parent || event.data?.channel !== 'frontend-slides-lab' || event.data.action !== 'motion') return;
+  page.toggleAttribute('data-reduced', Boolean(event.data.value));
+});
+function pick(group, select) {
+  const buttons = [...group.querySelectorAll('button[data-option]')];
+  group.addEventListener('click', event => {
+    const button = event.target.closest('button[data-option]');
+    if (!button) return;
+    for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+    select(button.dataset.option);
+  });
+}
+
+const readings = {time:{label:'交接耗时',before:40,after:16,max:50,unit:' 分钟'},steps:{label:'操作步骤',before:10,after:5,max:12,unit:' 步'}};
+const chart = document.querySelector('.chart');
+pick(document.querySelector('.controls'), key => {
+  const metric = readings[key];
+  chart.querySelector('h2').textContent = metric.label;
+  chart.querySelectorAll('.reading').forEach((row, index) => {
+    const value = index === 0 ? metric.before : metric.after;
+    row.querySelector('.bar').style.setProperty('--percent', (value / metric.max * 100) + '%');
+    row.querySelector('strong').textContent = value + metric.unit;
+  });
+});
+</script>
+</body>
+</html>

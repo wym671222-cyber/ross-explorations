@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吞入（购物袋）</title>
+<!-- MIT License
+
+Copyright (c) 2026 oil-oil
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>
+:root {
+  /* snap：开关、选中滑块、勾选、小控件换位；过冲 0% */
+  --spring-snap: linear(0, 0.0543, 0.1756, 0.3201, 0.4626, 0.59, 0.697, 0.7828, 0.8491, 0.8987, 0.9346, 0.9598, 0.977, 0.9883, 1);
+  --spring-snap-duration: 229ms;
+  /* glide：面板、抽屉、气泡、展开收起；过冲 0% */
+  --spring-glide: linear(0, 0.0246, 0.0841, 0.1626, 0.2493, 0.3371, 0.4216, 0.5002, 0.5716, 0.6352, 0.6912, 0.7399, 0.7819, 0.8178, 0.8483, 0.8741, 0.8958, 0.9139, 0.9291, 0.9417, 0.9521, 0.9608, 0.9679, 0.9738, 0.9786, 0.9826, 0.9858, 0.9885, 0.9906, 0.9924, 0.9939, 1);
+  --spring-glide-duration: 497ms;
+  /* flow：视图切换、大面积位移、首屏主角；过冲 0% */
+  --spring-flow: linear(0, 0.0177, 0.0621, 0.123, 0.1927, 0.2662, 0.3397, 0.4107, 0.4778, 0.54, 0.5969, 0.6483, 0.6943, 0.7353, 0.7714, 0.8032, 0.831, 0.8552, 0.8762, 0.8943, 0.91, 0.9234, 0.935, 0.9448, 0.9533, 0.9605, 0.9666, 0.9718, 0.9762, 0.9799, 0.9831, 0.9858, 0.9881, 0.99, 0.9916, 0.9929, 0.9941, 1);
+  --spring-flow-duration: 592ms;
+  /* pop：只给小物件：徽章、点赞、成功标记；过冲 5.4% */
+  --spring-pop: linear(0, 0.0424, 0.1461, 0.2814, 0.4268, 0.5671, 0.6931, 0.7997, 0.8852, 0.9501, 0.9965, 1.027, 1.0449, 1.0529, 1.054, 1.0504, 1.0441, 1.0365, 1.0286, 1.0212, 1.0147, 1.0092, 1);
+  --spring-pop-duration: 351ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-exit: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:#242922;background:#f4f4ee;font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+.oil-heading{max-width:630px;padding:clamp(18px,4vh,40px) 20px 0;margin:auto}
+.oil-heading h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.04em;margin:0}.oil-heading p{margin:6px 0;color:#62695f}
+.oil-canvas{min-height:64vh;padding:16px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.oil-canvas>*{max-width:100%}
+.oil-restart{display:block;margin:6px auto 18px;border:1px solid #cbd0c4;background:transparent;color:#475144;padding:5px 12px;border-radius:20px;cursor:pointer}
+.scroll-scene .oil-canvas{display:block;padding:0;margin:auto;width:min(760px,100%)}.scroll-scene:has(#onetake) .oil-canvas{width:100%}
+html[data-mode="mini"] .oil-heading,html[data-mode="mini"] .oil-restart{display:none}
+html[data-mode="mini"] .oil-canvas{min-height:100dvh;padding:6px}
+html[data-mode="mini"] .scroll-scene .oil-canvas{padding:0}
+button,input,select{font-family:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #538879;outline-offset:2px}
+</style>
+<style>
+.gulp-shop { position: relative; width: 290px; padding: 12px 14px; border: 1px solid #e4e4e7; border-radius: 12px; background: #fff; overflow: hidden; }
+.gs-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #efede6; font-size: 13px; font-weight: 600; }
+.gs-bag { position: relative; width: 26px; height: 26px; display: grid; place-items: center; }
+.gs-bag svg { width: 20px; height: 20px; fill: none; stroke: #1f2a24; stroke-width: 1.6; stroke-linejoin: round; transform-origin: 50% 80%; }
+.gs-badge { position: absolute; top: -4px; right: -6px; width: 16px; height: 16px; border-radius: 50%; background: #3e5a4b; color: #fff; font-size: 10px; line-height: 16px; text-align: center; overflow: hidden; }
+.gs-badge b { position: absolute; inset: 0; transition: translate var(--spring-snap-duration) var(--spring-snap), opacity 160ms var(--ease-out); }
+.gs-badge .n-new { translate: 0 -100%; opacity: 0; }
+.gulp-shop[data-count="2"] .gs-badge .n-old { translate: 0 100%; opacity: 0; }
+.gulp-shop[data-count="2"] .gs-badge .n-new { translate: 0 0; opacity: 1; }
+.gs-body { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.gs-thumb { width: 52px; height: 52px; border-radius: 8px; background: linear-gradient(135deg, #5f7f6c, #22302a); }
+.gs-add { position: relative; flex: 1; height: 38px; border: 0; border-radius: 999px; background: #22302a; color: #faf8f1; font: inherit; font-size: 13px; cursor: pointer; overflow: hidden; transition: scale 100ms var(--ease-out), background-color 200ms var(--ease-out); }
+.gs-add:active { scale: 0.96; }
+.gs-add span { position: absolute; inset: 0; display: grid; place-items: center; transition: translate var(--spring-snap-duration) var(--spring-snap), opacity 160ms var(--ease-out); }
+.gs-add .t-done { translate: 0 75%; opacity: 0; }
+.gulp-shop[data-added="true"] .gs-add { background: #3e5a4b; }
+.gulp-shop[data-added="true"] .t-add { translate: 0 -75%; opacity: 0; }
+.gulp-shop[data-added="true"] .t-done { translate: 0 0; opacity: 1; }
+.gs-fly { position: absolute; z-index: 5; left: 40px; top: 76px; width: 34px; height: 34px; margin: -17px 0 0 -17px; pointer-events: none; opacity: 0; }
+.gs-fly i { position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(135deg, #5f7f6c, #22302a); box-shadow: 0 6px 14px rgba(31,41,38,.25); }
+@media (prefers-reduced-motion: reduce) { .gs-badge b, .gs-add span { translate: 0 0; transition: none; } }
+</style>
+<style id="oil-reduced" media="(prefers-reduced-motion: reduce)">
+ .gs-badge b, .gs-add span { translate: 0 0; transition: none; } 
+*,*::before,*::after{animation-iteration-count:1!important;animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+</style>
+</head>
+<body class="single-scene">
+<header class="oil-heading"><h1>吞入（购物袋）</h1><p>物理感受：商品缩成一颗有速度的小圆，沿向上拱起的抛物线投进右上角购物袋，途中顺着速度方向微拉长；落入袋口那一刹那，购物袋像吞了一口东西似的先向下一沉并横向鼓开，再弹回原位，角标数字从上方落下轻弹。适合场景：电商加入购物袋、素材收入收藏夹、文件归档入盒。</p></header>
+<main class="oil-canvas" aria-label="吞入（购物袋）互动示例">
+<div class="gulp-shop" data-count="1" data-added="false">
+  <div class="gs-top">
+    <span class="gs-title">雾青执壶 · ¥268</span>
+    <span class="gs-bag">
+      <svg viewBox="0 0 20 20"><path d="M4 7h12l-1 10H5L4 7Z"/><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"/></svg>
+      <span class="gs-badge"><b class="n-old">1</b><b class="n-new">2</b></span>
+    </span>
+  </div>
+  <div class="gs-body">
+    <div class="gs-thumb"></div>
+    <button class="gs-add" type="button"><span class="t-add">加入购物袋</span><span class="t-done">✓ 已加入</span></button>
+  </div>
+  <span class="gs-fly" aria-hidden="true"><i></i></span>
+</div>
+</main><button type="button" class="oil-restart">重置演示</button>
+<script>
+(() => {
+const root = document.documentElement;
+const query = new URLSearchParams(location.search);
+if (query.get('mode') === 'mini') root.dataset.mode = 'mini';
+root.dataset.effect = String(73);
+const source = '<!doctype html>' + root.outerHTML;
+const systemPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const oilReduced = () => root.dataset.labReduced === 'true' || systemPreference.matches;
+function restart(parentReduced = root.dataset.labReduced === 'true') {
+  const clean = new DOMParser().parseFromString(source, 'text/html').documentElement;
+  clean.dataset.labReduced = String(parentReduced);
+  document.open(); document.write('<!doctype html>' + clean.outerHTML); document.close();
+}
+if (oilReduced()) document.getElementById('oil-reduced').media = 'all';
+systemPreference.addEventListener('change', () => restart(), {once:true});
+addEventListener('message', ({source: sender, data}) => {
+  if (sender !== parent || data?.channel !== 'frontend-slides-lab' || data.action !== 'motion' || typeof data.value !== 'boolean') return;
+  if (data.value !== (root.dataset.labReduced === 'true')) restart(data.value);
+});
+document.querySelector('.oil-restart').addEventListener('click', () => restart());
+(() => {
+const { play, reduced } = (() => {
+const SETTLE = 0.005;
+
+function spring(response, bounce = 0) {
+  const omega = (2 * Math.PI) / response;
+  const zeta = 1 - bounce;
+  const x = (t) => {
+    if (zeta >= 1) return 1 - Math.exp(-omega * t) * (1 + omega * t);
+    const wd = omega * Math.sqrt(1 - zeta * zeta);
+    return 1 - Math.exp(-zeta * omega * t) * (Math.cos(wd * t) + ((zeta * omega) / wd) * Math.sin(wd * t));
+  };
+  let duration = 0;
+  for (let t = 4; t >= 0; t -= 0.001) if (Math.abs(1 - x(t)) > SETTLE) { duration = t + 0.001; break; }
+  const n = Math.min(40, Math.max(12, Math.round((duration * 1000) / 16)));
+  const pts = [];
+  for (let i = 0; i <= n; i++) pts.push(i === n ? 1 : Number(x((duration * i) / n).toFixed(4)));
+  return { easing: `linear(${pts.join(", ")})`, duration: Math.round(duration * 1000) };
+}
+
+const feel = {
+  snap: spring(0.28, 0.12),
+  glide: spring(0.42, 0),
+  flow: spring(0.5, 0),
+  pop: spring(0.32, 0.32),
+  out: { easing: "cubic-bezier(0.23, 1, 0.32, 1)", duration: 200 },
+  exit: { easing: "cubic-bezier(0.55, 0, 1, 0.45)", duration: 140 },
+};
+
+const pick = (f) => (typeof f === "string" ? feel[f] : f) || feel.glide;
+
+const reduced = () => oilReduced();
+
+const opacityOnly = (frames) => frames.map((f) => ("opacity" in f ? { opacity: f.opacity, offset: f.offset } : { offset: f.offset }));
+
+function play(el, frames, { feel: f = "glide", duration, delay = 0, fill = "both" } = {}) {
+  const k = pick(f);
+  let keyframes = frames;
+  if (reduced()) keyframes = opacityOnly(frames);
+  const previous = el.getAnimations().filter((a) => a.id === "motion-kit");
+  const running = previous.filter((a) => a.playState === "running");
+  if (running.length) {
+    // 真正的打断：旧动画还在播。只接管旧动画正在动的属性，用当前画面作起点，避免跳回；
+    // 旧动画不碰的属性保留新动画自己的起点（例如按下缩放不应改掉裁切形变的起点）
+    const busy = new Set(running.flatMap((a) => a.effect.getKeyframes().flatMap((k) => Object.keys(k))));
+    const cs = getComputedStyle(el);
+    const first = { ...keyframes[0] };
+    for (const key of Object.keys(keyframes[keyframes.length - 1])) if (key !== "offset" && key !== "easing" && busy.has(key)) first[key] = cs[key];
+    keyframes = [first, ...keyframes.slice(1)];
+  }
+  // 已经播完、停在最后一帧的旧动画一并清掉，不让它们叠在元素上
+  previous.forEach((a) => a.cancel());
+  const anim = el.animate(keyframes, { duration: duration ?? k.duration, easing: k.easing, delay, fill });
+  anim.id = "motion-kit";
+  return anim.finished.catch(() => {}).then(() => anim);
+}
+
+const offsetFrom = (from, distance) => ({ up: `0 ${distance}px`, down: `0 ${-distance}px`, left: `${distance}px 0`, right: `${-distance}px 0` })[from] || "0 0";
+
+async function exit(el, { to = "down", distance = 6, scale = 1, feel: f = "glide", remove = false } = {}) {
+  const d = Math.round(pick(f).duration * 0.65);
+  const anim = await play(el, [
+    { opacity: 1, translate: "0 0", scale: "1" },
+    { opacity: 0, translate: offsetFrom(to === "down" ? "down" : to, -distance), scale: String(scale) },
+  ], { feel: "exit", duration: Math.min(d, 260) });
+  if (anim.playState === "finished") remove ? el.remove() : (el.hidden = true);
+  return anim;
+}
+return { play, reduced };
+})();
+
+document.querySelectorAll('.gulp-shop').forEach((shop) => {
+  const fly = shop.querySelector('.gs-fly');
+  const dot = fly.querySelector('i');
+  const bagSvg = shop.querySelector('.gs-bag svg');
+  shop.querySelector('.gs-add').addEventListener('click', () => {
+    shop.dataset.added = 'true';
+    if (reduced()) { shop.dataset.count = '2'; return; }
+    const s = shop.getBoundingClientRect();
+    const from = shop.querySelector('.gs-thumb').getBoundingClientRect();
+    const to = shop.querySelector('.gs-bag').getBoundingClientRect();
+    const x0 = from.left - s.left + from.width / 2, y0 = from.top - s.top + from.height / 2;
+    const dx = to.left - s.left + to.width / 2 - x0, dy = to.top - s.top + to.height / 2 - y0;
+    fly.style.left = `${x0}px`; fly.style.top = `${y0}px`;
+    fly.animate([{ opacity: 0, translate: '0 0' }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .85 }, { opacity: 0, translate: `${dx}px 0` }], { duration: 560, easing: 'cubic-bezier(.25,.8,.35,1)' });
+    dot.animate([{ translate: '0 0', transform: 'scale(1, 1)' }, { transform: 'scale(1.14, .88)', offset: .45 }, { translate: `0 ${dy}px`, transform: 'scale(.32, .32)' }], { duration: 560, easing: 'cubic-bezier(.6,-0.35,.8,.6)' });
+    setTimeout(() => {
+      shop.dataset.count = '2';
+      play(bagSvg, [
+        { transform: 'translateY(0) scale(1, 1)' },
+        { transform: 'translateY(3px) scale(1.18, 0.86)', offset: .36 },
+        { transform: 'translateY(-1px) scale(0.95, 1.05)', offset: .72 },
+        { transform: 'translateY(0) scale(1, 1)' },
+      ], { feel: 'out', duration: 380 });
+    }, 520);
+  });
+});
+})();
+})();
+</script>
+</body>
+</html>

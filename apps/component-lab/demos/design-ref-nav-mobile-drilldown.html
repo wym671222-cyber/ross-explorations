@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>移动菜单逐级展开</title>
+<style>
+*{box-sizing:border-box}
+html{font:15px/1.45 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;min-width:0;min-height:100svh;display:grid;place-items:center;background:var(--stage);color:var(--ink)}
+main{width:min(100%,880px);padding:clamp(18px,4vw,42px)}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+html[data-mode="mini"] main{padding:5px}
+@media(max-width:339px){html{font-size:12px}}
+:root{--stage:#f3e6d8;--ink:#38241a;--focus:#9b4415;--line:#d9c5b2}
+main{max-width:495px}
+.phone{border:1px solid var(--line);background:#fff8ee;border-radius:14px;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line)}
+header strong{font-family:Georgia,serif;font-size:1.28rem}
+button{border:1px solid var(--line);background:#fff8ee;padding:5px 8px;border-radius:6px}
+button:hover{background:#f3e6d8}
+.menu{padding:7px 10px}
+.menu-header{display:flex;align-items:center;gap:7px;padding-bottom:3px}
+.menu h2{font-size:1.03rem}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li button{width:100%;display:flex;justify-content:space-between;text-align:left;min-height:36px;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.arrow{color:#885c46}
+.content{min-height:65px;padding:9px 10px;background:linear-gradient(112deg,#e6bf9d,#f6e7d8)}
+.content h1{font-size:1.25rem}
+.content p{font-size:.82rem}
+html[data-mode="mini"] header{padding:4px 7px}
+html[data-mode="mini"] header strong{font-size:14px}
+html[data-mode="mini"] button{font-size:10px;padding:3px 5px}
+html[data-mode="mini"] .menu{padding:3px 7px}
+html[data-mode="mini"] .menu h2{font-size:10px}
+html[data-mode="mini"] .menu li button{min-height:19px;padding-block:2px}
+html[data-mode="mini"] .content{min-height:27px;padding:2px 7px}
+html[data-mode="mini"] .content h1{font-size:12px}
+html[data-mode="mini"] .content p{font-size:9px}
+@media(max-height:150px){html[data-mode="mini"] .content p{display:none}html[data-mode="mini"] .content{min-height:21px}html[data-mode="mini"] .menu-header{padding:0}}
+</style>
+</head>
+<body>
+<main>
+<div class="phone">
+  <header><strong>山间事务所</strong><button id="mobile-toggle" type="button" aria-expanded="true" aria-controls="drawer">关闭</button></header>
+  <nav class="menu" id="drawer" aria-label="网站目录">
+    <div class="menu-header"><button type="button" id="return" hidden>‹ 返回</button><h2 id="level-title" tabindex="-1">目录</h2></div>
+    <ul id="choices"></ul>
+  </nav>
+  <div class="content"><h1 id="destination" tabindex="-1">沿山小住</h1><p>工作、休息与探索的去处</p></div>
+</div>
+</main>
+<script>const sections = {
+  '住下来':['山坡小屋','溪旁客房','长住指南'],
+  '去看看':['一日步道','村落地图','雨天行程'],
+  '来工作':['共享书桌','小型活动','团队预定']
+};
+const toggle = document.getElementById('mobile-toggle');
+const drawer = document.getElementById('drawer');
+const back = document.getElementById('return');
+const heading = document.getElementById('level-title');
+const choices = document.getElementById('choices');
+const destination = document.getElementById('destination');
+let current = '';
+function showLevel(name = '') {
+  current = name;
+  heading.textContent = name || '目录';
+  back.hidden = !name;
+  const labels = name ? sections[name] : Object.keys(sections);
+  choices.replaceChildren(...labels.map(label => {
+    const row = document.createElement('li');
+    const choice = document.createElement('button');
+    choice.type = 'button';
+    choice.dataset.label = label;
+    choice.append(label);
+    const arrow = document.createElement('span');
+    arrow.className = 'arrow';
+    arrow.setAttribute('aria-hidden','true');
+    arrow.textContent = name ? '↗' : '›';
+    choice.append(arrow);
+    choice.addEventListener('click', () => {
+      if (!name) { showLevel(label); heading.focus(); return; }
+      destination.textContent = label;
+      setOpen(false);
+      destination.focus();
+    });
+    row.append(choice);
+    return row;
+  }));
+}
+function setOpen(open) {
+  drawer.hidden = !open;
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.textContent = open ? '关闭' : '菜单';
+  if (open) { showLevel(); heading.focus(); }
+}
+function returnToList() {
+  const previous = current;
+  showLevel();
+  [...choices.querySelectorAll('button')].find(button => button.dataset.label === previous)?.focus();
+}
+back.addEventListener('click', returnToList);
+toggle.addEventListener('click', () => setOpen(drawer.hidden));
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || drawer.hidden) return;
+  event.preventDefault();
+  if (current) returnToList();
+  else { setOpen(false); toggle.focus(); }
+});
+showLevel();</script>
+</body>
+</html>

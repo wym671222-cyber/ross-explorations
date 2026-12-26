@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Bento 主卡切换</title>
+<style>
+*{box-sizing:border-box}
+html{font:15px/1.45 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;min-width:0;min-height:100svh;display:grid;place-items:center;background:var(--stage);color:var(--ink)}
+main{width:min(100%,880px);padding:clamp(18px,4vw,42px)}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+html[data-mode="mini"] main{padding:5px}
+@media(max-width:339px){html{font-size:12px}}
+:root{--stage:#eeebf6;--ink:#241737;--focus:#674aab;--paper:#fbf9ff}
+main{max-width:720px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+h1{font-size:clamp(21px,5vw,42px);letter-spacing:-.06em;line-height:.98} 
+.priority{display:flex;flex-wrap:wrap;gap:4px}
+.priority button{padding:6px 10px;border:1px solid #cfc3e3;border-radius:20px;background:transparent;white-space:nowrap}
+.priority button[aria-pressed="true"]{background:#34214d;color:white;border-color:#34214d}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+article{min-width:0;position:relative;isolation:isolate;display:grid;align-content:end;min-height:112px;padding:12px;border-radius:12px;overflow:hidden;background:var(--paper);color:#37284c}
+article[data-primary]{grid-column:span 2;grid-row:span 2;min-height:234px;background:var(--tint);color:#241737}
+article h2{font-size:clamp(13px,3.3vw,28px);line-height:1.1;letter-spacing:-.045em}
+article p{font-size:.78rem}
+article[data-primary] h2{font-size:clamp(23px,6vw,52px)}
+article::before{content:"";position:absolute;z-index:-1;right:12%;top:15%;width:35%;aspect-ratio:1;border-radius:18%;transform:rotate(-21deg);background:var(--tint);box-shadow:9px 9px 0 var(--shade)}
+article[data-primary]::before{top:11%;right:15%;width:33%;background:var(--shade);box-shadow:17px 17px 0 #ffffff55,34px 34px 0 #ffffff36}
+article[hidden]{display:none}
+html[data-mode="mini"] header{margin-bottom:6px;align-items:center;gap:4px}
+html[data-mode="mini"] h1{font-size:16px}
+html[data-mode="mini"] .priority button{padding:4px 6px;font-size:10px}
+html[data-mode="mini"] .grid{gap:5px}
+html[data-mode="mini"] article{min-height:clamp(43px,31vh,58px);padding:6px;border-radius:7px}
+html[data-mode="mini"] article[data-primary]{min-height:clamp(90px,65vh,123px)}
+html[data-mode="mini"] article h2{font-size:12px}
+html[data-mode="mini"] article[data-primary] h2{font-size:20px}
+html[data-mode="mini"] article p{font-size:9px}
+@media(max-width:440px){html:not([data-mode="mini"]) .grid{grid-template-columns:repeat(2,minmax(0,1fr))}html:not([data-mode="mini"]) article[data-primary]{grid-row:auto;min-height:178px}header{align-items:flex-start;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>做东西的方法</h1>
+  <div class="priority" role="group" aria-label="选择要突出展示的主题">
+    <button type="button" data-topic="collect" aria-pressed="true">收集</button>
+    <button type="button" data-topic="sort" aria-pressed="false">整理</button>
+    <button type="button" data-topic="share" aria-pressed="false">分享</button>
+  </div>
+</header>
+<section class="grid" aria-label="产品特性">
+  <article data-topic-card="collect" data-primary style="--tint:#e8d8fa;--shade:#a77bd5"><h2>收集想法</h2><p>图像、文字与片段</p></article>
+  <article data-topic-card="sort" style="--tint:#e5eeca;--shade:#aac160"><h2>整理线索</h2><p>标签与分组</p></article>
+  <article data-topic-card="share" style="--tint:#f6d8c3;--shade:#d99b70"><h2>分享进度</h2><p>独立审阅链接</p></article>
+</section>
+</main>
+<script>const controls = [...document.querySelectorAll('[data-topic]')];
+const cards = [...document.querySelectorAll('[data-topic-card]')];
+const grid = document.querySelector('.grid');
+controls.forEach(button => button.addEventListener('click', () => {
+  const current = cards.find(card => card.dataset.topicCard === button.dataset.topic);
+  controls.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+  cards.forEach(card => card.toggleAttribute('data-primary', card === current));
+  grid.replaceChildren(current, ...cards.filter(card => card !== current));
+}));</script>
+</body>
+</html>

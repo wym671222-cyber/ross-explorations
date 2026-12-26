@@ -1,0 +1,4185 @@
+[
+  {
+    "id": "oil-ui-gallery-aperture",
+    "name": "Aperture · 超现实晴空与撕纸洞口拼贴",
+    "en": "Aperture",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "AI 协作工作空间官网 · 超现实晴空与撕纸洞口拼贴",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "天蓝色从天空一路延伸到工作区里的选中状态，大理石像穿过撕纸边缘。",
+    "prompt": "为【项目名称】制作一版AI 协作工作空间官网，以《Aperture》为示例。\n\n上半幅留给透出古典雕像的天空，下半幅排黑色衬线标题。滚到产品区时交换图文位置，让读者切换能力标签、点开审稿建议。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/aperture/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/aperture/img/cover.webp?v=2a1ec452",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/aperture/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/aperture/img/view-1.webp?v=aa8c91df"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/aperture/"
+  },
+  {
+    "id": "oil-ui-gallery-tv",
+    "name": "夜映",
+    "en": "Tv",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "电视流媒体 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 1920 × 1080 · GPT 6.1 Sol",
+    "reason": "一个清楚的焦点框把客厅里的选片、选集和播放连起来。",
+    "prompt": "为【项目名称】制作一版电视流媒体 App，以《夜映》为示例。\n\n先画满屏剧照，再给片名与焦点海报留安全边距。用方向键跨行移动，回车选集或续播，返回时停在原海报。\n\n从 1920 × 1080 视口开始。用遥控器或键盘实测焦点的去向与返回位置。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/tv/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/tv/img/cover.webp?v=05797863",
+    "views": [
+      {
+        "title": "选片首页",
+        "url": "https://oil-ui-gallery.vercel.app/works/tv/live/index.html?state=home",
+        "thumbnailUrl": "https://ui.oiloil.org/works/tv/img/view-1.webp?v=51c25558"
+      },
+      {
+        "title": "作品与选集",
+        "url": "https://oil-ui-gallery.vercel.app/works/tv/live/index.html?state=detail",
+        "thumbnailUrl": "https://ui.oiloil.org/works/tv/img/view-2.webp?v=2a497bb3"
+      },
+      {
+        "title": "播放中",
+        "url": "https://oil-ui-gallery.vercel.app/works/tv/live/index.html?state=playing",
+        "thumbnailUrl": "https://ui.oiloil.org/works/tv/img/view-3.webp?v=99f1d734"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/tv/"
+  },
+  {
+    "id": "oil-ui-gallery-foundry",
+    "name": "Fieldwork Type",
+    "en": "Fieldwork Type",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "字体铸造厂官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "访客可以用自己的文字试字，再查字符、比较字重和授权用途。",
+    "prompt": "为【项目名称】制作一版字体铸造厂官网，以《Fieldwork Type》为示例。\n\n让试字区先占满视线，在同一句样张上拖动粗细与宽度。把授权用途和金额放在字样之后，酸黄绿只标出当前字体参数。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/foundry/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/foundry/img/cover.webp?v=f9ec4a82",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/foundry/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/foundry/img/view-1.webp?v=2ba91384"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/foundry/"
+  },
+  {
+    "id": "oil-ui-gallery-tide",
+    "name": "Tide",
+    "en": "Tide",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "冲浪与潮汐预报 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "拖过半小时刻度，同一地点的浪高、潮位和风向一起变化。",
+    "prompt": "为【项目名称】制作一版冲浪与潮汐预报 App，以《Tide》为示例。\n\n做一张海岸浪点预报卡，今天的窗口与七日预报分层显示。移动时间指针时，以同一时刻重绘浪形、风箭头与读数。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/tide/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/tide/img/cover.webp?v=e4f8a6a8",
+    "views": [
+      {
+        "title": "浪点列表",
+        "url": "https://oil-ui-gallery.vercel.app/works/tide/live/index.html?state=spots",
+        "thumbnailUrl": "https://ui.oiloil.org/works/tide/img/view-1.webp?v=19221f28"
+      },
+      {
+        "title": "七日预报",
+        "url": "https://oil-ui-gallery.vercel.app/works/tide/live/index.html?state=detail",
+        "thumbnailUrl": "https://ui.oiloil.org/works/tide/img/view-2.webp?v=05a46f01"
+      },
+      {
+        "title": "潮汐时间轴",
+        "url": "https://oil-ui-gallery.vercel.app/works/tide/live/index.html?state=scrub",
+        "thumbnailUrl": "https://ui.oiloil.org/works/tide/img/view-3.webp?v=637d90c9"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/tide/"
+  },
+  {
+    "id": "oil-ui-gallery-helixa",
+    "name": "Helixa · 植物与贝壳 X-Ray 透射光学",
+    "en": "Helixa",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "生物计算与分子模拟官网 · 植物与贝壳 X-Ray 透射光学",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "透光的植物轮廓把暗房影像和冰蓝色科研工作台放在同一画面。",
+    "prompt": "为【项目名称】制作一版生物计算与分子模拟官网，以《Helixa》为示例。\n\n用黑底透射摄影的轮廓组织开场，再排抽象曲线与刻度。用虚构数值演示参数切换，确保曲线标签在亮部和暗部都能读。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/helixa/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/helixa/img/cover.webp?v=5adc1cbf",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/helixa/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/helixa/img/view-1.webp?v=f312c5a4"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/helixa/"
+  },
+  {
+    "id": "oil-ui-gallery-chat2",
+    "name": "声场 · Sonar",
+    "en": "声场 · Sonar",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "原型与交互",
+    "scene": "团队即时通讯",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "深色消息列里的荧光黄绿信号，让人看见谁在输入、谁接了话。",
+    "prompt": "为【项目名称】制作一版团队即时通讯，以《声场 · Sonar》为示例。\n\n在主对话旁保留话题区，支持发送本地消息、打开回复串和查看附件。把同事正在输入的反馈绑到对应头像。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/chat2/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/chat2/img/cover.webp?v=4d5f4969",
+    "views": [
+      {
+        "title": "频道",
+        "url": "https://oil-ui-gallery.vercel.app/works/chat2/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/chat2/img/view-1.webp?v=9100b09d"
+      },
+      {
+        "title": "讨论串",
+        "url": "https://oil-ui-gallery.vercel.app/works/chat2/live/index.html?state=thread",
+        "thumbnailUrl": "https://ui.oiloil.org/works/chat2/img/view-2.webp?v=8e2d2833"
+      },
+      {
+        "title": "撰写消息",
+        "url": "https://oil-ui-gallery.vercel.app/works/chat2/live/index.html?state=compose",
+        "thumbnailUrl": "https://ui.oiloil.org/works/chat2/img/view-3.webp?v=4a697f02"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/chat2/"
+  },
+  {
+    "id": "oil-ui-gallery-fly-island",
+    "name": "fly-island",
+    "en": "fly-island",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "桌面工具产品官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "桌面顶部的一块深色小面板可以轮换音乐、剪贴板和待办。",
+    "prompt": "为【项目名称】制作一版桌面工具产品官网，以《fly-island》为示例。\n\n产品首屏放一枚悬浮的桌面状态岛，把媒体按键、待办勾选和复制历史做成可切换的内容；收起后只保留当前任务信号。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/fly-island/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/fly-island/img/cover.webp?v=bf9bd6b9",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/fly-island/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/fly-island/img/view-1.webp?v=db4675f8"
+      }
+    ]
+  },
+  {
+    "id": "oil-ui-gallery-riso",
+    "name": "Riso · 瑞士双专色 Risograph 叠印",
+    "en": "Riso",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "设计系统发布平台官网 · 瑞士双专色 Risograph 叠印",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "朱红与钴蓝的错版印痕从封面延续到可调节的设计令牌。",
+    "prompt": "为【项目名称】制作一版设计系统发布平台官网，以《Riso》为示例。\n\n在纸白上安排两块错位的红蓝版画，正文使用紧凑的网格。把圆角与主色变成真控件，旁边的按钮样张同步更新。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/riso/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/riso/img/cover.webp?v=3aab9889",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/riso/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/riso/img/view-1.webp?v=7419f33c"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/riso/"
+  },
+  {
+    "id": "oil-ui-gallery-lumen-studio",
+    "name": "Lumen Studio",
+    "en": "Lumen Studio",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "数据决策",
+    "scene": "设计工作室经营面板",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "未收款与逾期项目共用一张暖灰账面，信号橙只在需要处理时出现。",
+    "prompt": "为【项目名称】制作一版设计工作室经营面板，以《Lumen Studio》为示例。\n\n先并排呈现已收、应收与到期金额，下面按周查看回款。由异常发票打开侧栏，切换项目列表后能回到同一笔账。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/lumen-studio/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/lumen-studio/img/cover.webp?v=62d9a54c",
+    "views": [
+      {
+        "title": "经营概览",
+        "url": "https://oil-ui-gallery.vercel.app/works/lumen-studio/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/lumen-studio/img/view-1.webp?v=6b552a2d"
+      },
+      {
+        "title": "项目",
+        "url": "https://oil-ui-gallery.vercel.app/works/lumen-studio/live/index.html?view=projects",
+        "thumbnailUrl": "https://ui.oiloil.org/works/lumen-studio/img/view-2.webp?v=f272528f"
+      },
+      {
+        "title": "发票",
+        "url": "https://oil-ui-gallery.vercel.app/works/lumen-studio/live/index.html?view=invoices",
+        "thumbnailUrl": "https://ui.oiloil.org/works/lumen-studio/img/view-3.webp?v=1887b890"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/lumen-studio/"
+  },
+  {
+    "id": "oil-ui-gallery-kova",
+    "name": "Kova · Kodak Aerochrome 红外胶片",
+    "en": "Kova",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "全球边缘网络官网 · Kodak Aerochrome 红外胶片",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "银灰雾气与猩红树林衬出浮在前景的网络延迟面板。",
+    "prompt": "为【项目名称】制作一版全球边缘网络官网，以《Kova》为示例。\n\n让红外摄影里的红叶成为主要色块，留出暗部承载小字号网络数据。访问者切换地区后，拓扑节点和延迟图同时改变。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/kova/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/kova/img/cover.webp?v=99f04c4c",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/kova/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/kova/img/view-1.webp?v=45777b25"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/kova/"
+  },
+  {
+    "id": "oil-ui-gallery-gacha",
+    "name": "咔嗒 · 下班俱乐部",
+    "en": "Gacha",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "扭蛋收集小游戏",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "转动旋钮、胶囊弹跳、分壳揭晓，再把新角色收进陈列柜。",
+    "prompt": "为【项目名称】制作一版扭蛋收集小游戏，以《咔嗒 · 下班俱乐部》为示例。\n\n用有重量的旋钮控制一次抽取。用开壳速度和停顿区分稀有度，并让结果自动点亮对应收藏格。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/gacha/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/gacha/img/cover.webp?v=292788fa",
+    "views": [
+      {
+        "title": "扭蛋机",
+        "url": "https://oil-ui-gallery.vercel.app/works/gacha/live/index.html?state=idle",
+        "thumbnailUrl": "https://ui.oiloil.org/works/gacha/img/view-1.webp?v=db3c7f87"
+      },
+      {
+        "title": "开壳揭晓",
+        "url": "https://oil-ui-gallery.vercel.app/works/gacha/live/index.html?state=reveal",
+        "thumbnailUrl": "https://ui.oiloil.org/works/gacha/img/view-2.webp?v=fd716d6a"
+      },
+      {
+        "title": "收藏册",
+        "url": "https://oil-ui-gallery.vercel.app/works/gacha/live/index.html?state=book",
+        "thumbnailUrl": "https://ui.oiloil.org/works/gacha/img/view-3.webp?v=aa1f36c0"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/gacha/"
+  },
+  {
+    "id": "oil-ui-gallery-orvo-garden",
+    "name": "Orvo · 创作花园",
+    "en": "Orvo · 创作花园",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "AI 建站工具落地页",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "黄绿舞台上的同一件作品，依次经历输入想法、修改与发布。",
+    "prompt": "为【项目名称】制作一版AI 建站工具落地页，以《Orvo · 创作花园》为示例。\n\n用花园作品台展示一张旅行网站草稿；滚动时逐步换成修改后与发布后的状态。模板筛选、订阅周期与简报下载都需可操作。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/orvo-garden/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/orvo-garden/img/cover.webp?v=026d34b8",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/orvo-garden/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/orvo-garden/img/view-1.webp?v=0789e9f0"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/orvo-garden/"
+  },
+  {
+    "id": "oil-ui-gallery-vesper",
+    "name": "Vesper · 计费后台",
+    "en": "Vesper · 计费后台",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "数据决策",
+    "scene": "API 用量计费与账单后台",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "在一条异常账单上追溯用量、扣款记录和事件。",
+    "prompt": "为【项目名称】制作一版API 用量计费与账单后台，以《Vesper · 计费后台》为示例。\n\n让紧凑的账单列表保留选中行，右侧展开费用组成、状态与时间线。切换筛选或快捷命令后仍看得到原来的上下文。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/vesper/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/vesper/img/cover.webp?v=de96f9c6",
+    "views": [
+      {
+        "title": "计费总览",
+        "url": "https://oil-ui-gallery.vercel.app/works/vesper/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/vesper/img/view-1.webp?v=aeb2815d"
+      },
+      {
+        "title": "账单明细",
+        "url": "https://oil-ui-gallery.vercel.app/works/vesper/live/index.html?state=state-1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/vesper/img/view-2.webp?v=4124cb55"
+      },
+      {
+        "title": "命令面板",
+        "url": "https://oil-ui-gallery.vercel.app/works/vesper/live/index.html?state=state-2",
+        "thumbnailUrl": "https://ui.oiloil.org/works/vesper/img/view-3.webp?v=ac7a74f8"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/vesper/"
+  },
+  {
+    "id": "oil-ui-gallery-monolith",
+    "name": "Monolith · 冷调矿石与阳极氧化硬件",
+    "en": "Monolith",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "企业财资与硬件卡片官网 · 冷调矿石与阳极氧化硬件",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "钛金属令牌立在灰色矿石上，酒红色切换出财资产品的下一章。",
+    "prompt": "为【项目名称】制作一版企业财资与硬件卡片官网，以《Monolith》为示例。\n\n在浅灰首屏居中摆一枚哑光金属令牌，前景显示可切周期的资金环。用一整幅酒红和细数字网格分隔下方的预算演示。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/monolith/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/monolith/img/cover.webp?v=091bfd87",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/monolith/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/monolith/img/view-1.webp?v=a9ee1a1e"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/monolith/"
+  },
+  {
+    "id": "oil-ui-gallery-aquarelle",
+    "name": "Aquarelle · 霍克尼式日光泳池焦散水波",
+    "en": "Aquarelle",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "跨境旅行账户官网 · 霍克尼式日光泳池焦散水波",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "泳池反射的青蓝日光衬托出轻薄的多币种旅行账户。",
+    "prompt": "为【项目名称】制作一版跨境旅行账户官网，以《Aquarelle》为示例。\n\n将水面焦散、白色建筑边缘与余额台组成首屏。切换币种或旅途日期时，仅改变对应金额与日支出图，保留画面的通透感。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/aquarelle/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/aquarelle/img/cover.webp?v=a7ab9eb9",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/aquarelle/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/aquarelle/img/view-1.webp?v=d7a3199e"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/aquarelle/"
+  },
+  {
+    "id": "oil-ui-gallery-global-settlement",
+    "name": "全球财务 · 跨境结算",
+    "en": "Global Settlement",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "数据决策",
+    "scene": "跨境财务结算工作台",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · DeepSeek 4.1 Flash",
+    "reason": "青柠色高峰柱和深色虚拟卡帮用户在一屏核对跨境资金。",
+    "prompt": "为【项目名称】制作一版跨境财务结算工作台，以《全球财务 · 跨境结算》为示例。\n\n把半年现金流放在多币种卡片旁边，下接应收与最近交易；收款、付款、净额共享时间坐标，让切换后的差异可比较。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/global-settlement/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/global-settlement/img/cover.webp?v=9d5d20e9",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/global-settlement/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/global-settlement/img/view-1.webp?v=4134cdbb"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/global-settlement/"
+  },
+  {
+    "id": "oil-ui-gallery-astrom",
+    "name": "Astrom · 复古星图与天体铜版蚀刻",
+    "en": "Astrom",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "卫星轨道预测平台官网 · 复古星图与天体铜版蚀刻",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "午夜蓝星图与金色轨道线包围长周期预测面板。",
+    "prompt": "为【项目名称】制作一版卫星轨道预测平台官网，以《Astrom》为示例。\n\n以蚀刻版画式的微小星点铺出远景，大标题与数据刻度分层。选择卫星、时间跨度或年份后，同一轨道图给出对应位置。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/astrom/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/astrom/img/cover.webp?v=20e06fc5",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/astrom/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/astrom/img/view-1.webp?v=9220967d"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/astrom/"
+  },
+  {
+    "id": "oil-ui-gallery-wrist",
+    "name": "Splitwater",
+    "en": "Splitwater",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "游泳训练手表 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 198 × 242 · GPT 6.1 Sol",
+    "reason": "纯黑小表屏一次只强调一个训练读数，池水青刻度兼作解锁反馈。",
+    "prompt": "为【项目名称】制作一版游泳训练手表 App，以《Splitwater》为示例。\n\n按手表尺寸分别绘制游泳、休息、水锁、暂停和总结。用一格半圈表示一趟，模拟表冠转动解锁，并提供按钮替代入口。\n\n从 198 × 242 视口开始。手表上提供大触点和单一主操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/wrist/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/wrist/img/cover.webp?v=90ec9d37",
+    "views": [
+      {
+        "title": "训练中",
+        "url": "https://oil-ui-gallery.vercel.app/works/wrist/live/index.html?state=swimming&freeze=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/wrist/img/view-1.webp?v=556ac846"
+      },
+      {
+        "title": "休息",
+        "url": "https://oil-ui-gallery.vercel.app/works/wrist/live/index.html?state=rest&freeze=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/wrist/img/view-2.webp?v=3d79bb9b"
+      },
+      {
+        "title": "水锁",
+        "url": "https://oil-ui-gallery.vercel.app/works/wrist/live/index.html?state=locked&freeze=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/wrist/img/view-3.webp?v=07bc6bdd"
+      },
+      {
+        "title": "暂停",
+        "url": "https://oil-ui-gallery.vercel.app/works/wrist/live/index.html?state=paused&freeze=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/wrist/img/view-4.webp?v=2eba5415"
+      },
+      {
+        "title": "训练总结",
+        "url": "https://oil-ui-gallery.vercel.app/works/wrist/live/index.html?state=summary&freeze=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/wrist/img/view-5.webp?v=1d48d814"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/wrist/"
+  },
+  {
+    "id": "oil-ui-gallery-fangzhiji",
+    "name": "芳植集",
+    "en": "Fangzhiji",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "植物香氛工坊官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Terra",
+    "reason": "亚麻纸般的植物标本页通向深墨绿的香气档案和预约台。",
+    "prompt": "为【项目名称】制作一版植物香氛工坊官网，以《芳植集》为示例。\n\n陈列四种植物标本，点击后替换香材档案和前中后调说明。在预约区域生成带日期的虚构凭据。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/fangzhiji/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/fangzhiji/img/cover.webp?v=fa89d9b7",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/fangzhiji/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/fangzhiji/img/view-1.webp?v=30550c5d"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/fangzhiji/"
+  },
+  {
+    "id": "oil-ui-gallery-itinerary",
+    "name": "Roam",
+    "en": "Roam",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "协作旅行行程 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "地点纸片一经重排，地图编号、步行距离与预计抵达时间同步改写。",
+    "prompt": "为【项目名称】制作一版协作旅行行程 App，以《Roam》为示例。\n\n把一天的地点拆成可拖动纸片，并提供点按调整顺序。按新顺序重算相邻路段，同时让路线图和列表保持匹配。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/itinerary/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/itinerary/img/cover.webp?v=af13f981",
+    "views": [
+      {
+        "title": "行程概览",
+        "url": "https://oil-ui-gallery.vercel.app/works/itinerary/live/index.html?state=overview&embedded=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/itinerary/img/view-1.webp?v=47068a5a"
+      },
+      {
+        "title": "单日行程",
+        "url": "https://oil-ui-gallery.vercel.app/works/itinerary/live/index.html?state=day&embedded=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/itinerary/img/view-2.webp?v=ed9789d3"
+      },
+      {
+        "title": "重排地点",
+        "url": "https://oil-ui-gallery.vercel.app/works/itinerary/live/index.html?state=drag&embedded=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/itinerary/img/view-3.webp?v=1122363b"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/itinerary/"
+  },
+  {
+    "id": "oil-ui-gallery-herbarium",
+    "name": "Herbarium",
+    "en": "Herbarium",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "高山植物标本分类与细胞固化",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 864 · GPT 6.1 Sol",
+    "reason": "从产地抽屉取出雪绒花标本，再用针点和镜片观察局部形态。",
+    "prompt": "为【项目名称】制作一版高山植物标本分类与细胞固化，以《Herbarium》为示例。\n\n把产地、田野笔记、标本图收在同一个植物学抽屉，点击针点跳到相应雕版。为放大镜补充倍率指示和回到全图的入口。\n\n从 1440 × 864 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/herbarium/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/herbarium/img/cover.webp?v=a2c2ec3e",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/herbarium/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/herbarium/img/view-1.webp?v=b2c7ec46"
+      }
+    ]
+  },
+  {
+    "id": "oil-ui-gallery-minutes",
+    "name": "Minutes",
+    "en": "Minutes",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "AI 工作流",
+    "scene": "AI 会议记录桌面应用",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "会议结论可以反查对应发言和音频时间点。",
+    "prompt": "为【项目名称】制作一版AI 会议记录桌面应用，以《Minutes》为示例。\n\n并排放置会议档案、结论与带时间码的记录。点击一条决定，高亮对应发言并定位播放点；导出的纪要保留这组引用。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/minutes/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/minutes/img/cover.webp?v=2c795adc",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/minutes/live/index.html?state=source",
+        "thumbnailUrl": "https://ui.oiloil.org/works/minutes/img/view-1.webp?v=90d7de6e"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/minutes/"
+  },
+  {
+    "id": "oil-ui-gallery-plinth",
+    "name": "Plinth · 纯冷白纸张等高线浮雕",
+    "en": "Plinth",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "空间工作流官网 · 纯冷白纸张等高线浮雕",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "白纸等高线仅靠侧光显出层级，一根钴蓝连线标记执行路径。",
+    "prompt": "为【项目名称】制作一版空间工作流官网，以《Plinth》为示例。\n\n把浅白浮雕当成工作流地图的底板，让蓝色节点脉冲沿真实连接移动。切换图层后更新数据卡，保留浮雕的高光与阴影。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/plinth/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/plinth/img/cover.webp?v=9a52c37f",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/plinth/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/plinth/img/view-1.webp?v=dc82b9c3"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/plinth/"
+  },
+  {
+    "id": "oil-ui-gallery-sleep",
+    "name": "Luma",
+    "en": "Luma",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "冥想与睡眠",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "睡前的暖金呼吸光盘与醒来后的纸色晨报形成昼夜变化。",
+    "prompt": "为【项目名称】制作一版冥想与睡眠，以《Luma》为示例。\n\n在暗绿画布上用圆盘的扩张、保持、回落演示呼吸；允许暂停和续接。将晨报转为浅色，并联动睡眠阶段与整周趋势。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/sleep/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/sleep/img/cover.webp?v=be359d12",
+    "views": [
+      {
+        "title": "今夜",
+        "url": "https://oil-ui-gallery.vercel.app/works/sleep/live/index.html?view=tonight&still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/sleep/img/view-1.webp?v=a957d899"
+      },
+      {
+        "title": "呼吸引导",
+        "url": "https://oil-ui-gallery.vercel.app/works/sleep/live/index.html?view=breathe&still=1&phase=hold&t=2&cycle=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/sleep/img/view-2.webp?v=6d5b7be0"
+      },
+      {
+        "title": "睡眠晨报",
+        "url": "https://oil-ui-gallery.vercel.app/works/sleep/live/index.html?view=report&still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/sleep/img/view-3.webp?v=c6ebc8eb"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/sleep/"
+  },
+  {
+    "id": "oil-ui-gallery-vesper-crm",
+    "name": "Vesper · 营收 CRM · 克莱因蓝双色调铜版网点蚀刻",
+    "en": "Vesper · 营收 CRM",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "企业营收 CRM 官网 · 克莱因蓝双色调铜版网点蚀刻",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "钴蓝铜版网点把古典柱廊、销售管线和留存图串成一页。",
+    "prompt": "为【项目名称】制作一版企业营收 CRM 官网，以《Vesper · 营收 CRM》为示例。\n\n限制为蓝白双色，先让网点雕刻占半屏，再以三块窄画幅展示 CRM 功能。在销售管线与留存图上提供能看出变化的切换。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/vesper-crm/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/vesper-crm/img/cover.webp?v=c8ea534d",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/vesper-crm/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/vesper-crm/img/view-1.webp?v=42d1de03"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/vesper-crm/"
+  },
+  {
+    "id": "oil-ui-gallery-linkflow-dispatch",
+    "name": "LINKFLOW · 跨境物流调度",
+    "en": "LINKFLOW · 跨境物流调度",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "数据决策",
+    "scene": "跨境物流调度工作台",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "深绿导航与青柠标签把航线地图、异常运单和准点率连在一起。",
+    "prompt": "为【项目名称】制作一版跨境物流调度工作台，以《LINKFLOW · 跨境物流调度》为示例。\n\n在点阵地图上给海运与空运分配不同线路。选择异常单后，列表、地图终点和侧栏的最新节点共同定位。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/linkflow-dispatch/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/linkflow-dispatch/img/cover.webp?v=47b5be2e",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/linkflow-dispatch/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/linkflow-dispatch/img/view-1.webp?v=a19d1e5a"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/linkflow-dispatch/"
+  },
+  {
+    "id": "oil-ui-gallery-sora",
+    "name": "Sora · 现代极简和纸木刻版画",
+    "en": "Sora",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "专注写作工作室官网 · 现代极简和纸木刻版画",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "靛蓝木刻海浪和朱红印章围着一个能直接写字的小窗口。",
+    "prompt": "为【项目名称】制作一版专注写作工作室官网，以《Sora》为示例。\n\n以浅色和纸作底、版画海浪留白，先让访客实际编辑几行文字。专注模式收起四周控件，退出后保留字数与输入内容。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/sora/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/sora/img/cover.webp?v=7060c9ac",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/sora/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/sora/img/view-1.webp?v=7e005dd5"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/sora/"
+  },
+  {
+    "id": "oil-ui-gallery-bank",
+    "name": "Pact",
+    "en": "Pact",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "数字银行",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "双色环绕着余额与卡片状态，转账成功时两环闭合。",
+    "prompt": "为【项目名称】制作一版数字银行，以《Pact》为示例。\n\n分别设计余额、卡片与付款页。冻结卡后显示明确状态，超额输入就地提示；确认转账时联动余额、最近交易与回执。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/bank/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/bank/img/cover.webp?v=d1663ac7",
+    "views": [
+      {
+        "title": "账户首页",
+        "url": "https://oil-ui-gallery.vercel.app/works/bank/live/index.html?screen=home&gallery=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/bank/img/view-1.webp?v=310a1857"
+      },
+      {
+        "title": "卡片",
+        "url": "https://oil-ui-gallery.vercel.app/works/bank/live/index.html?screen=cards&gallery=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/bank/img/view-2.webp?v=32cf64b1"
+      },
+      {
+        "title": "转账",
+        "url": "https://oil-ui-gallery.vercel.app/works/bank/live/index.html?screen=transfer&gallery=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/bank/img/view-3.webp?v=1633fedf"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/bank/"
+  },
+  {
+    "id": "oil-ui-gallery-volders-grain",
+    "name": "Atelier Volders · 器物年轮",
+    "en": "Atelier Volders · 器物年轮",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "手作家具工坊官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "从一张结构图看三脚凳，尺寸、饰面和报价共享同一组选项。",
+    "prompt": "为【项目名称】制作一版手作家具工坊官网，以《Atelier Volders · 器物年轮》为示例。\n\n用几何线稿与木纹局部展示凳子的榫接结构。变更凳高与饰面时改写重量、脚环与报价，让询价单能复述选项。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/volders-grain/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/volders-grain/img/cover.webp?v=3e748658",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/volders-grain/live/index.html?height=45&finish=soap",
+        "thumbnailUrl": "https://ui.oiloil.org/works/volders-grain/img/view-1.webp?v=2240e872"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/volders-grain/"
+  },
+  {
+    "id": "oil-ui-gallery-cloud-cluster",
+    "name": "云原生 · 集群监控",
+    "en": "Cloud Cluster",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "数据决策",
+    "scene": "云原生集群监控工作台",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · DeepSeek 4.1 Flash",
+    "reason": "曜石黑健康表盘占固定位置，运维人员可以对照下方集群与节点。",
+    "prompt": "为【项目名称】制作一版云原生集群监控工作台，以《云原生 · 集群监控》为示例。\n\n用单屏呈现资源总览、集群状态和双线趋势，切换 CPU 或内存时保留时间轴。选择一套集群再查看节点明细与模拟扩容。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/cloud-cluster/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/cloud-cluster/img/cover.webp?v=4b69c873",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/cloud-cluster/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/cloud-cluster/img/view-1.webp?v=7b897cdd"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/cloud-cluster/"
+  },
+  {
+    "id": "oil-ui-gallery-ignis",
+    "name": "Ignis · 冷却玄武岩与熔岩细缝",
+    "en": "Ignis",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "裸金属 GPU 集群官网 · 冷却玄武岩与熔岩细缝",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "黑玄武岩中的橙色熔岩缝隙，成为算力控制台的唯一亮色。",
+    "prompt": "为【项目名称】制作一版裸金属 GPU 集群官网，以《Ignis》为示例。\n\n先画大块低反射玄武岩，橙色窄缝沿集群拓扑继续向下。切换时间范围或负载类型后更新利用率，不用循环闪光填满页面。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/ignis/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/ignis/img/cover.webp?v=58436dc5",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/ignis/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/ignis/img/view-1.webp?v=28126302"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/ignis/"
+  },
+  {
+    "id": "oil-ui-gallery-nowplaying",
+    "name": "Still",
+    "en": "Still",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "交互模块",
+    "browseScene": "原型与交互",
+    "scene": "正在播放音乐小组件",
+    "engine": "Official",
+    "tech": "交互模块 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "波形、歌词与当前播放位置共用一根游标。",
+    "prompt": "为【项目名称】制作一版正在播放音乐小组件，以《Still》为示例。\n\n让播放器收起时保留封面与波形，展开后显示队列或逐句歌词。拖动进度和选择歌词都应移动同一个时间指针。\n\n从 1440 × 900 视口开始。在窄容器中保留核心操作，操作结果用文字和视觉状态同时表达。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/nowplaying/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/nowplaying/img/cover.webp?v=784e9811",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/nowplaying/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/nowplaying/img/view-1.webp?v=f82b0feb"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/nowplaying/"
+  },
+  {
+    "id": "oil-ui-gallery-atkins",
+    "name": "Atkins · 安娜·阿特金斯蓝晒法",
+    "en": "Atkins",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "AI 科研文献档案官网 · 安娜·阿特金斯蓝晒法",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "蓝晒植物与透镜压在白棉纸上，引文和专利关系就像标本标签。",
+    "prompt": "为【项目名称】制作一版AI 科研文献档案官网，以《Atkins》为示例。\n\n用普鲁士蓝制作植物剪影，将文献编号布在下方。点击一条引用可查看证据与来源，再返回原来的图谱位置。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/atkins/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/atkins/img/cover.webp?v=22a6839f",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/atkins/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/atkins/img/view-1.webp?v=ef420572"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/atkins/"
+  },
+  {
+    "id": "oil-ui-gallery-coin-jar-astra",
+    "name": "存钱罐 · GPT 6.2 Astra",
+    "en": "存钱罐 · GPT 6.2 Astra",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "52 周储蓄打卡 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.2 Astra",
+    "reason": "冰岛旅行明信片旁的玻璃罐把一年储蓄分成金色硬币堆。",
+    "prompt": "为【项目名称】制作一版52 周储蓄打卡 App，以《存钱罐 · GPT 6.2 Astra》为示例。\n\n投入本周金额时让金盖打开、硬币落下、明信片读数增加。周历可以补存或撤回；累计金额跨过阈值才盖里程碑印。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/coin-jar-astra/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/coin-jar-astra/img/cover.webp?v=b726b851",
+    "views": [
+      {
+        "title": "旅行储蓄罐",
+        "url": "https://oil-ui-gallery.vercel.app/works/coin-jar-astra/live/index.html?view=home",
+        "thumbnailUrl": "https://ui.oiloil.org/works/coin-jar-astra/img/view-1.webp?v=6999c53e"
+      },
+      {
+        "title": "本周存款",
+        "url": "https://oil-ui-gallery.vercel.app/works/coin-jar-astra/live/index.html?view=deposit",
+        "thumbnailUrl": "https://ui.oiloil.org/works/coin-jar-astra/img/view-2.webp?v=71eef844"
+      },
+      {
+        "title": "周历",
+        "url": "https://oil-ui-gallery.vercel.app/works/coin-jar-astra/live/index.html?view=weeks",
+        "thumbnailUrl": "https://ui.oiloil.org/works/coin-jar-astra/img/view-3.webp?v=c7d98203"
+      },
+      {
+        "title": "里程碑印章",
+        "url": "https://oil-ui-gallery.vercel.app/works/coin-jar-astra/live/index.html?view=stamps",
+        "thumbnailUrl": "https://ui.oiloil.org/works/coin-jar-astra/img/view-4.webp?v=47babc14"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/coin-jar-astra/"
+  },
+  {
+    "id": "oil-ui-gallery-lume",
+    "name": "Lume · 普鲁士钴蓝棱镜棚拍",
+    "en": "Lume",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "AI 视觉渲染平台官网 · 普鲁士钴蓝棱镜棚拍",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "蓝色棱镜占据摄影棚中央，渲染参数变成可切换的创作样片。",
+    "prompt": "为【项目名称】制作一版AI 视觉渲染平台官网，以《Lume》为示例。\n\n以白色摄影台托起深蓝棱镜，切换布光方案时联动样张与参数。在下方排一组可调风格强度、镜头焦距和分辨率的控件。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/lume/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/lume/img/cover.webp?v=cdb740a9",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/lume/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/lume/img/view-1.webp?v=5ae6fa48"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/lume/"
+  },
+  {
+    "id": "oil-ui-gallery-pricing",
+    "name": "Meridian",
+    "en": "Meridian",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "交互模块",
+    "browseScene": "原型与交互",
+    "scene": "SaaS 定价页",
+    "engine": "Official",
+    "tech": "交互模块 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "用人数滑杆与账期选择，使三档报价和推荐档位同时重算。",
+    "prompt": "为【项目名称】制作一版SaaS 定价页，以《Meridian》为示例。\n\n把主报价放在第一阅读位置，两个备选略退后。滑动人数时更新各档总价并解释推荐结果，保留可以随时查看的差异表。\n\n从 1440 × 900 视口开始。在窄容器中保留核心操作，操作结果用文字和视觉状态同时表达。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/pricing/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/pricing/img/cover.webp?v=89b768d8",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/pricing/live/index.html?seats=10&billing=monthly",
+        "thumbnailUrl": "https://ui.oiloil.org/works/pricing/img/view-1.webp?v=1bd2c5a6"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/pricing/"
+  },
+  {
+    "id": "oil-ui-gallery-shengyin",
+    "name": "声音实验室",
+    "en": "Shengyin",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "硬件合成器发布页",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Terra",
+    "reason": "石墨色合成器面板放在白色工作台，旋钮同时驱动声音和示波线。",
+    "prompt": "为【项目名称】制作一版硬件合成器发布页，以《声音实验室》为示例。\n\n先做一个能用键盘改变参数的旋钮，再将参数送到可见波形。允许主动开启声音；静音时照样能看清预设之间的差别。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/shengyin/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/shengyin/img/cover.webp?v=0eeb0d49",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/shengyin/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/shengyin/img/view-1.webp?v=f250c05c"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/shengyin/"
+  },
+  {
+    "id": "oil-ui-gallery-math",
+    "name": "Fold",
+    "en": "Fold",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "互动数学学习",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "把圆切细、交错铺开，让孩子看到近似矩形怎样导出圆面积。",
+    "prompt": "为【项目名称】制作一版互动数学学习，以《Fold》为示例。\n\n让扇形片数逐级加倍，展开和复原都保留原来的颜色。把半径和半周长标签拖到对应边，答错时标出实际放错的位置。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/math/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/math/img/cover.webp?v=6a36b86e",
+    "views": [
+      {
+        "title": "学习地图",
+        "url": "https://oil-ui-gallery.vercel.app/works/math/live/index.html?view=map&preview=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/math/img/view-1.webp?v=b20aaf7f"
+      },
+      {
+        "title": "圆的展开",
+        "url": "https://oil-ui-gallery.vercel.app/works/math/live/index.html?view=lesson&step=1&slices=64&t=0.5&preview=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/math/img/view-2.webp?v=d6fc925a"
+      },
+      {
+        "title": "答题反馈",
+        "url": "https://oil-ui-gallery.vercel.app/works/math/live/index.html?view=quiz&result=correct&preview=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/math/img/view-3.webp?v=a3171570"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/math/"
+  },
+  {
+    "id": "oil-ui-gallery-salis",
+    "name": "Salis · 乌尤尼盐沼镜面",
+    "en": "Salis",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "清洁能源电网调度官网 · 乌尤尼盐沼镜面",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "盐沼镜面和六角盐池把实时电网曲线置于明亮的地平线上。",
+    "prompt": "为【项目名称】制作一版清洁能源电网调度官网，以《Salis》为示例。\n\n沿水天分界放一张负载控制台，再以俯拍盐池做下一节的网格。拖动曲线可查看时点读数，切换时间窗后重画坐标。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/salis/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/salis/img/cover.webp?v=a0fcf975",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/salis/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/salis/img/view-1.webp?v=7634fdb6"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/salis/"
+  },
+  {
+    "id": "oil-ui-gallery-onboard",
+    "name": "合页",
+    "en": "Onboard",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "交互模块",
+    "browseScene": "原型与交互",
+    "scene": "登录与新手引导",
+    "engine": "Official",
+    "tech": "交互模块 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "莓红色步骤轨记录从邮箱验证到团队知识库建好的全过程。",
+    "prompt": "为【项目名称】制作一版登录与新手引导，以《合页》为示例。\n\n每次只让使用者处理当前一步。支持整段粘贴验证码、返回已填步骤，并在选模板后给出能分辨结构的预览。\n\n从 390 × 844 视口开始。在窄容器中保留核心操作，操作结果用文字和视觉状态同时表达。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/onboard/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/onboard/img/cover.webp?v=0dcb593e",
+    "views": [
+      {
+        "title": "邮箱登录",
+        "url": "https://oil-ui-gallery.vercel.app/works/onboard/live/index.html?state=login",
+        "thumbnailUrl": "https://ui.oiloil.org/works/onboard/img/view-1.webp?v=0bcb8b79"
+      },
+      {
+        "title": "邀请成员",
+        "url": "https://oil-ui-gallery.vercel.app/works/onboard/live/index.html?state=invite",
+        "thumbnailUrl": "https://ui.oiloil.org/works/onboard/img/view-2.webp?v=2acd58aa"
+      },
+      {
+        "title": "完成引导",
+        "url": "https://oil-ui-gallery.vercel.app/works/onboard/live/index.html?state=done",
+        "thumbnailUrl": "https://ui.oiloil.org/works/onboard/img/view-3.webp?v=983ec0aa"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/onboard/"
+  },
+  {
+    "id": "oil-ui-gallery-abyss",
+    "name": "Abyss · 深海生物荧光",
+    "en": "Abyss",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "前沿科学推理 AI 官网 · 深海生物荧光",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "海青色微光勾勒深海生物，三扇小窗口呈现推理与评测数据。",
+    "prompt": "为【项目名称】制作一版前沿科学推理 AI 官网，以《Abyss》为示例。\n\n保持海底环境大部分为黑色，只在轮廓与选中项上用浅青。分开做轨迹回放、测试统计和状态查看三个可交互窗口。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/abyss/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/abyss/img/cover.webp?v=e3acf365",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/abyss/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/abyss/img/view-1.webp?v=6886123b"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/abyss/"
+  },
+  {
+    "id": "oil-ui-gallery-slots",
+    "name": "果晶电场",
+    "en": "Slots",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "老虎机小游戏",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "每一轮转盘依次停下，中奖线与从托盘到余额的金币路径都可追踪。",
+    "prompt": "为【项目名称】制作一版老虎机小游戏，以《果晶电场》为示例。\n\n把三组玻璃水果装入金属机台，拉杆后按顺序减速。使用固定演示结果展示普通落空和中奖，分两步反馈金币到托盘与余额。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/slots/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/slots/img/cover.webp?v=fcae3a2f",
+    "views": [
+      {
+        "title": "拉杆待机",
+        "url": "https://oil-ui-gallery.vercel.app/works/slots/live/index.html?capture=1&state=idle",
+        "thumbnailUrl": "https://ui.oiloil.org/works/slots/img/view-1.webp?v=ad7c00e5"
+      },
+      {
+        "title": "转轮",
+        "url": "https://oil-ui-gallery.vercel.app/works/slots/live/index.html?capture=1&state=spinning",
+        "thumbnailUrl": "https://ui.oiloil.org/works/slots/img/view-2.webp?v=fb515bad"
+      },
+      {
+        "title": "中奖",
+        "url": "https://oil-ui-gallery.vercel.app/works/slots/live/index.html?capture=1&state=win",
+        "thumbnailUrl": "https://ui.oiloil.org/works/slots/img/view-3.webp?v=e736ee33"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/slots/"
+  },
+  {
+    "id": "oil-ui-gallery-orvo-tandem",
+    "name": "Orvo · 同路同行",
+    "en": "Orvo · 同路同行",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "AI 建站工具官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "一辆双人车说明创作者掌方向、专家同行，项目想法可直接在首屏输入。",
+    "prompt": "为【项目名称】制作一版AI 建站工具官网，以《Orvo · 同路同行》为示例。\n\n把双人车和项目输入并列，选择网站或应用后生成简报。下方用模板与预约时段接续这份简报，保持已输入的目标。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/orvo-tandem/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/orvo-tandem/img/cover.webp?v=262baab7",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/orvo-tandem/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/orvo-tandem/img/view-1.webp?v=21e28693"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/orvo-tandem/"
+  },
+  {
+    "id": "oil-ui-gallery-liantu-tower",
+    "name": "链途 · 全球供应链总控",
+    "en": "Liantu Tower",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "数据决策",
+    "scene": "全球供应链控制塔",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "酒红色控制塔将运输干线、准点表和通关事件压入同一张单据视图。",
+    "prompt": "为【项目名称】制作一版全球供应链控制塔，以《链途 · 全球供应链总控》为示例。\n\n让海陆空切换驱动矢量路线，再用侧栏逐步呈现通关节点。可从一条异常轨迹返回运单列表并保留筛选。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/liantu-tower/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/liantu-tower/img/cover.webp?v=4c0ed4b8",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/liantu-tower/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/liantu-tower/img/view-1.webp?v=07184f78"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/liantu-tower/"
+  },
+  {
+    "id": "oil-ui-gallery-alden",
+    "name": "Alden · 电光钴蓝晴空与写意草甸",
+    "en": "Alden",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "企业工作流自动化官网 · 电光钴蓝晴空与写意草甸",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "草甸与钴蓝晴空后方一片开阔，前景的小工作流却可逐节点运行。",
+    "prompt": "为【项目名称】制作一版企业工作流自动化官网，以《Alden》为示例。\n\n先放大晴空与草尖的反差，再叠一张可操作节点图。点击节点查看属性，运行时同步高亮连线并向日志追加一步。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/alden/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/alden/img/cover.webp?v=fb23fcb2",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/alden/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/alden/img/view-1.webp?v=7150d1ab"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/alden/"
+  },
+  {
+    "id": "oil-ui-gallery-chat",
+    "name": "围坐",
+    "en": "Chat",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "原型与交互",
+    "scene": "团队即时通讯",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "同事排坐在输入框上沿，正在输入的人抬起座位，发言随即落到消息流。",
+    "prompt": "为【项目名称】制作一版团队即时通讯，以《围坐》为示例。\n\n用一张长桌代替独立的在线成员栏。让本地发送过程演示预输入、发言、接话三种状态；开话题后主对话继续可见。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/chat/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/chat/img/cover.webp?v=f55d5243",
+    "views": [
+      {
+        "title": "主对话",
+        "url": "https://oil-ui-gallery.vercel.app/works/chat/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/chat/img/view-1.webp?v=b4cab4ed"
+      },
+      {
+        "title": "讨论串",
+        "url": "https://oil-ui-gallery.vercel.app/works/chat/live/index.html?state=thread",
+        "thumbnailUrl": "https://ui.oiloil.org/works/chat/img/view-2.webp?v=cdbc01ad"
+      },
+      {
+        "title": "撰写消息",
+        "url": "https://oil-ui-gallery.vercel.app/works/chat/live/index.html?state=compose",
+        "thumbnailUrl": "https://ui.oiloil.org/works/chat/img/view-3.webp?v=153755ea"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/chat/"
+  },
+  {
+    "id": "oil-ui-gallery-cairn",
+    "name": "Cairn · 极地冰川与黑火山玄武岩",
+    "en": "Cairn",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "全球企业财资官网 · 极地冰川与黑火山玄武岩",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "冰川的冷白和黑沙形成大面积明暗对照，青色只在资金图表上发亮。",
+    "prompt": "为【项目名称】制作一版全球企业财资官网，以《Cairn》为示例。\n\n把跨国财资台放在冰川地景前，选择区域与周期时更新头寸。第二段以黑沙与融水图切出叙事节奏，再展示流动性分项。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/cairn/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/cairn/img/cover.webp?v=9d7431b1",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/cairn/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/cairn/img/view-1.webp?v=47ac840e"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/cairn/"
+  },
+  {
+    "id": "oil-ui-gallery-cycle",
+    "name": "Phase",
+    "en": "Phase",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "经期与女性健康",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "当天的周期环、历史刻度和症状记录指向同一份日历数据。",
+    "prompt": "为【项目名称】制作一版经期与女性健康，以《Phase》为示例。\n\n用虚构日期演示当天、记录与历史三屏，保存一次新记录后同步更新日期高亮和趋势。保持模拟预测与用户实际记录可区分。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/cycle/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/cycle/img/cover.webp?v=4ac1fa53",
+    "views": [
+      {
+        "title": "今天",
+        "url": "https://oil-ui-gallery.vercel.app/works/cycle/live/index.html?screen=today&gallery=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/cycle/img/view-1.webp?v=3ca0f107"
+      },
+      {
+        "title": "身体记录",
+        "url": "https://oil-ui-gallery.vercel.app/works/cycle/live/index.html?screen=log&gallery=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/cycle/img/view-2.webp?v=b2632a25"
+      },
+      {
+        "title": "历史规律",
+        "url": "https://oil-ui-gallery.vercel.app/works/cycle/live/index.html?screen=patterns&gallery=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/cycle/img/view-3.webp?v=1ac693ec"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/cycle/"
+  },
+  {
+    "id": "oil-ui-gallery-chess",
+    "name": "Forkside",
+    "en": "Forkside",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "国际象棋战术课",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "木纹棋盘直接显示双攻路径，走错时可以从对方反击倒带。",
+    "prompt": "为【项目名称】制作一版国际象棋战术课，以《Forkside》为示例。\n\n用一个双攻题讲解目标，选棋子时先标候选格。正确走子出现两个攻击方向，错误走子演示合法应手并提供重试。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/chess/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/chess/img/cover.webp?v=5ccefc24",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/chess/live/index.html?scene=reveal",
+        "thumbnailUrl": "https://ui.oiloil.org/works/chess/img/view-1.webp?v=aaf46ebd"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/chess/"
+  },
+  {
+    "id": "oil-ui-gallery-coin-jar-sol",
+    "name": "存钱罐 · GPT 6.2 Sol",
+    "en": "存钱罐 · GPT 6.2 Sol",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "52 周储蓄打卡 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.2 Sol",
+    "reason": "账本纸上的墨绿玻璃罐带有标尺，本周存款和全年进度可以一眼对照。",
+    "prompt": "为【项目名称】制作一版52 周储蓄打卡 App，以《存钱罐 · GPT 6.2 Sol》为示例。\n\n用罐内硬币高度与旁边的金额刻度表示同一总额。周历支持补存与撤回，刷新后仍可核对挑战进度。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/coin-jar-sol/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/coin-jar-sol/img/cover.webp?v=3fbfd8be",
+    "views": [
+      {
+        "title": "储蓄账本",
+        "url": "https://oil-ui-gallery.vercel.app/works/coin-jar-sol/live/index.html?preview=home",
+        "thumbnailUrl": "https://ui.oiloil.org/works/coin-jar-sol/img/view-1.webp?v=1a925db3"
+      },
+      {
+        "title": "存入本周",
+        "url": "https://oil-ui-gallery.vercel.app/works/coin-jar-sol/live/index.html?preview=deposit",
+        "thumbnailUrl": "https://ui.oiloil.org/works/coin-jar-sol/img/view-2.webp?v=4c8b4c2e"
+      },
+      {
+        "title": "周历",
+        "url": "https://oil-ui-gallery.vercel.app/works/coin-jar-sol/live/index.html?preview=calendar",
+        "thumbnailUrl": "https://ui.oiloil.org/works/coin-jar-sol/img/view-3.webp?v=558ff766"
+      },
+      {
+        "title": "里程碑",
+        "url": "https://oil-ui-gallery.vercel.app/works/coin-jar-sol/live/index.html?preview=milestones",
+        "thumbnailUrl": "https://ui.oiloil.org/works/coin-jar-sol/img/view-4.webp?v=0e6efe7b"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/coin-jar-sol/"
+  },
+  {
+    "id": "oil-ui-gallery-therm",
+    "name": "Therm · 极简双色热成像光学",
+    "en": "Therm",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "机器人车队遥测官网 · 极简双色热成像光学",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "靛蓝热成像把移动机器人与遥测信号画成同一种温度语言。",
+    "prompt": "为【项目名称】制作一版机器人车队遥测官网，以《Therm》为示例。\n\n限制为深浅两组热成像色阶，前景安排车队切换。点一条异常温度曲线，高亮相应车辆和坐标。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/therm/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/therm/img/cover.webp?v=4bc4f22c",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/therm/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/therm/img/view-1.webp?v=889c3e49"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/therm/"
+  },
+  {
+    "id": "oil-ui-gallery-revenue",
+    "name": "Runrate",
+    "en": "Runrate",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "数据决策",
+    "scene": "SaaS 收入看板",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "从净收入留存率一路下钻到具体客户，返回时保留月份和筛选。",
+    "prompt": "为【项目名称】制作一版SaaS 收入看板，以《Runrate》为示例。\n\n顶部指标要能解释来源。点击某月，分出升级、降级和流失客户，再进入客户记录；逐层返回时保留原列表条件。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/revenue/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/revenue/img/cover.webp?v=6cb147b2",
+    "views": [
+      {
+        "title": "收入总览",
+        "url": "https://oil-ui-gallery.vercel.app/works/revenue/live/index.html?state=overview",
+        "thumbnailUrl": "https://ui.oiloil.org/works/revenue/img/view-1.webp?v=6c25993c"
+      },
+      {
+        "title": "月度升级",
+        "url": "https://oil-ui-gallery.vercel.app/works/revenue/live/index.html?state=month&type=Upgrades",
+        "thumbnailUrl": "https://ui.oiloil.org/works/revenue/img/view-2.webp?v=a9ef7c17"
+      },
+      {
+        "title": "客户明细",
+        "url": "https://oil-ui-gallery.vercel.app/works/revenue/live/index.html?state=customer&customer=9&type=Upgrades",
+        "thumbnailUrl": "https://ui.oiloil.org/works/revenue/img/view-3.webp?v=5b2bb5fd"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/revenue/"
+  },
+  {
+    "id": "oil-ui-gallery-forma",
+    "name": "Forma · 银盐黑白暗房安全灯",
+    "en": "Forma",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "无服务器 SQL 数据库官网 · 银盐黑白暗房安全灯",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "银盐黑白照片与一盏朱红安全灯包围可操作的数据库控制台。",
+    "prompt": "为【项目名称】制作一版无服务器 SQL 数据库官网，以《Forma》为示例。\n\n把黑白影像与查询编辑器交替排成几段，只用暗房红提示当前动作。用公开示例表演示运行查询和展示结果。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/forma/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/forma/img/cover.webp?v=64fed8a3",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/forma/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/forma/img/view-1.webp?v=3dfdaad4"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/forma/"
+  },
+  {
+    "id": "oil-ui-gallery-mail",
+    "name": "Post",
+    "en": "Post",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "原型与交互",
+    "scene": "邮件客户端",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "处理一封邮件就是队列的一次位移，阅读窗格和剩余计数随之变化。",
+    "prompt": "为【项目名称】制作一版邮件客户端，以《Post》为示例。\n\n把收件队列、阅读与快捷回复并列。归档后只让对应邮件移动，切到下一封并更新计数；清空后显示队列完成状态。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/mail/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/mail/img/cover.webp?v=1458d8e4",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/mail/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/mail/img/view-1.webp?v=ca8878bf"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/mail/"
+  },
+  {
+    "id": "oil-ui-gallery-quicksilver",
+    "name": "Quicksilver · 液态水银与镜面钛金属静物",
+    "en": "Quicksilver",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "艺术官网",
+    "browseScene": "产品展示",
+    "scene": "实时语音推理引擎官网 · 液态水银与镜面钛金属静物",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "液态金属雕塑旁，一小段酸柠绿表示实时语音波形和延迟。",
+    "prompt": "为【项目名称】制作一版实时语音推理引擎官网，以《Quicksilver》为示例。\n\n用冷灰镜面高光塑造水银形体，将波形、延迟读数和试听状态放在前景。支持用预置声音片段演示输入与输出。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/quicksilver/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/quicksilver/img/cover.webp?v=62bd0a0a",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/quicksilver/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/quicksilver/img/view-1.webp?v=d06480d7"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/quicksilver/"
+  },
+  {
+    "id": "oil-ui-gallery-clips",
+    "name": "片刻",
+    "en": "Clips",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "短视频 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "全屏视频与评论抽屉共存，双击反馈仍贴在当前画面。",
+    "prompt": "为【项目名称】制作一版短视频 App，以《片刻》为示例。\n\n竖屏先展示一段短片，支持上下切片和双击反馈。评论向上拉出时保留画面位置，从作者网格返回后仍是原视频。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/clips/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/clips/img/cover.webp?v=107fdd03",
+    "views": [
+      {
+        "title": "短片",
+        "url": "https://oil-ui-gallery.vercel.app/works/clips/live/index.html?view=feed&showcase=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/clips/img/view-1.webp?v=fca55518"
+      },
+      {
+        "title": "评论",
+        "url": "https://oil-ui-gallery.vercel.app/works/clips/live/index.html?view=comments&showcase=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/clips/img/view-2.webp?v=61685440"
+      },
+      {
+        "title": "作者主页",
+        "url": "https://oil-ui-gallery.vercel.app/works/clips/live/index.html?view=profile&clip=cat&showcase=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/clips/img/view-3.webp?v=6820b758"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/clips/"
+  },
+  {
+    "id": "oil-ui-gallery-jianzhuzhan",
+    "name": "中国建筑年度展",
+    "en": "Jianzhuzhan",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "建筑展览官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Terra",
+    "reason": "建筑摄影、细线网格和朱红票证构成一张可报名的展览海报。",
+    "prompt": "为【项目名称】制作一版建筑展览官网，以《中国建筑年度展》为示例。\n\n让展期、展区照片与论坛安排共享网格。在证件预览旁边修改姓名与票种，立即更新挂绳证上的对应字段。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/jianzhuzhan/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/jianzhuzhan/img/cover.webp?v=c5cdad67",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/jianzhuzhan/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/jianzhuzhan/img/view-1.webp?v=aca33b54"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/jianzhuzhan/"
+  },
+  {
+    "id": "oil-ui-gallery-wrapped",
+    "name": "Tempo · 2026 年度报告",
+    "en": "Tempo · 2026 年度报告",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "音乐 App 年度回顾",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "把听歌分钟换成唱片数量，三页年度故事让时长、歌手和性格各占一幕。",
+    "prompt": "为【项目名称】制作一版音乐 App 年度回顾，以《Tempo · 2026 年度报告》为示例。\n\n为总时长、最爱歌手和性格各设一屏；唱片按行落定时保持数值可读。最后生成可返回核对的分享卡。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/wrapped/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/wrapped/img/cover.webp?v=6ebb618b",
+    "views": [
+      {
+        "title": "听歌时长",
+        "url": "https://oil-ui-gallery.vercel.app/works/wrapped/live/index.html?page=1&still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/wrapped/img/view-1.webp?v=26bdce3c"
+      },
+      {
+        "title": "最爱歌手",
+        "url": "https://oil-ui-gallery.vercel.app/works/wrapped/live/index.html?page=2&still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/wrapped/img/view-2.webp?v=e0a4e651"
+      },
+      {
+        "title": "音乐性格",
+        "url": "https://oil-ui-gallery.vercel.app/works/wrapped/live/index.html?page=3&still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/wrapped/img/view-3.webp?v=8606172f"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/wrapped/"
+  },
+  {
+    "id": "oil-ui-gallery-blindbook-sol",
+    "name": "封面盲借 · GPT 6.2 Sol",
+    "en": "封面盲借 · GPT 6.2 Sol",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "社区图书馆服务发布页",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.2 Sol",
+    "reason": "朱红海报与牛皮纸书包连成一张借阅单，选满三个词才盖封签。",
+    "prompt": "为【项目名称】制作一版社区图书馆服务发布页，以《封面盲借 · GPT 6.2 Sol》为示例。\n\n允许读者逐个增删关键词，满三个时折好包纸、盖章并显示线索。选日期后生成能重新找到的取书凭条。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/blindbook-sol/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/blindbook-sol/img/cover.webp?v=1c94b46d",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/blindbook-sol/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/blindbook-sol/img/view-1.webp?v=5d8a9fe0"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/blindbook-sol/"
+  },
+  {
+    "id": "oil-ui-gallery-podcast",
+    "name": "Listen",
+    "en": "Listen",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "播客 App",
+    "engine": "Native",
+    "tech": "播客交互 · 本地预览 · HTML · CSS · JavaScript",
+    "reason": "播客文字稿里的句子可以回到音频，也能连时间码一起分享。",
+    "prompt": "为【项目名称】制作一版播客 App，以《Listen》为示例。\n\n让节目首页直接续播，播放器提供章节与倍速；选中文稿的一句时定位音频，分享卡上保留节目名和发生时间。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialPromptUrl": "https://ui.oiloil.org/works/podcast/",
+    "sourcePath": "demos/oil-ui-gallery-podcast.html",
+    "deferDemo": true
+  },
+  {
+    "id": "oil-ui-gallery-chronos",
+    "name": "Chronos",
+    "en": "Chronos",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "天文观测所与陀飞轮高复杂制表",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "深色天文表展台上，机芯、节拍与游丝的观察尺度可以切换。",
+    "prompt": "为【项目名称】制作一版天文观测所与陀飞轮高复杂制表，以《Chronos》为示例。\n\n先让访客给虚构腕表上链，再循滚动拆开几个机芯层次。在局部观察台里记录节拍，与大视图中的指针联动。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/chronos/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/chronos/img/cover.webp?v=5e4ddf2b",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/chronos/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/chronos/img/view-1.webp?v=bd03097d"
+      }
+    ]
+  },
+  {
+    "id": "oil-ui-gallery-match",
+    "name": "同频",
+    "en": "Match",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "交友 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "从生活照片或回答里挑一句开场白，引文随匹配过程进入对话。",
+    "prompt": "为【项目名称】制作一版交友 App，以《同频》为示例。\n\n先展示可回应的具体生活片段，再开放输入。发送后保留引用来源，互相喜欢时把它带入第一条消息。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/match/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/match/img/cover.webp?v=abd308bb",
+    "views": [
+      {
+        "title": "个人档案",
+        "url": "https://oil-ui-gallery.vercel.app/works/match/live/index.html?preview=1&state=profile",
+        "thumbnailUrl": "https://ui.oiloil.org/works/match/img/view-1.webp?v=6f3b953f"
+      },
+      {
+        "title": "撰写回应",
+        "url": "https://oil-ui-gallery.vercel.app/works/match/live/index.html?preview=1&state=compose",
+        "thumbnailUrl": "https://ui.oiloil.org/works/match/img/view-2.webp?v=799db761"
+      },
+      {
+        "title": "匹配对话",
+        "url": "https://oil-ui-gallery.vercel.app/works/match/live/index.html?preview=1&state=chat",
+        "thumbnailUrl": "https://ui.oiloil.org/works/match/img/view-3.webp?v=e77b1f5a"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/match/"
+  },
+  {
+    "id": "oil-ui-gallery-archon",
+    "name": "Archon",
+    "en": "Archon",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "分布式智能体内核",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 864 · GPT 6.1 Sol",
+    "reason": "古典半身像和磷光绿节点，把一次虚构请求呈现为分阶段技术演示。",
+    "prompt": "为【项目名称】制作一版分布式智能体内核，以《Archon》为示例。\n\n在深炭底上对照运行轨迹与模块说明，点击步骤查看输入和输出。用本地固定事件展示分支与检查点。\n\n从 1440 × 864 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/archon/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/archon/img/cover.webp?v=21b8dbbc",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/archon/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/archon/img/view-1.webp?v=bf38877d"
+      }
+    ]
+  },
+  {
+    "id": "oil-ui-gallery-canvas",
+    "name": "Loom 白板",
+    "en": "Loom 白板",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "原型与交互",
+    "scene": "多人协作白板",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "便签投票与具名光标贴近工作内容，讨论状态在画布上直接发生。",
+    "prompt": "为【项目名称】制作一版多人协作白板，以《Loom 白板》为示例。\n\n给画布放入几组有内容的任务便签，支持多选、移动和投票。增加票数时只更新原便签，同时显示同事正在看的位置。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/canvas/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/canvas/img/cover.webp?v=82b9ff3b",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/canvas/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/canvas/img/view-1.webp?v=72342c7f"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/canvas/"
+  },
+  {
+    "id": "oil-ui-gallery-mercier-voice",
+    "name": "Fonderie Mercier · 青铜之声",
+    "en": "Fonderie Mercier · 青铜之声",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "家族青铜铸钟坊官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "青铜悬钟的尺寸、音高和包浆可以边看边听，预约单复述最终组合。",
+    "prompt": "为【项目名称】制作一版家族青铜铸钟坊官网，以《Fonderie Mercier · 青铜之声》为示例。\n\n把钟体作为唯一商品主图，尺寸对应到三种音高，包浆切换改变表面。试听由用户主动开启，预约时附上配置和批次。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/mercier-voice/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/mercier-voice/img/cover.webp?v=7e2c41b8",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/mercier-voice/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/mercier-voice/img/view-1.webp?v=dc9e1e01"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/mercier-voice/"
+  },
+  {
+    "id": "oil-ui-gallery-pusher",
+    "name": "叮币",
+    "en": "Pusher",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "推币机小游戏",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "黄铜币先被推板挤向前沿，再落入槽中，胜利反馈沿着实际路径出现。",
+    "prompt": "为【项目名称】制作一版推币机小游戏，以《叮币》为示例。\n\n用竖屏剖面呈现投币口、推板和接币槽。做出普通币、特殊币和小奖品三种可识别结果，允许反复体验。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/pusher/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/pusher/img/cover.webp?v=143144ed",
+    "views": [
+      {
+        "title": "机台",
+        "url": "https://oil-ui-gallery.vercel.app/works/pusher/live/index.html?state=idle&still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/pusher/img/view-1.webp?v=4cb71385"
+      },
+      {
+        "title": "临界币堆",
+        "url": "https://oil-ui-gallery.vercel.app/works/pusher/live/index.html?state=critical&still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/pusher/img/view-2.webp?v=96e90063"
+      },
+      {
+        "title": "收获",
+        "url": "https://oil-ui-gallery.vercel.app/works/pusher/live/index.html?state=reward&still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/pusher/img/view-3.webp?v=6176e7c9"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/pusher/"
+  },
+  {
+    "id": "oil-ui-gallery-orvo-spark",
+    "name": "Orvo · 灵感成形",
+    "en": "Orvo · 灵感成形",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "AI 建站工具落地页",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "奶油色与鲜橙大字把一个项目想法推向桌面和手机两份成品。",
+    "prompt": "为【项目名称】制作一版AI 建站工具落地页，以《Orvo · 灵感成形》为示例。\n\n先让访客输入一句想法，再用同一作品的网页和手机画面演示生成结果。把专家评语和定价贴近决策点。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/orvo-spark/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/orvo-spark/img/cover.webp?v=5ecc4bb8",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/orvo-spark/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/orvo-spark/img/view-1.webp?v=d23fc865"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/orvo-spark/"
+  },
+  {
+    "id": "oil-ui-gallery-coin-jar-neon",
+    "name": "岁罐",
+    "en": "Coin Jar Neon",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "52 周储蓄打卡 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · Gemini 4 Neon",
+    "reason": "厚玻璃存钱罐和黄铜币占据中央，跨过刻线时原位置亮起奖章。",
+    "prompt": "为【项目名称】制作一版52 周储蓄打卡 App，以《岁罐》为示例。\n\n在四分之一、二分之一等高度标上刻度。投币时先穿过槽口再堆叠，补存或撤回后同步金额与最近一次里程碑。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/coin-jar-neon/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/coin-jar-neon/img/cover.webp?v=891286cf",
+    "views": [
+      {
+        "title": "存钱罐",
+        "url": "https://oil-ui-gallery.vercel.app/works/coin-jar-neon/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/coin-jar-neon/img/view-1.webp?v=7b03d30c"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/coin-jar-neon/"
+  },
+  {
+    "id": "oil-ui-gallery-terrabrew",
+    "name": "TerraBrew",
+    "en": "TerraBrew",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "精品咖啡订阅官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Terra",
+    "reason": "从咖啡园果枝到八维风味轮及订阅单，读者沿同一批次追溯。",
+    "prompt": "为【项目名称】制作一版精品咖啡订阅官网，以《TerraBrew》为示例。\n\n先用风味轮选择偏好，再展示产地与批次。订阅时允许更换重量、研磨方式和周期，即时改写价格与配送摘要。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/terrabrew/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/terrabrew/img/cover.webp?v=0fa431a4",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/terrabrew/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/terrabrew/img/view-1.webp?v=2f225c33"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/terrabrew/"
+  },
+  {
+    "id": "oil-ui-gallery-vinyl",
+    "name": "慢调",
+    "en": "Vinyl",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "交互模块",
+    "browseScene": "原型与交互",
+    "scene": "黑胶音乐播放器",
+    "engine": "Official",
+    "tech": "交互模块 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "把唱臂放到唱片的不同半径，音乐和歌词就从相应位置开始。",
+    "prompt": "为【项目名称】制作一版黑胶音乐播放器，以《慢调》为示例。\n\n用雾银底座托住深青唱片，拖动唱臂选段。暂停时让转盘渐慢，同时保留重新落针的位置与当前歌词。\n\n从 1440 × 900 视口开始。在窄容器中保留核心操作，操作结果用文字和视觉状态同时表达。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/vinyl/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/vinyl/img/cover.webp?v=60d1f9ef",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/vinyl/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/vinyl/img/view-1.webp?v=2e3549ed"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/vinyl/"
+  },
+  {
+    "id": "oil-ui-gallery-neuron",
+    "name": "Neuron",
+    "en": "Neuron",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "互动科学讲解",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "手写数字、识别概率和神经元权重并列，读者能追踪一次输入。",
+    "prompt": "为【项目名称】制作一版互动科学讲解，以《Neuron》为示例。\n\n允许在小画板上写数字，旁边并排画出输入像素、网络节点和十项分数。选中节点时突出对应权重格和正负图例。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/neuron/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/neuron/img/cover.webp?v=6dc40c7e",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/neuron/live/index.html?motion=reduce",
+        "thumbnailUrl": "https://ui.oiloil.org/works/neuron/img/view-1.webp?v=4deac2aa"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/neuron/"
+  },
+  {
+    "id": "oil-ui-gallery-club",
+    "name": "圈里",
+    "en": "Club",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "兴趣社区与线下活动",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "把活动余量画成桌边的空位，报名者入座后生成带座号的凭证。",
+    "prompt": "为【项目名称】制作一版兴趣社区与线下活动，以《圈里》为示例。\n\n展示附近小组、一次活动详情和入场卡。报名后仅占用一个座位并更新剩余数，取消报名后还原。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/club/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/club/img/cover.webp?v=bc635e82",
+    "views": [
+      {
+        "title": "附近活动",
+        "url": "https://oil-ui-gallery.vercel.app/works/club/live/index.html?screen=home&preview=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/club/img/view-1.webp?v=fdd002ff"
+      },
+      {
+        "title": "活动详情",
+        "url": "https://oil-ui-gallery.vercel.app/works/club/live/index.html?screen=detail&preview=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/club/img/view-2.webp?v=f6d3d762"
+      },
+      {
+        "title": "入场凭证",
+        "url": "https://oil-ui-gallery.vercel.app/works/club/live/index.html?screen=ticket&preview=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/club/img/view-3.webp?v=d4d0ac12"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/club/"
+  },
+  {
+    "id": "oil-ui-gallery-auroraclub",
+    "name": "AURORA CLUB 极地远征俱乐部",
+    "en": "AURORA CLUB 极地远征俱乐部",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "旅行俱乐部官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Terra",
+    "reason": "冰原上空的航线沿淡金斜线延伸，舱位和日期跟着登机卡一起更新。",
+    "prompt": "为【项目名称】制作一版旅行俱乐部官网，以《AURORA CLUB 极地远征俱乐部》为示例。\n\n用冷白背景和极夜蓝分隔极地行程的昼夜；选一天可看该航段。更改日期、舱位时，右侧登机卡展示所选组合。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/auroraclub/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/auroraclub/img/cover.webp?v=791a647b",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/auroraclub/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/auroraclub/img/view-1.webp?v=424c9e19"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/auroraclub/"
+  },
+  {
+    "id": "oil-ui-gallery-upload",
+    "name": "Chute",
+    "en": "Chute",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "交互模块",
+    "browseScene": "原型与交互",
+    "scene": "文件分享工具 · 上传模块",
+    "engine": "Official",
+    "tech": "交互模块 · 1440 × 900 · Claude Fable 5.1",
+    "reason": "文件拖进钴蓝滑道后，各自保留进度，传完才出现分享设置。",
+    "prompt": "为【项目名称】制作一版文件分享工具 · 上传模块，以《Chute》为示例。\n\n设置拖入态和键盘选择入口。逐文件显示进度与失败重试，全部完成后再设置有效期并复制演示链接。\n\n从 1440 × 900 视口开始。在窄容器中保留核心操作，操作结果用文字和视觉状态同时表达。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/upload/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/upload/img/cover.webp?v=d29d75ab",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/upload/live/index.html?play=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/upload/img/view-1.webp?v=ab9822fd"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/upload/"
+  },
+  {
+    "id": "oil-ui-gallery-blindbook-astra",
+    "name": "封面盲借 · GPT 6.2 Astra",
+    "en": "封面盲借 · GPT 6.2 Astra",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "社区图书馆服务发布页",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.2 Astra",
+    "reason": "黄纸、蓝墨与蓝绳包书让选择关键词的过程像填一张馆员提示单。",
+    "prompt": "为【项目名称】制作一版社区图书馆服务发布页，以《封面盲借 · GPT 6.2 Astra》为示例。\n\n保留三个选词槽，选足后在蓝绳书包旁逐条印出线索。完成预约后，用同一张提示单的版式展示日期与取书码。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/blindbook-astra/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/blindbook-astra/img/cover.webp?v=4501b6aa",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/blindbook-astra/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/blindbook-astra/img/view-1.webp?v=2d5b1d84"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/blindbook-astra/"
+  },
+  {
+    "id": "oil-ui-gallery-anime",
+    "name": "夏末列车",
+    "en": "Anime",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "原创动画新番官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "票根、列车窗和海边月台让播放预告成为打开车窗的动作。",
+    "prompt": "为【项目名称】制作一版原创动画新番官网，以《夏末列车》为示例。\n\n把播放键放在列车票面上，触发后让两侧窗板退出并显示播放器。移动版保留人像、列车和海岸的层次，提供直接播放入口。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/anime/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/anime/img/cover.webp?v=520f081a",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/anime/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/anime/img/view-1.webp?v=a6bd3bd2"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/anime/"
+  },
+  {
+    "id": "oil-ui-gallery-grove",
+    "name": "grove · 专注种树",
+    "en": "grove · 专注种树",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "游戏化专注 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "一次专注计时种成一棵树，结束后会留在本周溪岸林地。",
+    "prompt": "为【项目名称】制作一版游戏化专注 App，以《grove · 专注种树》为示例。\n\n允许选树种、时长，计时中改变树的生长阶段。按完成或放弃时分别留下成长或枯萎状态，并可回看本周林地。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/grove/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/grove/img/cover.webp?v=00458e53",
+    "views": [
+      {
+        "title": "准备种树",
+        "url": "https://oil-ui-gallery.vercel.app/works/grove/live/index.html?state=ready&capture=1&time=morning",
+        "thumbnailUrl": "https://ui.oiloil.org/works/grove/img/view-1.webp?v=ff7c4c4e"
+      },
+      {
+        "title": "专注生长",
+        "url": "https://oil-ui-gallery.vercel.app/works/grove/live/index.html?state=focus&capture=1&progress=0.72&time=afternoon",
+        "thumbnailUrl": "https://ui.oiloil.org/works/grove/img/view-2.webp?v=eaca389b"
+      },
+      {
+        "title": "本次完成",
+        "url": "https://oil-ui-gallery.vercel.app/works/grove/live/index.html?state=done&capture=1&time=morning",
+        "thumbnailUrl": "https://ui.oiloil.org/works/grove/img/view-3.webp?v=68978430"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/grove/"
+  },
+  {
+    "id": "oil-ui-gallery-orvo-partner",
+    "name": "Orvo · 创作伙伴",
+    "en": "Orvo · 创作伙伴",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "AI 建站工具落地页",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "陶瓷网站缩成手机应用时，具体修改意见和成品保持相邻。",
+    "prompt": "为【项目名称】制作一版AI 建站工具落地页，以《Orvo · 创作伙伴》为示例。\n\n使用黑色正体与珊瑚斜体区分用户和专家，把同一件作品从桌面预览收窄为 App。向上滚动应能平滑还原原构图。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/orvo-partner/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/orvo-partner/img/cover.webp?v=a95cdbd5",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/orvo-partner/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/orvo-partner/img/view-1.webp?v=b3a82a69"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/orvo-partner/"
+  },
+  {
+    "id": "oil-ui-gallery-copilot",
+    "name": "Forge",
+    "en": "Forge",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "AI 工作流",
+    "scene": "AI 编程助手",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · GPT 6 Astra",
+    "reason": "从读文件到改动和测试，每一步都有对应证据，等待确认的动作单独标出。",
+    "prompt": "为【项目名称】制作一版AI 编程助手，以《Forge》为示例。\n\n在对话侧列旁放只读的虚构代码差异与测试结果。点击进度节点查看当步证据，高影响变更停在清楚的人工确认状态。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/copilot/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/copilot/img/cover.webp?v=6a981b09",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/copilot/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/copilot/img/view-1.webp?v=2829e3dd"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/copilot/"
+  },
+  {
+    "id": "oil-ui-gallery-agenflow",
+    "name": "Agenflow",
+    "en": "Agenflow",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "AI 智能体编排引擎",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 1000 · GPT 6.1 Sol",
+    "reason": "石墨黑底上的工作流拓扑和事件流，在重试时指向同一个检查点。",
+    "prompt": "为【项目名称】制作一版AI 智能体编排引擎，以《Agenflow》为示例。\n\n演示一条虚构发布流程，点击执行后逐项写入事件。模拟中断并从最近检查点继续，使被重试的节点和日志能相互核对。\n\n从 1440 × 1000 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/agenflow/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/agenflow/img/cover.webp?v=4eba72f3",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/agenflow/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/agenflow/img/view-1.webp?v=c6b914de"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/agenflow/"
+  },
+  {
+    "id": "oil-ui-gallery-vesper-ledger",
+    "name": "Vesper · 账目总控",
+    "en": "Vesper · 账目总控",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "数据决策",
+    "scene": "API 用量计费与账单后台",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · DeepSeek 4.1 Flash",
+    "reason": "冷纸色账表用等宽金额帮助核对，异常行直接连到计量和扣款记录。",
+    "prompt": "为【项目名称】制作一版API 用量计费与账单后台，以《Vesper · 账目总控》为示例。\n\n先把账单按日期和客户筛选，再展开一条异常账目。用对齐的明细、事件时间轴和可撤销的模拟操作说明差额来自哪里。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/vesper-ledger/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/vesper-ledger/img/cover.webp?v=4ed1ac48",
+    "views": [
+      {
+        "title": "账目总览",
+        "url": "https://oil-ui-gallery.vercel.app/works/vesper-ledger/live/index.html?still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/vesper-ledger/img/view-1.webp?v=5d4683ce"
+      },
+      {
+        "title": "异常明细",
+        "url": "https://oil-ui-gallery.vercel.app/works/vesper-ledger/live/index.html?state=detail&bill=INV-2041&still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/vesper-ledger/img/view-2.webp?v=bf9dfab3"
+      },
+      {
+        "title": "命令面板",
+        "url": "https://oil-ui-gallery.vercel.app/works/vesper-ledger/live/index.html?state=command&still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/vesper-ledger/img/view-3.webp?v=a619d0e5"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/vesper-ledger/"
+  },
+  {
+    "id": "oil-ui-gallery-skills",
+    "name": "Skillset",
+    "en": "Skillset",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "Agent Skill 合集站",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "同一任务的前后样例与安装方式并排，方便按用途筛选工具。",
+    "prompt": "为【项目名称】制作一版Agent Skill 合集站，以《Skillset》为示例。\n\n先给出实际产出的小型前后对照，再显示工具说明。切换开发助手时更新对应安装命令，并保留当前的搜索和类别。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/skills/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/skills/img/cover.webp?v=6a843957",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/skills/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/skills/img/view-1.webp?v=ad38fe98"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/skills/"
+  },
+  {
+    "id": "oil-ui-gallery-molecule",
+    "name": "分子间",
+    "en": "Molecule",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "化学学习 · 分子搭建",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 1366 × 1024 · GPT 6.1 Sol",
+    "reason": "同一组教学模型可从平面拼接切到三维球棍和空间占位。",
+    "prompt": "为【项目名称】制作一版化学学习 · 分子搭建，以《分子间》为示例。\n\n给学习者预设水、氨、甲烷的示意零件，拖动吸附后旋转观察，实时标注形状与键角；提供直接选择完成示例的路径。\n\n从 1366 × 1024 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/molecule/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/molecule/img/cover.webp?v=6aeb57b5",
+    "views": [
+      {
+        "title": "构型已完成",
+        "url": "https://oil-ui-gallery.vercel.app/works/molecule/live/index.html?state=complete",
+        "thumbnailUrl": "https://ui.oiloil.org/works/molecule/img/view-1.webp?v=a0740543"
+      },
+      {
+        "title": "实验台",
+        "url": "https://oil-ui-gallery.vercel.app/works/molecule/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/molecule/img/view-2.webp?v=fe99d651"
+      },
+      {
+        "title": "拼接模型",
+        "url": "https://oil-ui-gallery.vercel.app/works/molecule/live/index.html?state=building",
+        "thumbnailUrl": "https://ui.oiloil.org/works/molecule/img/view-3.webp?v=f379c62e"
+      },
+      {
+        "title": "三种分子对照",
+        "url": "https://oil-ui-gallery.vercel.app/works/molecule/live/index.html?state=compare",
+        "thumbnailUrl": "https://ui.oiloil.org/works/molecule/img/view-4.webp?v=41f82026"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/molecule/"
+  },
+  {
+    "id": "oil-ui-gallery-apidocs",
+    "name": "Dispatch",
+    "en": "Dispatch",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "开发者 API 文档站",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "导航、正文和多语言代码固定在同一阅读进度。",
+    "prompt": "为【项目名称】制作一版开发者 API 文档站，以《Dispatch》为示例。\n\n做一个虚构 API 的三栏文档。阅读到不同参数时切换对应代码示例；换语言、改页面或返回，都记得所选语言。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/apidocs/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/apidocs/img/cover.webp?v=a44383db",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/apidocs/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/apidocs/img/view-1.webp?v=7e1db90e"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/apidocs/"
+  },
+  {
+    "id": "oil-ui-gallery-letter",
+    "name": "远信",
+    "en": "Letter",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "慢社交明信片 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "墨水写成的明信片沿两座城市间的地图路线投递。",
+    "prompt": "为【项目名称】制作一版慢社交明信片 App，以《远信》为示例。\n\n串起收件箱、写信与旅途三屏。盖上邮戳后把信纸折为信封，让地图显示出发地、目的地和模拟抵达时间。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/letter/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/letter/img/cover.webp?v=0cdce4fe",
+    "views": [
+      {
+        "title": "收信箱",
+        "url": "https://oil-ui-gallery.vercel.app/works/letter/live/index.html?screen=inbox",
+        "thumbnailUrl": "https://ui.oiloil.org/works/letter/img/view-1.webp?v=17589931"
+      },
+      {
+        "title": "写明信片",
+        "url": "https://oil-ui-gallery.vercel.app/works/letter/live/index.html?screen=compose",
+        "thumbnailUrl": "https://ui.oiloil.org/works/letter/img/view-2.webp?v=2de2b67d"
+      },
+      {
+        "title": "投递旅程",
+        "url": "https://oil-ui-gallery.vercel.app/works/letter/live/index.html?screen=journey",
+        "thumbnailUrl": "https://ui.oiloil.org/works/letter/img/view-3.webp?v=2763ff8b"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/letter/"
+  },
+  {
+    "id": "oil-ui-gallery-teashop",
+    "name": "Off Hours",
+    "en": "Off Hours",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "精品茶订阅电商",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "份量、风味和频率的一次调整，会直接改变茶款、包装与下次配送。",
+    "prompt": "为【项目名称】制作一版精品茶订阅电商，以《Off Hours》为示例。\n\n先按产地和风味比较散茶，再配置月度订阅。让商品预览、价格摘要和配送日期始终来自当前这组选择。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/teashop/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/teashop/img/cover.webp?v=5d4a3056",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/teashop/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/teashop/img/view-1.webp?v=62412bd3"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/teashop/"
+  },
+  {
+    "id": "oil-ui-gallery-watch",
+    "name": "刻度 DIAL",
+    "en": "刻度 DIAL",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "智能手表表盘商店",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "表盘外圈沿着所选配色逐格点亮，把挑选、定制和同步连成一个动作。",
+    "prompt": "为【项目名称】制作一版智能手表表盘商店，以《刻度 DIAL》为示例。\n\n陈列几种可辨认的表盘，预览中的颜色和刻度立即反映选择。同步完成时把进度圈收回原表盘，保留最终搭配。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/watch/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/watch/img/cover.webp?v=d9862b8b",
+    "views": [
+      {
+        "title": "表盘商店",
+        "url": "https://oil-ui-gallery.vercel.app/works/watch/live/index.html?screen=store",
+        "thumbnailUrl": "https://ui.oiloil.org/works/watch/img/view-1.webp?v=eb4663be"
+      },
+      {
+        "title": "定制",
+        "url": "https://oil-ui-gallery.vercel.app/works/watch/live/index.html?screen=custom",
+        "thumbnailUrl": "https://ui.oiloil.org/works/watch/img/view-2.webp?v=3981f1e0"
+      },
+      {
+        "title": "同步完成",
+        "url": "https://oil-ui-gallery.vercel.app/works/watch/live/index.html?screen=sync&state=done",
+        "thumbnailUrl": "https://ui.oiloil.org/works/watch/img/view-3.webp?v=e971440b"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/watch/"
+  },
+  {
+    "id": "oil-ui-gallery-circuit",
+    "name": "电路实验室",
+    "en": "Circuit",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "物理教学实验室",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "石墨实验台上，灯丝亮度、表针和读数共同说明回路状态。",
+    "prompt": "为【项目名称】制作一版物理教学实验室，以《电路实验室》为示例。\n\n绘制低压教学电路示意，让学生切换串联、并联与断开状态。每种状态都用图形和文字显示灯泡与仪表对应变化。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/circuit/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/circuit/img/cover.webp?v=150dd187",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/circuit/live/index.html?state=parallel",
+        "thumbnailUrl": "https://ui.oiloil.org/works/circuit/img/view-1.webp?v=7523a5fd"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/circuit/"
+  },
+  {
+    "id": "oil-ui-gallery-brew",
+    "name": "杯沿尺",
+    "en": "Brew",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "交互模块",
+    "browseScene": "原型与交互",
+    "scene": "咖啡机萃取组件",
+    "engine": "Official",
+    "tech": "交互模块 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "杯底浅弧与杯内刻度直接充当浓度、出液量两个控制器。",
+    "prompt": "为【项目名称】制作一版咖啡机萃取组件，以《杯沿尺》为示例。\n\n给玻璃杯画两条独立拖动方向，并提供按钮等价操作。萃取时把液面升到设定刻度，错误或完成时给出能重新开始的状态。\n\n从 390 × 844 视口开始。在窄容器中保留核心操作，操作结果用文字和视觉状态同时表达。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/brew/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/brew/img/cover.webp?v=47455628",
+    "views": [
+      {
+        "title": "准备",
+        "url": "https://oil-ui-gallery.vercel.app/works/brew/live/index.html?state=ready&embed=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/brew/img/view-1.webp?v=91bfbe47"
+      },
+      {
+        "title": "萃取中",
+        "url": "https://oil-ui-gallery.vercel.app/works/brew/live/index.html?state=brewing&embed=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/brew/img/view-2.webp?v=a8ae6702"
+      },
+      {
+        "title": "完成",
+        "url": "https://oil-ui-gallery.vercel.app/works/brew/live/index.html?state=done&embed=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/brew/img/view-3.webp?v=7eca061c"
+      },
+      {
+        "title": "故障",
+        "url": "https://oil-ui-gallery.vercel.app/works/brew/live/index.html?state=error&embed=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/brew/img/view-4.webp?v=a6b38ee8"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/brew/"
+  },
+  {
+    "id": "oil-ui-gallery-device",
+    "name": "Ohm 1",
+    "en": "Ohm 1",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "硬件产品官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "十六键和四个旋钮在页面上就是可操作的合成器。",
+    "prompt": "为【项目名称】制作一版硬件产品官网，以《Ohm 1》为示例。\n\n围绕一台银色掌上设备布局按键与规格，旋转滤波旋钮同步波形，主动开声后可敲键试听；手机上仍能点中每个控件。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/device/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/device/img/cover.webp?v=c034ed33",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/device/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/device/img/view-1.webp?v=c70e1a80"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/device/"
+  },
+  {
+    "id": "oil-ui-gallery-trail",
+    "name": "山径",
+    "en": "Trail",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "户外徒步 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "等高线、橙色路线与海拔剖面对应同一个山径位置。",
+    "prompt": "为【项目名称】制作一版户外徒步 App，以《山径》为示例。\n\n让读者拖动高程剖面来查看地图点和剩余爬升。分别设计出发前、途中与走完后的读数，重要信息不用依赖地图颜色。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/trail/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/trail/img/cover.webp?v=1d16751c",
+    "views": [
+      {
+        "title": "路线详情",
+        "url": "https://oil-ui-gallery.vercel.app/works/trail/live/index.html?screen=detail&gallery=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/trail/img/view-1.webp?v=047932d9"
+      },
+      {
+        "title": "途中导航",
+        "url": "https://oil-ui-gallery.vercel.app/works/trail/live/index.html?screen=navigate&gallery=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/trail/img/view-2.webp?v=aa149e76"
+      },
+      {
+        "title": "完走记录",
+        "url": "https://oil-ui-gallery.vercel.app/works/trail/live/index.html?screen=record&gallery=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/trail/img/view-3.webp?v=e2f9bf00"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/trail/"
+  },
+  {
+    "id": "oil-ui-gallery-studio",
+    "name": "入场 ROOMIN",
+    "en": "入场 ROOMIN",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "录音棚预约网站",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "选择相邻录音时段时，时间块连成一条橙色录音带。",
+    "prompt": "为【项目名称】制作一版录音棚预约网站，以《入场 ROOMIN》为示例。\n\n先按设备与房间查看录音棚，再在同一日历选连续时段。联动时长、费用和预约摘要，提供取消单个时段的反馈。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/studio/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/studio/img/cover.webp?v=2c768557",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/studio/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/studio/img/view-1.webp?v=d09168ac"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/studio/"
+  },
+  {
+    "id": "oil-ui-gallery-stay",
+    "name": "栖 · 晚汀湖景木屋",
+    "en": "Stay",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "民宿详情与预订",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "日期带下逐晚列价，傍晚木屋的蓝调影像与预订信息各有位置。",
+    "prompt": "为【项目名称】制作一版民宿详情与预订，以《栖 · 晚汀湖景木屋》为示例。\n\n用瓷白与深靛蓝排出房型图及关键信息。选择有效的入住、退房范围后逐夜列出费用，再合成优惠与总价。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/stay/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/stay/img/cover.webp?v=c2a3874a",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/stay/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/stay/img/view-1.webp?v=63768f69"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/stay/"
+  },
+  {
+    "id": "oil-ui-gallery-claw",
+    "name": "夹到啦",
+    "en": "Claw",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "抓娃娃小游戏",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "竖屏街机里可以看清爪子的定位、抬升和滑落，奖品进入同一座收藏柜。",
+    "prompt": "为【项目名称】制作一版抓娃娃小游戏，以《夹到啦》为示例。\n\n让摇杆或方向键移动爪头，启动后锁定位置，显示抓起、滑落或落入出口的完整路线。成功后更新收藏，未中则回到可操作状态。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/claw/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/claw/img/cover.webp?v=bc710260",
+    "views": [
+      {
+        "title": "瞄准",
+        "url": "https://oil-ui-gallery.vercel.app/works/claw/live/index.html?state=aim",
+        "thumbnailUrl": "https://ui.oiloil.org/works/claw/img/view-1.webp?v=ff21a392"
+      },
+      {
+        "title": "提爪",
+        "url": "https://oil-ui-gallery.vercel.app/works/claw/live/index.html?state=lifting",
+        "thumbnailUrl": "https://ui.oiloil.org/works/claw/img/view-2.webp?v=227452bd"
+      },
+      {
+        "title": "收藏柜",
+        "url": "https://oil-ui-gallery.vercel.app/works/claw/live/index.html?state=collection",
+        "thumbnailUrl": "https://ui.oiloil.org/works/claw/img/view-3.webp?v=059d4f36"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/claw/"
+  },
+  {
+    "id": "oil-ui-gallery-orvo-seat",
+    "name": "Orvo · 并肩创作",
+    "en": "Orvo · 并肩创作",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "AI 建站工具官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "黄绿首屏的两把蓝椅子直接表达创作者与专家并肩工作。",
+    "prompt": "为【项目名称】制作一版AI 建站工具官网，以《Orvo · 并肩创作》为示例。\n\n让双椅占据主画面，在其旁放简短项目输入。把生成预览与专家辅导分工串成一次实际浏览过程，再给出订阅选项。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/orvo-seat/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/orvo-seat/img/cover.webp?v=28382447",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/orvo-seat/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/orvo-seat/img/view-1.webp?v=07efdae0"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/orvo-seat/"
+  },
+  {
+    "id": "oil-ui-gallery-checkout",
+    "name": "Pinch 结账",
+    "en": "Pinch 结账",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "交互模块",
+    "browseScene": "原型与交互",
+    "scene": "电商结账模块",
+    "engine": "Official",
+    "tech": "交互模块 · 1440 × 900 · Claude Sonnet 5.5",
+    "reason": "输入地址时包装台的面单同步更新，支付完成后纸箱封口、盖章。",
+    "prompt": "为【项目名称】制作一版电商结账模块，以《Pinch 结账》为示例。\n\n做一页虚构结账单，侧边保留包装台。从地址校验、模拟付款到封箱逐步推进；订单摘要能回看已填的收货信息。\n\n从 1440 × 900 视口开始。在窄容器中保留核心操作，操作结果用文字和视觉状态同时表达。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/checkout/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/checkout/img/cover.webp?v=f9be0f6d",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/checkout/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/checkout/img/view-1.webp?v=7fb78792"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/checkout/"
+  },
+  {
+    "id": "oil-ui-gallery-volders-hearth",
+    "name": "Atelier Volders · 河岸原木",
+    "en": "Atelier Volders · 河岸原木",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "手作家具工坊官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "河岸木工坊用橡木、风干与制作批次说明一张凳子如何抵达买家。",
+    "prompt": "为【项目名称】制作一版手作家具工坊官网，以《Atelier Volders · 河岸原木》为示例。\n\n把三年风干、六周制作和月度限量排成时间序列。允许在凳高与饰面间切换，最终以询价摘要呈现当前选择。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/volders-hearth/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/volders-hearth/img/cover.webp?v=bb51e65b",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/volders-hearth/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/volders-hearth/img/view-1.webp?v=07523e86"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/volders-hearth/"
+  },
+  {
+    "id": "oil-ui-gallery-calendar",
+    "name": "Cadence",
+    "en": "Cadence",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "日历 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "拖动一场会议后，散落的空隙会并成一段可用的专注时间。",
+    "prompt": "为【项目名称】制作一版日历 App，以《Cadence》为示例。\n\n给会议、截止日期与专注块使用可辨认的形状或颜色。支持改期并撤销，让今天的时间轴和周视图反映同一结果。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/calendar/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/calendar/img/cover.webp?v=0ada0075",
+    "views": [
+      {
+        "title": "今日",
+        "url": "https://oil-ui-gallery.vercel.app/works/calendar/live/index.html?view=today",
+        "thumbnailUrl": "https://ui.oiloil.org/works/calendar/img/view-1.webp?v=4a957268"
+      },
+      {
+        "title": "本周",
+        "url": "https://oil-ui-gallery.vercel.app/works/calendar/live/index.html?view=week",
+        "thumbnailUrl": "https://ui.oiloil.org/works/calendar/img/view-2.webp?v=e83968ef"
+      },
+      {
+        "title": "新建日程",
+        "url": "https://oil-ui-gallery.vercel.app/works/calendar/live/index.html?view=new",
+        "thumbnailUrl": "https://ui.oiloil.org/works/calendar/img/view-3.webp?v=573155d5"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/calendar/"
+  },
+  {
+    "id": "oil-ui-gallery-scent",
+    "name": "迹闻 TRACE",
+    "en": "迹闻 TRACE",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "香水品牌电商",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "闻香时间轴改变试香纸的墨迹，也让当前香调换成对应读数。",
+    "prompt": "为【项目名称】制作一版香水品牌电商，以《迹闻 TRACE》为示例。\n\n用淡灰玻璃瓶、银盖和深绿细线搭出样品台。拖过前、中、后调时让试香纸和文字同步变化，随时能返回某一阶段。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/scent/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/scent/img/cover.webp?v=a9bedaa3",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/scent/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/scent/img/view-1.webp?v=b088ed4e"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/scent/"
+  },
+  {
+    "id": "oil-ui-gallery-lims",
+    "name": "格存",
+    "en": "Lims",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "系统与流程",
+    "scene": "实验室样本管理系统",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "冻存盒逐级点亮行列与孔位，把样本编号对应到肉眼可见的位置。",
+    "prompt": "为【项目名称】制作一版实验室样本管理系统，以《格存》为示例。\n\n制作只用虚构标识的样本台账。查询一条记录时联动储位示意、流程状态与审计时间线；窄屏仍能读出完整位置。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/lims/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/lims/img/cover.webp?v=b22fe489",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/lims/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/lims/img/view-1.webp?v=1848ff8d"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/lims/"
+  },
+  {
+    "id": "oil-ui-gallery-mercier-pour",
+    "name": "Fonderie Mercier · 每月一炉",
+    "en": "Fonderie Mercier · 每月一炉",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "家族青铜铸钟坊官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "十八枚吊牌记录一炉青铜钟的名额，音高与包浆都写入工单。",
+    "prompt": "为【项目名称】制作一版家族青铜铸钟坊官网，以《Fonderie Mercier · 每月一炉》为示例。\n\n把每月批次画成十八个可选编号，选择钟型可试听对应音高。提交前在双联工单中对照规格、表面处理与保留编号。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/mercier-pour/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/mercier-pour/img/cover.webp?v=34695e2a",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/mercier-pour/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/mercier-pour/img/view-1.webp?v=0cac980c"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/mercier-pour/"
+  },
+  {
+    "id": "oil-ui-gallery-reader",
+    "name": "页边",
+    "en": "Reader",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "电子阅读器（平板）",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 1024 × 1366 · Claude Opus 5.5",
+    "reason": "笔记沿加宽页边落下，书中位置和阅读进度上都留下蓝墨记号。",
+    "prompt": "为【项目名称】制作一版电子阅读器（平板），以《页边》为示例。\n\n用宋体和非对称页边排长文。选择句子后写一条注释，目录、进度和页边索引可回到同一个原句。\n\n从 1024 × 1366 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/reader/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/reader/img/cover.webp?v=bba1034f",
+    "views": [
+      {
+        "title": "阅读",
+        "url": "https://oil-ui-gallery.vercel.app/works/reader/live/index.html?state=reading",
+        "thumbnailUrl": "https://ui.oiloil.org/works/reader/img/view-1.webp?v=e0a731a0"
+      },
+      {
+        "title": "页边批注",
+        "url": "https://oil-ui-gallery.vercel.app/works/reader/live/index.html?state=annotate",
+        "thumbnailUrl": "https://ui.oiloil.org/works/reader/img/view-2.webp?v=b5a919d2"
+      },
+      {
+        "title": "目录",
+        "url": "https://oil-ui-gallery.vercel.app/works/reader/live/index.html?state=toc",
+        "thumbnailUrl": "https://ui.oiloil.org/works/reader/img/view-3.webp?v=9e26cf19"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/reader/"
+  },
+  {
+    "id": "oil-ui-gallery-sneaker",
+    "name": "步 · Stride 3",
+    "en": "步 · Stride 3",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "跑鞋商品详情页",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "鞋面在同一机位换色，底材和纹理固定，便于辨认真正的配色差别。",
+    "prompt": "为【项目名称】制作一版跑鞋商品详情页，以《步 · Stride 3》为示例。\n\n以冷灰商品台展示跑鞋侧面，配色切换保留鞋型、阴影与视角。选择尺码后生成清楚的加入购物车状态。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/sneaker/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/sneaker/img/cover.webp?v=2f7f54f7",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/sneaker/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/sneaker/img/view-1.webp?v=f82c7f99"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/sneaker/"
+  },
+  {
+    "id": "oil-ui-gallery-robot",
+    "name": "小岛编程",
+    "en": "Robot",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "少儿编程闯关",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 1366 × 1024 · GPT 6.1 Sol",
+    "reason": "积木指令与海岛上的每一步同步亮起，撞石和通关反馈都留在原场景。",
+    "prompt": "为【项目名称】制作一版少儿编程闯关，以《小岛编程》为示例。\n\n提供前进、转向和重复指令，让孩子排好后运行。每一步亮起对应积木；在碰撞处暂停解释并允许只改出错步骤。\n\n从 1366 × 1024 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/robot/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/robot/img/cover.webp?v=55e17458",
+    "views": [
+      {
+        "title": "运行中",
+        "url": "https://oil-ui-gallery.vercel.app/works/robot/live/index.html?state=running",
+        "thumbnailUrl": "https://ui.oiloil.org/works/robot/img/view-1.webp?v=83bbd752"
+      },
+      {
+        "title": "排指令",
+        "url": "https://oil-ui-gallery.vercel.app/works/robot/live/index.html?state=start",
+        "thumbnailUrl": "https://ui.oiloil.org/works/robot/img/view-2.webp?v=acdc45c4"
+      },
+      {
+        "title": "成功",
+        "url": "https://oil-ui-gallery.vercel.app/works/robot/live/index.html?state=success",
+        "thumbnailUrl": "https://ui.oiloil.org/works/robot/img/view-3.webp?v=cdca6364"
+      },
+      {
+        "title": "失败",
+        "url": "https://oil-ui-gallery.vercel.app/works/robot/live/index.html?state=failed",
+        "thumbnailUrl": "https://ui.oiloil.org/works/robot/img/view-4.webp?v=37664a4f"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/robot/"
+  },
+  {
+    "id": "oil-ui-gallery-blindbook-neon",
+    "name": "封面盲借 · Gemini 4 Neon",
+    "en": "封面盲借 · Gemini 4 Neon",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "社区图书馆服务发布页",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · Gemini 4 Neon",
+    "reason": "一本居中的包书和四步滚动故事，引导读者到深绿选词工作台。",
+    "prompt": "为【项目名称】制作一版社区图书馆服务发布页，以《封面盲借 · Gemini 4 Neon》为示例。\n\n先用滚动说明选词、包封、预约和拆封。选满三词后显示馆员线索及取书码，在本机保存预约方便返回查阅。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/blindbook-neon/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/blindbook-neon/img/cover.webp?v=bd25ce35",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/blindbook-neon/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/blindbook-neon/img/view-1.webp?v=21f6bc1f"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/blindbook-neon/"
+  },
+  {
+    "id": "oil-ui-gallery-camera",
+    "name": "隅 · 胶片相机",
+    "en": "Camera",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "胶片模拟相机 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "快门触发后，照片在取景器一角显影，胶片选择直接作用于眼前街景。",
+    "prompt": "为【项目名称】制作一版胶片模拟相机 App，以《隅 · 胶片相机》为示例。\n\n同一幅街景上切换胶片和曝光，按快门时保存当前参数的画面。相册缩略图渐显，允许重新打开已拍照片。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/camera/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/camera/img/cover.webp?v=083f56ca",
+    "views": [
+      {
+        "title": "取景",
+        "url": "https://oil-ui-gallery.vercel.app/works/camera/live/index.html?gallery=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/camera/img/view-1.webp?v=1ea7c12a"
+      },
+      {
+        "title": "选胶片",
+        "url": "https://oil-ui-gallery.vercel.app/works/camera/live/index.html?gallery=1&state=films&film=coast",
+        "thumbnailUrl": "https://ui.oiloil.org/works/camera/img/view-2.webp?v=5191b841"
+      },
+      {
+        "title": "显影入册",
+        "url": "https://oil-ui-gallery.vercel.app/works/camera/live/index.html?gallery=1&state=captured",
+        "thumbnailUrl": "https://ui.oiloil.org/works/camera/img/view-3.webp?v=6c4bc38f"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/camera/"
+  },
+  {
+    "id": "oil-ui-gallery-relay",
+    "name": "择路",
+    "en": "Relay",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "AI API 平台官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "整屏钴蓝道岔把模拟请求故障与重新选路演成可见的线路变化。",
+    "prompt": "为【项目名称】制作一版AI API 平台官网，以《择路》为示例。\n\n画出主路和备用路，用同一请求标记表现暂停、倒回与绕行。到站时更新延迟及费用；模型列表可按厂商和价格筛选。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/relay/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/relay/img/cover.webp?v=a2a755b0",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/relay/live/index.html?state=recovered&still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/relay/img/view-1.webp?v=195084db"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/relay/"
+  },
+  {
+    "id": "oil-ui-gallery-components",
+    "name": "Kiln",
+    "en": "Kiln",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "组件库官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "一个可拖动的样品按钮同时充当整面组件墙的圆角、密度控制器。",
+    "prompt": "为【项目名称】制作一版组件库官网，以《Kiln》为示例。\n\n以白色工作台摆放常用控件，明确标注拖动两轴控制什么。用统一变量更新各控件圆角与间距，并保留键盘替代控制。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/components/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/components/img/cover.webp?v=ca555f6f",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/components/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/components/img/view-1.webp?v=49ccad44"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/components/"
+  },
+  {
+    "id": "oil-ui-gallery-ledger",
+    "name": "Penny",
+    "en": "Penny",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "数据决策",
+    "scene": "记账 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6 Luna",
+    "reason": "把预算消耗与本月已经过的时间放到同一把尺上，花钱速度一眼可见。",
+    "prompt": "为【项目名称】制作一版记账 App，以《Penny》为示例。\n\n用深绿账面承载余额，青柠刻线对准时间和预算。修改某笔消费分类后重算类别预算，月度回顾展示变化后的结果。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/ledger/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/ledger/img/cover.webp?v=83fde9bf",
+    "views": [
+      {
+        "title": "本月概览",
+        "url": "https://oil-ui-gallery.vercel.app/works/ledger/live/index.html?screen=overview",
+        "thumbnailUrl": "https://ui.oiloil.org/works/ledger/img/view-1.webp?v=6086e1e2"
+      },
+      {
+        "title": "改消费分类",
+        "url": "https://oil-ui-gallery.vercel.app/works/ledger/live/index.html?screen=detail&edit=1&category=home",
+        "thumbnailUrl": "https://ui.oiloil.org/works/ledger/img/view-2.webp?v=a738bb46"
+      },
+      {
+        "title": "月度回顾",
+        "url": "https://oil-ui-gallery.vercel.app/works/ledger/live/index.html?screen=review",
+        "thumbnailUrl": "https://ui.oiloil.org/works/ledger/img/view-3.webp?v=045ac8cd"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/ledger/"
+  },
+  {
+    "id": "oil-ui-gallery-roast",
+    "name": "北纬 Roasters",
+    "en": "北纬 Roasters",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "精品咖啡订阅品牌官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6 Astra",
+    "reason": "咖啡偏好一改，豆袋色签、风味和烘焙资料立即一起更换。",
+    "prompt": "为【项目名称】制作一版精品咖啡订阅品牌官网，以《北纬 Roasters》为示例。\n\n用苔绿、纸白和小面积柠檬黄展示当季咖啡。选择偏好后返回匹配豆袋与订阅节奏，保持产地和烘焙度一致。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/roast/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/roast/img/cover.webp?v=0f35f868",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/roast/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/roast/img/view-1.webp?v=1861bcde"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/roast/"
+  },
+  {
+    "id": "oil-ui-gallery-weather",
+    "name": "天色",
+    "en": "Weather",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "交互模块",
+    "browseScene": "原型与交互",
+    "scene": "天气小组件",
+    "engine": "Official",
+    "tech": "交互模块 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "三种大小的天气组件各自裁取重要信息，温度在天气变化时保持原位。",
+    "prompt": "为【项目名称】制作一版天气小组件，以《天色》为示例。\n\n分别设计小、中、大三个尺寸，逐步加入小时与次日预报。切换晴雨或暮色时改变天空层次，数字始终清楚可读。\n\n从 1440 × 900 视口开始。在窄容器中保留核心操作，操作结果用文字和视觉状态同时表达。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/weather/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/weather/img/cover.webp?v=2eb452ad",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/weather/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/weather/img/view-1.webp?v=a3edbfa4"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/weather/"
+  },
+  {
+    "id": "oil-ui-gallery-orvo-coast",
+    "name": "Orvo · 海岸工坊",
+    "en": "Orvo · 海岸工坊",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "AI 建站工具落地页",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "暖白、墨绿和珊瑚色把海岸旅行样站与专家便笺组织在一起。",
+    "prompt": "为【项目名称】制作一版AI 建站工具落地页，以《Orvo · 海岸工坊》为示例。\n\n把首屏输入接到一份海岸主题的虚构网站；专家便笺标在要改的画面旁。之后展示模板与账期选择，让访客比较实际产出。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/orvo-coast/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/orvo-coast/img/cover.webp?v=40e54cd5",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/orvo-coast/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/orvo-coast/img/view-1.webp?v=7cf14a7e"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/orvo-coast/"
+  },
+  {
+    "id": "oil-ui-gallery-wrapped-vinyl",
+    "name": "Tempo · 点阵年鉴",
+    "en": "Tempo · 点阵年鉴",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "音乐 App 年度回顾",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · DeepSeek 4.1 Flash",
+    "reason": "数千个点汇成声波，让年度听歌时长在点阵里有了可以计数的单位。",
+    "prompt": "为【项目名称】制作一版音乐 App 年度回顾，以《Tempo · 点阵年鉴》为示例。\n\n使用一组虚构年度数据，说明每个点代表多少分钟。三页依次讲时长、歌手和音乐性格，翻页后保留同一份数据。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/wrapped-vinyl/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/wrapped-vinyl/img/cover.webp?v=0e03f7db",
+    "views": [
+      {
+        "title": "听歌时长",
+        "url": "https://oil-ui-gallery.vercel.app/works/wrapped-vinyl/live/index.html?page=1&still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/wrapped-vinyl/img/view-1.webp?v=0e37a84e"
+      },
+      {
+        "title": "最爱歌手",
+        "url": "https://oil-ui-gallery.vercel.app/works/wrapped-vinyl/live/index.html?page=2&still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/wrapped-vinyl/img/view-2.webp?v=fb1f081c"
+      },
+      {
+        "title": "音乐性格",
+        "url": "https://oil-ui-gallery.vercel.app/works/wrapped-vinyl/live/index.html?page=3&still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/wrapped-vinyl/img/view-3.webp?v=e3272b97"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/wrapped-vinyl/"
+  },
+  {
+    "id": "oil-ui-gallery-volders-wedge",
+    "name": "Atelier Volders · 楔木工坊",
+    "en": "Atelier Volders · 楔木工坊",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "手作家具工坊官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · DeepSeek 4.1 Flash",
+    "reason": "深泥炭色台面上，凳底烙印和楔榫把配置与批次连接起来。",
+    "prompt": "为【项目名称】制作一版手作家具工坊官网，以《Atelier Volders · 楔木工坊》为示例。\n\n在三脚凳的底视图里标出楔榫和批号，提供凳高与饰面两组选择。点选批次格后让烙印、预留单和最终组合相符。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/volders-wedge/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/volders-wedge/img/cover.webp?v=aebac03a",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/volders-wedge/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/volders-wedge/img/view-1.webp?v=8f6823cd"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/volders-wedge/"
+  },
+  {
+    "id": "oil-ui-gallery-editor",
+    "name": "Cut",
+    "en": "Cut",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "原型与交互",
+    "scene": "视频剪辑工具",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "切点左右的两个镜头可同时展开检查，预览帧和时间轴跟随拖动。",
+    "prompt": "为【项目名称】制作一版视频剪辑工具，以《Cut》为示例。\n\n搭出素材、主预览和多轨时间线，拖动切点时并排显示前后画面。时间码、对应字幕片段和游标位置一起变化。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/editor/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/editor/img/cover.webp?v=9e1cb472",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/editor/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/editor/img/view-1.webp?v=4f97460a"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/editor/"
+  },
+  {
+    "id": "oil-ui-gallery-maker",
+    "name": "林屿的手作间",
+    "en": "Maker",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "独立开发者个人主页",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "纸白便笺和淡粉灰首页围着独立开发者的产品、近况与可用的计时器。",
+    "prompt": "为【项目名称】制作一版独立开发者个人主页，以《林屿的手作间》为示例。\n\n首页先给出正在制作的作品与最近文章，让访客直接启动短暂专注。计时运行时只改变计时器本身的墨色与刻度。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/maker/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/maker/img/cover.webp?v=414e206a",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/maker/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/maker/img/view-1.webp?v=acd01538"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/maker/"
+  },
+  {
+    "id": "oil-ui-gallery-pulse",
+    "name": "Pulse",
+    "en": "Pulse",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "数据决策",
+    "scene": "运动健康 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "一百分拆成一百条刻度，恢复读数与一周训练负荷可放在一起比较。",
+    "prompt": "为【项目名称】制作一版运动健康 App，以《Pulse》为示例。\n\n用深色画布和单一亮色分别安排今日恢复、单次跑步与七日负荷。选中一段跑步后联动地图、配速和心率区间。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/pulse/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/pulse/img/cover.webp?v=47f69ed1",
+    "views": [
+      {
+        "title": "今日恢复",
+        "url": "https://oil-ui-gallery.vercel.app/works/pulse/live/index.html?screen=today",
+        "thumbnailUrl": "https://ui.oiloil.org/works/pulse/img/view-1.webp?v=9de6c416"
+      },
+      {
+        "title": "本次跑步",
+        "url": "https://oil-ui-gallery.vercel.app/works/pulse/live/index.html?screen=run",
+        "thumbnailUrl": "https://ui.oiloil.org/works/pulse/img/view-2.webp?v=b1bf4849"
+      },
+      {
+        "title": "七日负荷",
+        "url": "https://oil-ui-gallery.vercel.app/works/pulse/live/index.html?screen=week",
+        "thumbnailUrl": "https://ui.oiloil.org/works/pulse/img/view-3.webp?v=ede9bf6e"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/pulse/"
+  },
+  {
+    "id": "oil-ui-gallery-mercier-bell",
+    "name": "Fonderie Mercier · 钟室回响",
+    "en": "Fonderie Mercier · 钟室回响",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "家族青铜铸钟坊官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · DeepSeek 4.1 Flash",
+    "reason": "青铜钟被敲响时轮廓旁出现衰减环，所选批号化成一枚钢印。",
+    "prompt": "为【项目名称】制作一版家族青铜铸钟坊官网，以《Fonderie Mercier · 钟室回响》为示例。\n\n把可试听音高放到钟体附近，三种尺寸与包浆组合可比较。打开批次记录时给对应编号盖印，再填写虚构的预留单。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/mercier-bell/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/mercier-bell/img/cover.webp?v=5b68c5b5",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/mercier-bell/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/mercier-bell/img/view-1.webp?v=76a995e2"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/mercier-bell/"
+  },
+  {
+    "id": "oil-ui-gallery-cards",
+    "name": "绎卡",
+    "en": "Cards",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "原型与交互",
+    "scene": "卡片笔记",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "一根朱红连线从一张卡走向另一张，双端引用计数同时改变。",
+    "prompt": "为【项目名称】制作一版卡片笔记，以《绎卡》为示例。\n\n在白色索引纸写上数条独立笔记，选两条建立关系。点击任一端都能回到另一端，删除链接时两张卡一并更新。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/cards/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/cards/img/cover.webp?v=50175fa5",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/cards/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/cards/img/view-1.webp?v=d55e75ef"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/cards/"
+  },
+  {
+    "id": "oil-ui-gallery-folio",
+    "name": "林小满",
+    "en": "Folio",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "插画师作品集",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "不同宽度的色纸版画摆成作品架，翻页时画面从绘本中缝接上。",
+    "prompt": "为【项目名称】制作一版插画师作品集，以《林小满》为示例。\n\n以连载绘本和独立插画为两条浏览路径，翻页时让故事句、页码与角色延续。窄屏收成单页，保留前后页入口。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/folio/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/folio/img/cover.webp?v=ee9ca5e3",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/folio/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/folio/img/view-1.webp?v=dbdc5d2d"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/folio/"
+  },
+  {
+    "id": "oil-ui-gallery-recipe",
+    "name": "灶",
+    "en": "Recipe",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "厨房做菜平板 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 1024 × 1366 · GPT 6.1 Sol",
+    "reason": "备菜清单用浅色，真正站到灶前时转深色大字和大刻度计时。",
+    "prompt": "为【项目名称】制作一版厨房做菜平板 App，以《灶》为示例。\n\n按人数换算食材，开始做菜后一次只展示一步与剩余时间。完成后保存口味笔记，返回菜谱仍能核对所选人数。\n\n从 1024 × 1366 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/recipe/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/recipe/img/cover.webp?v=c6cac6a2",
+    "views": [
+      {
+        "title": "菜谱备料",
+        "url": "https://oil-ui-gallery.vercel.app/works/recipe/live/index.html?screen=recipe&still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/recipe/img/view-1.webp?v=e523c05e"
+      },
+      {
+        "title": "灶边步骤",
+        "url": "https://oil-ui-gallery.vercel.app/works/recipe/live/index.html?screen=cook&still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/recipe/img/view-2.webp?v=456d8b38"
+      },
+      {
+        "title": "成品记录",
+        "url": "https://oil-ui-gallery.vercel.app/works/recipe/live/index.html?screen=done&still=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/recipe/img/view-3.webp?v=ad91ec3f"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/recipe/"
+  },
+  {
+    "id": "oil-ui-gallery-contract",
+    "name": "墨契",
+    "en": "Contract",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "AI 合同审阅官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "点一次修订便能在原文原处看见删除与替换，摘要随之更新。",
+    "prompt": "为【项目名称】制作一版AI 合同审阅官网，以《墨契》为示例。\n\n将虚构合同段落、审阅理由和建议措辞并列。应用或撤回后，就地标示变动，并同步待办计数与完成摘要。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/contract/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/contract/img/cover.webp?v=0bea03a9",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/contract/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/contract/img/view-1.webp?v=9b74e8f8"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/contract/"
+  },
+  {
+    "id": "oil-ui-gallery-sonar-desk",
+    "name": "声场 · 暗室",
+    "en": "Sonar Desk",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "原型与交互",
+    "scene": "团队即时通讯",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · DeepSeek 4.1 Flash",
+    "reason": "深色通讯工作台用声呐环确认发送，右侧切入话题时主对话仍在原处。",
+    "prompt": "为【项目名称】制作一版团队即时通讯，以《声场 · 暗室》为示例。\n\n让青柠信号只表示正在发生的输入或回执。右侧可在成员状态和选中话题间切换，保留主消息的滚动位置。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/sonar-desk/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/sonar-desk/img/cover.webp?v=8097096b",
+    "views": [
+      {
+        "title": "主频道",
+        "url": "https://oil-ui-gallery.vercel.app/works/sonar-desk/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/sonar-desk/img/view-1.webp?v=ce027d5f"
+      },
+      {
+        "title": "话题",
+        "url": "https://oil-ui-gallery.vercel.app/works/sonar-desk/live/index.html?state=thread",
+        "thumbnailUrl": "https://ui.oiloil.org/works/sonar-desk/img/view-2.webp?v=8c85efb8"
+      },
+      {
+        "title": "撰写消息",
+        "url": "https://oil-ui-gallery.vercel.app/works/sonar-desk/live/index.html?state=compose",
+        "thumbnailUrl": "https://ui.oiloil.org/works/sonar-desk/img/view-3.webp?v=669b9717"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/sonar-desk/"
+  },
+  {
+    "id": "oil-ui-gallery-silver",
+    "name": "MORROW · 弧面",
+    "en": "MORROW · 弧面",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "独立银饰品牌网站",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "用户输入的字跟着银戒弧面排列，锤纹和浅色背景让金属成为焦点。",
+    "prompt": "为【项目名称】制作一版独立银饰品牌网站，以《MORROW · 弧面》为示例。\n\n固定戒指视角与材质，允许选尺寸、输入少量刻字。文字随内壁弧度即时排版，并对超出可刻范围给出说明。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/silver/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/silver/img/cover.webp?v=f0d8a3f9",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/silver/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/silver/img/view-1.webp?v=414e3961"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/silver/"
+  },
+  {
+    "id": "oil-ui-gallery-lingo",
+    "name": "Pip",
+    "en": "Pip",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "语言学习 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "黄鸟、粗描边词块与连击闪电，让拼对句子的反馈有统一节拍。",
+    "prompt": "为【项目名称】制作一版语言学习 App，以《Pip》为示例。\n\n先给出每天的学习路径，再做一题可重试的拼句练习。答对时词块归位并累计连击，关掉声音也能看清结果。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/lingo/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/lingo/img/cover.webp?v=73074efe",
+    "views": [
+      {
+        "title": "学习路径",
+        "url": "https://oil-ui-gallery.vercel.app/works/lingo/live/index.html?screen=path&wall=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/lingo/img/view-1.webp?v=251da328"
+      },
+      {
+        "title": "答题反馈",
+        "url": "https://oil-ui-gallery.vercel.app/works/lingo/live/index.html?screen=quiz&state=correct&sound=on&wall=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/lingo/img/view-2.webp?v=04de9aed"
+      },
+      {
+        "title": "课程结算",
+        "url": "https://oil-ui-gallery.vercel.app/works/lingo/live/index.html?screen=complete&wall=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/lingo/img/view-3.webp?v=b9219331"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/lingo/"
+  },
+  {
+    "id": "oil-ui-gallery-orvo-launch",
+    "name": "Orvo · 发布接力",
+    "en": "Orvo · 发布接力",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "AI 建站工具落地页",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "首屏里的陶器样站在滚动中放大转正，之后才出现专家的上线判断。",
+    "prompt": "为【项目名称】制作一版AI 建站工具落地页，以《Orvo · 发布接力》为示例。\n\n让输入、样站和一条具体建议同屏出现。沿滚动将同一件样站移至主视图，下方根据这件作品列出上线取舍与订阅档位。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/orvo-launch/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/orvo-launch/img/cover.webp?v=552107f3",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/orvo-launch/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/orvo-launch/img/view-1.webp?v=f0159919"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/orvo-launch/"
+  },
+  {
+    "id": "oil-ui-gallery-oil-find",
+    "name": "Oil Find",
+    "en": "Oil Find",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "macOS 文件搜索工具官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "清淡的系统界面把下载按钮让在前面，访客还可以试着搜索文件名。",
+    "prompt": "为【项目名称】制作一版macOS 文件搜索工具官网，以《Oil Find》为示例。\n\n在产品图中放一个仅含虚构文件的搜索框，逐字输入显示匹配数。按拼音或通配模式切换，并保留清晰的主下载入口。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/oil-find/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/oil-find/img/cover.webp?v=ea635c17",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/oil-find/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/oil-find/img/view-1.webp?v=51dbf011"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/oil-find/"
+  },
+  {
+    "id": "oil-ui-gallery-ride",
+    "name": "来接",
+    "en": "Ride",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "打车 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · Claude Sonnet 5.5",
+    "reason": "等车距离成为可数的路口刻度，车到时界面翻成钴蓝并突出车牌。",
+    "prompt": "为【项目名称】制作一版打车 App，以《来接》为示例。\n\n用代码画一条道路，将车辆移动到上车点。分别准备等待、已到和行程中状态，位置、时间与司机信息随状态更新。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/ride/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/ride/img/cover.webp?v=35f1ded8",
+    "views": [
+      {
+        "title": "等车",
+        "url": "https://oil-ui-gallery.vercel.app/works/ride/live/index.html?state=waiting",
+        "thumbnailUrl": "https://ui.oiloil.org/works/ride/img/view-1.webp?v=00d88239"
+      },
+      {
+        "title": "车辆抵达",
+        "url": "https://oil-ui-gallery.vercel.app/works/ride/live/index.html?state=arrived",
+        "thumbnailUrl": "https://ui.oiloil.org/works/ride/img/view-2.webp?v=5a35073f"
+      },
+      {
+        "title": "行程中",
+        "url": "https://oil-ui-gallery.vercel.app/works/ride/live/index.html?state=riding",
+        "thumbnailUrl": "https://ui.oiloil.org/works/ride/img/view-3.webp?v=05b51f3b"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/ride/"
+  },
+  {
+    "id": "oil-ui-gallery-keeb",
+    "name": "KEEB 键序",
+    "en": "KEEB 键序",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "机械键盘在线配置器",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "部件按真实装配方向分开，让人同时比较外壳、轴体和键帽。",
+    "prompt": "为【项目名称】制作一版机械键盘在线配置器，以《KEEB 键序》为示例。\n\n把配置设置放在键盘旁，选中部件立即带入整机。提供展开与合拢开关，让每一层在对应位置复位。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/keeb/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/keeb/img/cover.webp?v=0b131a3b",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/keeb/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/keeb/img/view-1.webp?v=876a7e6c"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/keeb/"
+  },
+  {
+    "id": "oil-ui-gallery-home",
+    "name": "间隙",
+    "en": "Home",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "交互模块",
+    "browseScene": "系统与流程",
+    "scene": "智能家居中控",
+    "engine": "Official",
+    "tech": "交互模块 · 1440 × 900 · GPT 6 Astra",
+    "reason": "调光和开帘会直接改变客厅中的明暗，设备状态可在房间画面中读到。",
+    "prompt": "为【项目名称】制作一版智能家居中控，以《间隙》为示例。\n\n把灯光、温度和窗帘绑定到一幅房间视图，另设回家、电影和睡眠三个预设。切换后同步写回各控件位置。\n\n从 1440 × 900 视口开始。在窄容器中保留核心操作，操作结果用文字和视觉状态同时表达。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/home/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/home/img/cover.webp?v=3fa73c24",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/home/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/home/img/view-1.webp?v=66a509ab"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/home/"
+  },
+  {
+    "id": "oil-ui-gallery-archon-bust",
+    "name": "Archon · 秩序刻盘",
+    "en": "Archon · 秩序刻盘",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "分布式智能体内核",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · DeepSeek 4.1 Flash",
+    "reason": "骨白技术版画像一枚刻盘，用四段运行记录解释智能体内核。",
+    "prompt": "为【项目名称】制作一版分布式智能体内核，以《Archon · 秩序刻盘》为示例。\n\n给虚构请求设摄取、计划、分派和提交四站，每完成一站记录事件。模块目录与检查器可定位同一站的输入输出。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/archon-bust/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/archon-bust/img/cover.webp?v=6c35ff65",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/archon-bust/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/archon-bust/img/view-1.webp?v=34cfc701"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/archon-bust/"
+  },
+  {
+    "id": "oil-ui-gallery-tracker",
+    "name": "Relay",
+    "en": "Relay",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "系统与流程",
+    "scene": "项目与迭代管理",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "项目交接可以在快捷命令面板里先预演，确认后直接落回原任务行。",
+    "prompt": "为【项目名称】制作一版项目与迭代管理，以《Relay》为示例。\n\n排出高密度迭代清单与四阶段进度轨，支持键盘选任务、预览新负责人、确认和撤回。任务行与动态记录保持一致。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/tracker/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/tracker/img/cover.webp?v=8d28b6b9",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/tracker/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/tracker/img/view-1.webp?v=9530032c"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/tracker/"
+  },
+  {
+    "id": "oil-ui-gallery-orvo-doorway",
+    "name": "Orvo · 想法开门",
+    "en": "Orvo · 想法开门",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "AI 建站工具官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "对话气泡里的一扇橙色真门成为网站入口，也承接开始创建的动作。",
+    "prompt": "为【项目名称】制作一版AI 建站工具官网，以《Orvo · 想法开门》为示例。\n\n让开门成为通向输入框的可理解动作，灰白画面只留少量橙色。随后通过作品模板与订阅档位承接访客刚写下的想法。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/orvo-doorway/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/orvo-doorway/img/cover.webp?v=cf2e087b",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/orvo-doorway/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/orvo-doorway/img/view-1.webp?v=b8f36af3"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/orvo-doorway/"
+  },
+  {
+    "id": "oil-ui-gallery-diary",
+    "name": "拾页",
+    "en": "Diary",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "App 与设备界面",
+    "browseScene": "原型与交互",
+    "scene": "照片拼贴手账 App",
+    "engine": "Official",
+    "tech": "App 与设备界面 · 390 × 844 · GPT 6.1 Sol",
+    "reason": "从素材抽屉取出的贴纸落在当天手账上，可以移位、撤销、再次翻到。",
+    "prompt": "为【项目名称】制作一版照片拼贴手账 App，以《拾页》为示例。\n\n以纸面承载照片和胶带，调出素材抽屉选择贴纸后允许拖动调整。按月翻页时展示存下来的构图。\n\n从 390 × 844 视口开始。给触控操作留足空间，检查文字缩放后仍可完成主流程。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/diary/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/diary/img/cover.webp?v=2ae6699f",
+    "views": [
+      {
+        "title": "今日手账",
+        "url": "https://oil-ui-gallery.vercel.app/works/diary/live/index.html?screen=journal",
+        "thumbnailUrl": "https://ui.oiloil.org/works/diary/img/view-1.webp?v=284a0f41"
+      },
+      {
+        "title": "素材抽屉",
+        "url": "https://oil-ui-gallery.vercel.app/works/diary/live/index.html?screen=drawer",
+        "thumbnailUrl": "https://ui.oiloil.org/works/diary/img/view-2.webp?v=b09eeebd"
+      },
+      {
+        "title": "按月翻看",
+        "url": "https://oil-ui-gallery.vercel.app/works/diary/live/index.html?screen=month",
+        "thumbnailUrl": "https://ui.oiloil.org/works/diary/img/view-3.webp?v=95bf7e2f"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/diary/"
+  },
+  {
+    "id": "oil-ui-gallery-freight",
+    "name": "渡运 DOVO",
+    "en": "渡运 DOVO",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "跨境物流 SaaS 官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "一票货件沿太平洋航线前进，货签、文件和运输节点在同一条记录上变化。",
+    "prompt": "为【项目名称】制作一版跨境物流 SaaS 官网，以《渡运 DOVO》为示例。\n\n让首页围绕一票虚构跨境货件安排报价、航图与追踪。点击路线中途节点可查看所需文件和当前进度。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/freight/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/freight/img/cover.webp?v=306dd3d0",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/freight/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/freight/img/view-1.webp?v=55184011"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/freight/"
+  },
+  {
+    "id": "oil-ui-gallery-reel",
+    "name": "reel",
+    "en": "reel",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "AI 工作流",
+    "scene": "AI 短片分镜编辑器",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "剧本、镜头说明和底部时间线一起定位到正在审阅的那一帧。",
+    "prompt": "为【项目名称】制作一版AI 短片分镜编辑器，以《reel》为示例。\n\n使用石墨审片台与铜橙定位线，切换分镜时让画面、文字和镜头参数同步。拖动播放头也应定位相同的数据。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/reel/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/reel/img/cover.webp?v=a2fffb56",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/reel/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/reel/img/view-1.webp?v=6a13f739"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/reel/"
+  },
+  {
+    "id": "oil-ui-gallery-knot",
+    "name": "knot 编绳小铺",
+    "en": "knot 编绳小铺",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "手作手链在线定制",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "棉线与染线像摆在桌面上，一次改色会沿手链的所有编织结传播。",
+    "prompt": "为【项目名称】制作一版手作手链在线定制，以《knot 编绳小铺》为示例。\n\n显示编法、线色、串珠与腕围的组合。修改一根线时更新成品的相应织纹和颜色小样，保留其余选项。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/knot/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/knot/img/cover.webp?v=f4d2af7b",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/knot/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/knot/img/view-1.webp?v=a936d567"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/knot/"
+  },
+  {
+    "id": "oil-ui-gallery-muse",
+    "name": "muse",
+    "en": "muse",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "桌面工作台",
+    "browseScene": "AI 工作流",
+    "scene": "AIGC 创作画布",
+    "engine": "Official",
+    "tech": "桌面工作台 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "被选中的静帧沿画布连线进入视频节点，生成结束后可直接看结果。",
+    "prompt": "为【项目名称】制作一版AIGC 创作画布，以《muse》为示例。\n\n画一张带图片与短片节点的无限画布。点选参考帧、模拟一次生成，完成的预览留在结果节点，并可追溯输入。\n\n从 1440 × 900 视口开始。用键盘检查筛选、选择和返回，窄屏优先保留当前任务。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/muse/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/muse/img/cover.webp?v=bf090914",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/muse/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/muse/img/view-1.webp?v=d330e999"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/muse/"
+  },
+  {
+    "id": "oil-ui-gallery-orvo-studio",
+    "name": "Orvo · 开放工作室",
+    "en": "Orvo · 开放工作室",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "AI 建站工具落地页",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "薄荷绿工作室里始终是同一件山湖网站，从构想到预约模块再到发布检查。",
+    "prompt": "为【项目名称】制作一版AI 建站工具落地页，以《Orvo · 开放工作室》为示例。\n\n让项目简报作为首个动作；滚动时将山湖网站中的预约面板抽出，展示一条具体修订，再回到同一作品的上线清单。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/orvo-studio/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/orvo-studio/img/cover.webp?v=855f3a43",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/orvo-studio/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/orvo-studio/img/view-1.webp?v=ec5f7ed1"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/orvo-studio/"
+  },
+  {
+    "id": "oil-ui-gallery-voice",
+    "name": "应声",
+    "en": "Voice",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "交互模块",
+    "browseScene": "AI 工作流",
+    "scene": "AI 语音助手",
+    "engine": "Official",
+    "tech": "交互模块 · 390 × 844 · Claude Opus 5.5",
+    "reason": "语音谱线先托起文字，再收成标注人名与日期的括号，最后得到可撤销日程。",
+    "prompt": "为【项目名称】制作一版AI 语音助手，以《应声》为示例。\n\n使用预置语句演示待机、聆听、整理和答复。让高亮字段转成会议卡片，拒绝或撤销时保持原句可回看。\n\n从 390 × 844 视口开始。在窄容器中保留核心操作，操作结果用文字和视觉状态同时表达。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/voice/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/voice/img/cover.webp?v=a20a9875",
+    "views": [
+      {
+        "title": "待机",
+        "url": "https://oil-ui-gallery.vercel.app/works/voice/live/index.html?state=idle&embed=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/voice/img/view-1.webp?v=a48eb65e"
+      },
+      {
+        "title": "聆听",
+        "url": "https://oil-ui-gallery.vercel.app/works/voice/live/index.html?state=listen&embed=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/voice/img/view-2.webp?v=66ac0ecf"
+      },
+      {
+        "title": "整理",
+        "url": "https://oil-ui-gallery.vercel.app/works/voice/live/index.html?state=think&embed=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/voice/img/view-3.webp?v=e628dfae"
+      },
+      {
+        "title": "答复",
+        "url": "https://oil-ui-gallery.vercel.app/works/voice/live/index.html?state=answer&embed=1",
+        "thumbnailUrl": "https://ui.oiloil.org/works/voice/img/view-4.webp?v=7776abc0"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/voice/"
+  },
+  {
+    "id": "oil-ui-gallery-oil-git",
+    "name": "Oil Git",
+    "en": "Oil Git",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "网站与落地页",
+    "browseScene": "产品展示",
+    "scene": "Git 可视化工具官网",
+    "engine": "Official",
+    "tech": "网站与落地页 · 1440 × 900 · GPT 6.1 Sol",
+    "reason": "居中的桌面实样缓慢起伏，用户开始阅读差异时动效即停下。",
+    "prompt": "为【项目名称】制作一版Git 可视化工具官网，以《Oil Git》为示例。\n\n以白底、中文衬线标题和真实大小的查看器组成首屏。支持用虚构仓库切换分支与差异，同时保留原位的深浅色切换。\n\n从 1440 × 900 视口开始。再排一版窄屏，核对首屏阅读顺序和主要操作。使用可替换的示例内容完成可交互原型。",
+    "promptTitle": "复现提示词",
+    "officialDemoUrl": "https://oil-ui-gallery.vercel.app/works/oil-git/live/index.html",
+    "thumbnailUrl": "https://ui.oiloil.org/works/oil-git/img/cover.webp?v=5374456b",
+    "views": [
+      {
+        "title": "完整页面",
+        "url": "https://oil-ui-gallery.vercel.app/works/oil-git/live/index.html",
+        "thumbnailUrl": "https://ui.oiloil.org/works/oil-git/img/view-1.webp?v=62b2311e"
+      }
+    ],
+    "officialPromptUrl": "https://ui.oiloil.org/works/oil-git/"
+  },
+  {
+    "id": "oil-ui-gallery-method-dusk",
+    "name": "青崖美术馆 · 暮水",
+    "en": "Dusk Water",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "方法与实样",
+    "browseScene": "产品展示",
+    "scene": "在三案对比区选择「暮水」",
+    "engine": "Official",
+    "tech": "HTML · CSS · 交互演示",
+    "reason": "深青水面铺满首屏，展名退到留白处，器物藏在暮光里。",
+    "prompt": "为【展览名称】设计预约首页，采用「暮水」方向。把展名放在暗部衬线大字上，展期、场地、预约另排一行。让背景在窄屏仍能看清器皿的位置。",
+    "promptTitle": "复现提示词",
+    "thumbnailLabel": "主视觉预览",
+    "officialDemoUrl": "https://ui.oiloil.org/intro/#act-explorer",
+    "thumbnailUrl": "https://ui.oiloil.org/intro/vessel-dusk-r2.webp",
+    "views": [],
+    "sourcePath": "demos/oil-ui-gallery-methods.html",
+    "effect": 1
+  },
+  {
+    "id": "oil-ui-gallery-method-journal",
+    "name": "青崖美术馆 · 晨光刊",
+    "en": "Morning Journal",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "方法与实样",
+    "browseScene": "产品展示",
+    "scene": "在三案对比区选择「晨光刊」",
+    "engine": "Official",
+    "tech": "HTML · CSS · 交互演示",
+    "reason": "同一场展览排成一页晨刊，用宽窄不同的栏宽并置器物、展期和到馆信息。",
+    "prompt": "为【展览名称】设计预约首页，采用「晨光刊」方向。以暖新闻纸和晨光器物图搭一套报刊网格，把展名、导语、展品和到馆信息排成不同层次，手机上按阅读次序退成单栏。",
+    "promptTitle": "复现提示词",
+    "thumbnailLabel": "主视觉预览",
+    "officialDemoUrl": "https://ui.oiloil.org/intro/#act-explorer",
+    "thumbnailUrl": "https://ui.oiloil.org/intro/vessel-journal-oil.webp",
+    "views": [],
+    "sourcePath": "demos/oil-ui-gallery-methods.html",
+    "effect": 2
+  },
+  {
+    "id": "oil-ui-gallery-method-mist",
+    "name": "青崖美术馆 · 雾窗",
+    "en": "Mist Window",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "方法与实样",
+    "browseScene": "产品展示",
+    "scene": "在三案对比区选择「雾窗」",
+    "engine": "Official",
+    "tech": "HTML · CSS · 交互演示",
+    "reason": "一扇狭长画窗把青瓷收在雾中，周围保留纸面留白。",
+    "prompt": "为【展览名称】设计预约首页，采用「雾窗」方向。把浅雾青器物裁成纵向画幅，在相邻区域留下足够空白放短标题。展览日期、地点和预约操作集中在同一处。",
+    "promptTitle": "复现提示词",
+    "thumbnailLabel": "主视觉预览",
+    "officialDemoUrl": "https://ui.oiloil.org/intro/#act-explorer",
+    "thumbnailUrl": "https://ui.oiloil.org/intro/vessel-mist-r2.webp",
+    "views": [],
+    "sourcePath": "demos/oil-ui-gallery-methods.html",
+    "effect": 3
+  },
+  {
+    "id": "oil-ui-gallery-method-workshop",
+    "name": "临水工坊 · 课程预约改版",
+    "en": "Workshop booking comparison",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "方法与实样",
+    "browseScene": "演示汇报",
+    "scene": "在工坊案例中拖动分屏，或切换两个版本",
+    "engine": "Official",
+    "tech": "HTML · CSS · 交互演示",
+    "reason": "通过分屏拖动比较两种课程首页，人数、价格和时间直接决定访客能否预约。",
+    "prompt": "制作一个周末手作课预约页，用工坊实景、展签式标题和一组课程信息组成首屏。读者应能直接找到日期、余席、费用和地点。增加可拖动的改版前后对照，键盘和触摸都能操作。",
+    "promptTitle": "复现提示词",
+    "thumbnailLabel": "主视觉预览",
+    "officialDemoUrl": "https://ui.oiloil.org/intro/#act-slop",
+    "thumbnailUrl": "https://ui.oiloil.org/intro/atelier-portrait-r2.webp",
+    "views": [],
+    "sourcePath": "demos/oil-ui-gallery-methods.html",
+    "effect": 4
+  },
+  {
+    "id": "oil-ui-gallery-method-ledger",
+    "name": "页间 · 稿酬结算三轮改版",
+    "en": "Publication payment review",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "方法与实样",
+    "browseScene": "数据决策",
+    "scene": "切换评审轮次、局部放大与遮字对比",
+    "engine": "Official",
+    "tech": "HTML · CSS · 交互演示",
+    "reason": "依次切换三版结算单，比较总金额、待补资料和核对动作的阅读先后。",
+    "prompt": "给小型出版社做一张稿酬结算单，用虚构记录演示。把本期待付总额置前，费用对齐、待补资料显眼，核对动作紧靠适用行。准备三种排版密度，能放大或遮去文字比较层级。",
+    "promptTitle": "复现提示词",
+    "thumbnailLabel": "布局示意",
+    "officialDemoUrl": "https://ui.oiloil.org/intro/#act-review",
+    "thumbnailUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20288%22%20role%3D%22img%22%3E%3Crect%20width%3D%22480%22%20height%3D%22288%22%20fill%3D%22%23f4f1e8%22%2F%3E%3Cg%20font-family%3D%22system-ui%2Csans-serif%22%20fill%3D%22%23233b32%22%3E%3Crect%20x%3D%2230%22%20y%3D%2218%22%20width%3D%22420%22%20height%3D%22215%22%20fill%3D%22%23fffcf3%22%20rx%3D%227%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2247%22%20font-size%3D%2219%22%20fill%3D%22%23233f35%22%20font-weight%3D%22650%22%3E%E6%9C%AC%E6%9C%9F%E7%A8%BF%E9%85%AC%E7%BB%93%E7%AE%97%3C%2Ftext%3E%3Crect%20x%3D%2250%22%20y%3D%2260%22%20width%3D%22380%22%20height%3D%2262%22%20fill%3D%22%23dce9d6%22%20rx%3D%224%22%2F%3E%3Ctext%20x%3D%2267%22%20y%3D%2283%22%20font-size%3D%2212%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E%E5%BE%85%E6%A0%B8%E5%AF%B9%E6%80%BB%E9%A2%9D%3C%2Ftext%3E%3Ctext%20x%3D%2265%22%20y%3D%22109%22%20font-size%3D%2225%22%20fill%3D%22%23233f35%22%20font-weight%3D%22600%22%3E%C2%A5%206%2C480.00%3C%2Ftext%3E%3Ctext%20x%3D%2265%22%20y%3D%22151%22%20font-size%3D%2213%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E%E4%BD%9C%E8%80%85%20A%3C%2Ftext%3E%3Ctext%20x%3D%22349%22%20y%3D%22151%22%20font-size%3D%2213%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E3%2C200%3C%2Ftext%3E%3Cpath%20d%3D%22M64%20158%20L415%20158%22%20fill%3D%22none%22%20stroke%3D%22%23d8dfd2%22%20stroke-width%3D%221.3%22%2F%3E%3Ctext%20x%3D%2265%22%20y%3D%22178%22%20font-size%3D%2213%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E%E4%BD%9C%E8%80%85%20B%3C%2Ftext%3E%3Ctext%20x%3D%22349%22%20y%3D%22178%22%20font-size%3D%2213%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E1%2C980%3C%2Ftext%3E%3Cpath%20d%3D%22M64%20185%20L415%20185%22%20fill%3D%22none%22%20stroke%3D%22%23d8dfd2%22%20stroke-width%3D%221.3%22%2F%3E%3Ctext%20x%3D%2265%22%20y%3D%22205%22%20font-size%3D%2213%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E%E4%BD%9C%E8%80%85%20C%3C%2Ftext%3E%3Ctext%20x%3D%22349%22%20y%3D%22205%22%20font-size%3D%2213%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E1%2C300%3C%2Ftext%3E%3Cpath%20d%3D%22M64%20212%20L415%20212%22%20fill%3D%22none%22%20stroke%3D%22%23d8dfd2%22%20stroke-width%3D%221.3%22%2F%3E%3Ctext%20x%3D%2224%22%20y%3D%22269%22%20font-size%3D%2213%22%20fill%3D%22%23415b4b%22%3E%E7%BB%93%E7%AE%97%E5%8D%95%20%C2%B7%20%E5%B8%83%E5%B1%80%E7%A4%BA%E6%84%8F%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+    "views": [],
+    "sourcePath": "demos/oil-ui-gallery-methods.html",
+    "effect": 5
+  },
+  {
+    "id": "oil-ui-gallery-method-crm",
+    "name": "枝间 · 客户通讯簿改版",
+    "en": "Contact workflow redesign",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "方法与实样",
+    "browseScene": "系统与流程",
+    "scene": "切换旧版、整理、升级与重梳流程四个阶段",
+    "engine": "Official",
+    "tech": "HTML · CSS · 交互演示",
+    "reason": "在四种改版阶段间处理同一组跟进任务，可直接比较跨页次数和操作步数。",
+    "prompt": "为小型设计工作室制作一张示例跟进队列，保留联系人、上次通信和状态。由逐条进详情改为同屏预览与多选更新，允许撤销。记录同一批任务在不同方案中需要的点击数。",
+    "promptTitle": "复现提示词",
+    "thumbnailLabel": "布局示意",
+    "officialDemoUrl": "https://ui.oiloil.org/intro/#act-pro",
+    "thumbnailUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20288%22%20role%3D%22img%22%3E%3Crect%20width%3D%22480%22%20height%3D%22288%22%20fill%3D%22%23f4f1e8%22%2F%3E%3Cg%20font-family%3D%22system-ui%2Csans-serif%22%20fill%3D%22%23233b32%22%3E%3Crect%20x%3D%2220%22%20y%3D%2223%22%20width%3D%22440%22%20height%3D%22202%22%20fill%3D%22%23fffcf3%22%20rx%3D%225%22%2F%3E%3Ctext%20x%3D%2237%22%20y%3D%2253%22%20font-size%3D%2219%22%20fill%3D%22%23233f35%22%20font-weight%3D%22650%22%3E%E8%81%94%E7%B3%BB%E8%AE%B0%E5%BD%95%3C%2Ftext%3E%3Cpath%20d%3D%22M38%2064%20L440%2064%22%20fill%3D%22none%22%20stroke%3D%22%23d8dfd2%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%22261%22%20y%3D%2277%22%20width%3D%22180%22%20height%3D%22133%22%20fill%3D%22%23e5ecdf%22%20rx%3D%224%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2284%22%20width%3D%2213%22%20height%3D%2213%22%20fill%3D%22%23233f35%22%20rx%3D%222%22%2F%3E%3Ctext%20x%3D%2259%22%20y%3D%2296%22%20font-size%3D%2213%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E%E5%AE%A2%E6%88%B7%20A%3C%2Ftext%3E%3Cpath%20d%3D%22M112%2093%20L237%2093%22%20fill%3D%22none%22%20stroke%3D%22%23d8dfd2%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22120%22%20width%3D%2213%22%20height%3D%2213%22%20fill%3D%22%23233f35%22%20rx%3D%222%22%2F%3E%3Ctext%20x%3D%2259%22%20y%3D%22132%22%20font-size%3D%2213%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E%E5%AE%A2%E6%88%B7%20B%3C%2Ftext%3E%3Cpath%20d%3D%22M112%20129%20L237%20129%22%20fill%3D%22none%22%20stroke%3D%22%23d8dfd2%22%20stroke-width%3D%221.3%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%22156%22%20width%3D%2213%22%20height%3D%2213%22%20fill%3D%22%23d8dfd2%22%20rx%3D%222%22%2F%3E%3Ctext%20x%3D%2259%22%20y%3D%22168%22%20font-size%3D%2213%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E%E5%AE%A2%E6%88%B7%20C%3C%2Ftext%3E%3Cpath%20d%3D%22M112%20165%20L237%20165%22%20fill%3D%22none%22%20stroke%3D%22%23d8dfd2%22%20stroke-width%3D%221.3%22%2F%3E%3Ctext%20x%3D%22276%22%20y%3D%2299%22%20font-size%3D%2214%22%20fill%3D%22%23233f35%22%20font-weight%3D%22600%22%3E%E9%80%9A%E4%BF%A1%E4%B8%8A%E4%B8%8B%E6%96%87%3C%2Ftext%3E%3Cpath%20d%3D%22M275%20117%20L417%20117%22%20fill%3D%22none%22%20stroke%3D%22%23d8dfd2%22%20stroke-width%3D%221.3%22%2F%3E%3Cpath%20d%3D%22M275%20130%20L401%20130%22%20fill%3D%22none%22%20stroke%3D%22%23d8dfd2%22%20stroke-width%3D%221.3%22%2F%3E%3Ctext%20x%3D%22276%22%20y%3D%22173%22%20font-size%3D%2211%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E%E6%9C%80%E8%BF%91%E4%B8%80%E6%AC%A1%E8%B7%9F%E8%BF%9B%3C%2Ftext%3E%3Crect%20x%3D%2240%22%20y%3D%22186%22%20width%3D%22135%22%20height%3D%2225%22%20fill%3D%22%23233f35%22%20rx%3D%223%22%2F%3E%3Ctext%20x%3D%2255%22%20y%3D%22203%22%20font-size%3D%2212%22%20fill%3D%22white%22%20font-weight%3D%22400%22%3E%E6%89%B9%E9%87%8F%E6%A0%87%E8%AE%B0%20%C2%B7%202%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22269%22%20font-size%3D%2213%22%20fill%3D%22%23415b4b%22%3E%E5%AE%A2%E6%88%B7%E9%80%9A%E8%AE%AF%E7%B0%BF%20%C2%B7%20%E5%B8%83%E5%B1%80%E7%A4%BA%E6%84%8F%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+    "views": [],
+    "sourcePath": "demos/oil-ui-gallery-methods.html",
+    "effect": 6
+  },
+  {
+    "id": "oil-ui-gallery-method-drawer",
+    "name": "里程碑分步抽屉",
+    "en": "Milestone drawer",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "方法与实样",
+    "browseScene": "原型与交互",
+    "scene": "左列「老项目加新功能」",
+    "engine": "Official",
+    "tech": "HTML · CSS · 交互演示",
+    "reason": "在原项目列表旁打开局部抽屉，三步发布仍能参照身后的项目。",
+    "prompt": "给已有项目列表增加一个里程碑抽屉，分为基本信息、配置和确认。沿用现有导航与行高，支持前后移动、关闭和从原位置重开。",
+    "promptTitle": "复现提示词",
+    "thumbnailLabel": "布局示意",
+    "officialDemoUrl": "https://ui.oiloil.org/intro/#intro-visual-ideation",
+    "thumbnailUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20288%22%20role%3D%22img%22%3E%3Crect%20width%3D%22480%22%20height%3D%22288%22%20fill%3D%22%23f4f1e8%22%2F%3E%3Cg%20font-family%3D%22system-ui%2Csans-serif%22%20fill%3D%22%23233b32%22%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%22435%22%20height%3D%22210%22%20fill%3D%22%23fffcf3%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%2222%22%20width%3D%2274%22%20height%3D%22210%22%20fill%3D%22%23233f35%22%20rx%3D%224%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2248%22%20font-size%3D%2215%22%20fill%3D%22white%22%20font-weight%3D%22400%22%3E%E9%A1%B9%E7%9B%AE%3C%2Ftext%3E%3Ctext%20x%3D%2232%22%20y%3D%2282%22%20font-size%3D%2211%22%20fill%3D%22%23baceba%22%20font-weight%3D%22400%22%3E%E5%B7%A5%E4%BD%9C%E5%8C%BA%3C%2Ftext%3E%3Ctext%20x%3D%22110%22%20y%3D%2252%22%20font-size%3D%2217%22%20fill%3D%22%23233f35%22%20font-weight%3D%22650%22%3E%E9%A1%B9%E7%9B%AE%E6%A6%82%E8%A7%88%3C%2Ftext%3E%3Crect%20x%3D%22110%22%20y%3D%2273%22%20width%3D%22130%22%20height%3D%2218%22%20fill%3D%22%23d8dfd2%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22110%22%20y%3D%22106%22%20width%3D%22130%22%20height%3D%2218%22%20fill%3D%22%23d8dfd2%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22110%22%20y%3D%22139%22%20width%3D%22130%22%20height%3D%2218%22%20fill%3D%22%23d8dfd2%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22110%22%20y%3D%22172%22%20width%3D%22130%22%20height%3D%2218%22%20fill%3D%22%23d8dfd2%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%22250%22%20y%3D%2222%22%20width%3D%22207%22%20height%3D%22210%22%20fill%3D%22%23e7ecde%22%20rx%3D%224%22%2F%3E%3Ctext%20x%3D%22272%22%20y%3D%2254%22%20font-size%3D%2217%22%20fill%3D%22%23233f35%22%20font-weight%3D%22650%22%3E%E6%B7%BB%E5%8A%A0%E9%87%8C%E7%A8%8B%E7%A2%91%3C%2Ftext%3E%3Ccircle%20cx%3D%22281%22%20cy%3D%2287%22%20r%3D%2211%22%20fill%3D%22%23233f35%22%2F%3E%3Ctext%20x%3D%22277%22%20y%3D%2291%22%20font-size%3D%2211%22%20fill%3D%22white%22%20font-weight%3D%22400%22%3E1%3C%2Ftext%3E%3Ctext%20x%3D%22302%22%20y%3D%2291%22%20font-size%3D%2213%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E%E5%9F%BA%E6%9C%AC%E4%BF%A1%E6%81%AF%3C%2Ftext%3E%3Ccircle%20cx%3D%22281%22%20cy%3D%22125%22%20r%3D%2211%22%20fill%3D%22%23a9bbaa%22%2F%3E%3Ctext%20x%3D%22277%22%20y%3D%22129%22%20font-size%3D%2211%22%20fill%3D%22white%22%20font-weight%3D%22400%22%3E2%3C%2Ftext%3E%3Ctext%20x%3D%22302%22%20y%3D%22129%22%20font-size%3D%2213%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E%E9%85%8D%E7%BD%AE%E9%80%89%E9%A1%B9%3C%2Ftext%3E%3Ccircle%20cx%3D%22281%22%20cy%3D%22163%22%20r%3D%2211%22%20fill%3D%22%23a9bbaa%22%2F%3E%3Ctext%20x%3D%22277%22%20y%3D%22167%22%20font-size%3D%2211%22%20fill%3D%22white%22%20font-weight%3D%22400%22%3E3%3C%2Ftext%3E%3Ctext%20x%3D%22302%22%20y%3D%22167%22%20font-size%3D%2213%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E%E7%A1%AE%E8%AE%A4%E5%8F%91%E5%B8%83%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22269%22%20font-size%3D%2213%22%20fill%3D%22%23415b4b%22%3E%E9%87%8C%E7%A8%8B%E7%A2%91%E5%88%86%E6%AD%A5%E6%8A%BD%E5%B1%89%20%C2%B7%20%E5%B8%83%E5%B1%80%E7%A4%BA%E6%84%8F%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+    "views": [],
+    "sourcePath": "demos/oil-ui-gallery-methods.html",
+    "effect": 7
+  },
+  {
+    "id": "oil-ui-gallery-method-assets",
+    "name": "资产概览设计稿",
+    "en": "Asset overview study",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "方法与实样",
+    "browseScene": "原型与交互",
+    "scene": "中列「新页面与复杂后台」",
+    "engine": "Official",
+    "tech": "HTML · CSS · 交互演示",
+    "reason": "在真实桌面比例下对齐总资产、主趋势与分类小计，可观察哪些数应该先读。",
+    "prompt": "给一组虚构的收入、支出、储蓄、投资数据画资产概览。先用总资产确定字号层级，再安排趋势与分类小计；在既定宽度内检查金额对齐和图例留白。",
+    "promptTitle": "复现提示词",
+    "thumbnailLabel": "布局示意",
+    "officialDemoUrl": "https://ui.oiloil.org/intro/#intro-visual-ideation",
+    "thumbnailUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20288%22%20role%3D%22img%22%3E%3Crect%20width%3D%22480%22%20height%3D%22288%22%20fill%3D%22%23f4f1e8%22%2F%3E%3Cg%20font-family%3D%22system-ui%2Csans-serif%22%20fill%3D%22%23233b32%22%3E%3Crect%20x%3D%2222%22%20y%3D%2221%22%20width%3D%22436%22%20height%3D%22212%22%20fill%3D%22%23fffcf3%22%20rx%3D%225%22%2F%3E%3Ctext%20x%3D%2243%22%20y%3D%2252%22%20font-size%3D%2218%22%20fill%3D%22%23233f35%22%20font-weight%3D%22650%22%3E%E8%B5%84%E4%BA%A7%E6%80%BB%E8%A7%88%3C%2Ftext%3E%3Ctext%20x%3D%2242%22%20y%3D%2284%22%20font-size%3D%2228%22%20fill%3D%22%23233f35%22%20font-weight%3D%22600%22%3E%C2%A5%2052%2C160%3C%2Ftext%3E%3Crect%20x%3D%2242%22%20y%3D%22101%22%20width%3D%22395%22%20height%3D%2287%22%20fill%3D%22%23e4edde%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2254%22%20y%3D%22163%22%20width%3D%2213%22%20height%3D%2214%22%20fill%3D%22%2365866c%22%20rx%3D%220%22%2F%3E%3Crect%20x%3D%2284%22%20y%3D%22154%22%20width%3D%2213%22%20height%3D%2223%22%20fill%3D%22%2365866c%22%20rx%3D%220%22%2F%3E%3Crect%20x%3D%22114%22%20y%3D%22155%22%20width%3D%2213%22%20height%3D%2222%22%20fill%3D%22%2365866c%22%20rx%3D%220%22%2F%3E%3Crect%20x%3D%22144%22%20y%3D%22141%22%20width%3D%2213%22%20height%3D%2236%22%20fill%3D%22%2365866c%22%20rx%3D%220%22%2F%3E%3Crect%20x%3D%22174%22%20y%3D%22147%22%20width%3D%2213%22%20height%3D%2230%22%20fill%3D%22%2365866c%22%20rx%3D%220%22%2F%3E%3Crect%20x%3D%22204%22%20y%3D%22128%22%20width%3D%2213%22%20height%3D%2249%22%20fill%3D%22%2365866c%22%20rx%3D%220%22%2F%3E%3Crect%20x%3D%22234%22%20y%3D%22135%22%20width%3D%2213%22%20height%3D%2242%22%20fill%3D%22%2365866c%22%20rx%3D%220%22%2F%3E%3Crect%20x%3D%22264%22%20y%3D%22124%22%20width%3D%2213%22%20height%3D%2253%22%20fill%3D%22%2365866c%22%20rx%3D%220%22%2F%3E%3Crect%20x%3D%22294%22%20y%3D%22119%22%20width%3D%2213%22%20height%3D%2258%22%20fill%3D%22%2365866c%22%20rx%3D%220%22%2F%3E%3Crect%20x%3D%22324%22%20y%3D%22114%22%20width%3D%2213%22%20height%3D%2263%22%20fill%3D%22%2365866c%22%20rx%3D%220%22%2F%3E%3Crect%20x%3D%22354%22%20y%3D%22121%22%20width%3D%2213%22%20height%3D%2256%22%20fill%3D%22%2365866c%22%20rx%3D%220%22%2F%3E%3Crect%20x%3D%22384%22%20y%3D%22108%22%20width%3D%2213%22%20height%3D%2269%22%20fill%3D%22%2365866c%22%20rx%3D%220%22%2F%3E%3Ctext%20x%3D%2247%22%20y%3D%22211%22%20font-size%3D%2212%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E%E6%94%B6%E5%85%A5%3C%2Ftext%3E%3Ctext%20x%3D%22146%22%20y%3D%22211%22%20font-size%3D%2212%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E%E6%94%AF%E5%87%BA%3C%2Ftext%3E%3Ctext%20x%3D%22245%22%20y%3D%22211%22%20font-size%3D%2212%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E%E5%82%A8%E8%93%84%3C%2Ftext%3E%3Ctext%20x%3D%22344%22%20y%3D%22211%22%20font-size%3D%2212%22%20fill%3D%22%23293d35%22%20font-weight%3D%22400%22%3E%E6%8A%95%E8%B5%84%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22269%22%20font-size%3D%2213%22%20fill%3D%22%23415b4b%22%3E%E8%B5%84%E4%BA%A7%E6%A6%82%E8%A7%88%E8%AE%BE%E8%AE%A1%E7%A8%BF%20%C2%B7%20%E5%B8%83%E5%B1%80%E7%A4%BA%E6%84%8F%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+    "views": [],
+    "sourcePath": "demos/oil-ui-gallery-methods.html",
+    "effect": 8
+  },
+  {
+    "id": "oil-ui-gallery-method-responsive",
+    "name": "产品首页双端排版",
+    "en": "Responsive layout study",
+    "series": "oil-ui-gallery",
+    "category": "视觉",
+    "seriesScene": "方法与实样",
+    "browseScene": "原型与交互",
+    "scene": "右列「从设计稿到代码」",
+    "engine": "Official",
+    "tech": "HTML · CSS · 交互演示",
+    "reason": "同一版产品首页并排展示桌面和手机，主要动作和阅读顺序在收窄时保持连续。",
+    "prompt": "把一个产品首页同时排成桌面与手机两种宽度。提取纸白底、深绿主字、次要色和字号比例；窄屏用正常流重排导航与三项能力，主操作都留在标题附近。",
+    "promptTitle": "复现提示词",
+    "thumbnailLabel": "布局示意",
+    "officialDemoUrl": "https://ui.oiloil.org/intro/#intro-visual-ideation",
+    "thumbnailUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%20288%22%20role%3D%22img%22%3E%3Crect%20width%3D%22480%22%20height%3D%22288%22%20fill%3D%22%23f4f1e8%22%2F%3E%3Cg%20font-family%3D%22system-ui%2Csans-serif%22%20fill%3D%22%23233b32%22%3E%3Crect%20x%3D%2218%22%20y%3D%2236%22%20width%3D%22295%22%20height%3D%22177%22%20fill%3D%22%23bcc9b8%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2242%22%20width%3D%22283%22%20height%3D%22156%22%20fill%3D%22%23fffcf3%22%20rx%3D%223%22%2F%3E%3Crect%20x%3D%2238%22%20y%3D%2260%22%20width%3D%22255%22%20height%3D%227%22%20fill%3D%22%23dce6d8%22%20rx%3D%222%22%2F%3E%3Ctext%20x%3D%2249%22%20y%3D%22107%22%20font-size%3D%2226%22%20fill%3D%22%23233f35%22%20font-weight%3D%22650%22%3E%E4%BB%8E%E6%9E%84%E6%80%9D%E5%88%B0%E6%88%90%E5%93%81%3C%2Ftext%3E%3Crect%20x%3D%2249%22%20y%3D%22129%22%20width%3D%2280%22%20height%3D%2224%22%20fill%3D%22%23233f35%22%20rx%3D%223%22%2F%3E%3Ctext%20x%3D%2263%22%20y%3D%22146%22%20font-size%3D%2211%22%20fill%3D%22white%22%20font-weight%3D%22400%22%3E%E5%BC%80%E5%A7%8B%E5%88%9B%E4%BD%9C%3C%2Ftext%3E%3Crect%20x%3D%22251%22%20y%3D%22211%22%20width%3D%2249%22%20height%3D%224%22%20fill%3D%22%23233f35%22%20rx%3D%220%22%2F%3E%3Crect%20x%3D%22356%22%20y%3D%2224%22%20width%3D%2292%22%20height%3D%22202%22%20fill%3D%22%23233f35%22%20rx%3D%2212%22%2F%3E%3Crect%20x%3D%22361%22%20y%3D%2232%22%20width%3D%2282%22%20height%3D%22185%22%20fill%3D%22%23fffcf3%22%20rx%3D%229%22%2F%3E%3Ctext%20x%3D%22369%22%20y%3D%2276%22%20font-size%3D%2215%22%20fill%3D%22%23233f35%22%20font-weight%3D%22650%22%3E%E4%BB%8E%E6%9E%84%E6%80%9D%3C%2Ftext%3E%3Ctext%20x%3D%22369%22%20y%3D%2297%22%20font-size%3D%2215%22%20fill%3D%22%23233f35%22%20font-weight%3D%22650%22%3E%E5%88%B0%E6%88%90%E5%93%81%3C%2Ftext%3E%3Crect%20x%3D%22368%22%20y%3D%22133%22%20width%3D%2268%22%20height%3D%2218%22%20fill%3D%22%23233f35%22%20rx%3D%222%22%2F%3E%3Ctext%20x%3D%22374%22%20y%3D%22146%22%20font-size%3D%229%22%20fill%3D%22white%22%20font-weight%3D%22400%22%3E%E5%BC%80%E5%A7%8B%E5%88%9B%E4%BD%9C%3C%2Ftext%3E%3Cpath%20d%3D%22M321%20124%20L346%20124%22%20fill%3D%22none%22%20stroke%3D%22%23526b5b%22%20stroke-width%3D%221.3%22%2F%3E%3Ctext%20x%3D%2224%22%20y%3D%22269%22%20font-size%3D%2213%22%20fill%3D%22%23415b4b%22%3E%E4%BA%A7%E5%93%81%E9%A6%96%E9%A1%B5%E5%8F%8C%E7%AB%AF%E6%8E%92%E7%89%88%20%C2%B7%20%E5%B8%83%E5%B1%80%E7%A4%BA%E6%84%8F%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E",
+    "views": [],
+    "sourcePath": "demos/oil-ui-gallery-methods.html",
+    "effect": 9
+  }
+]

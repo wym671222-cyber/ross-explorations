@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视频封面到播放</title>
+<!-- MIT License
+
+Copyright (c) 2026 oil-oil
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>
+:root {
+  /* snap：开关、选中滑块、勾选、小控件换位；过冲 0% */
+  --spring-snap: linear(0, 0.0543, 0.1756, 0.3201, 0.4626, 0.59, 0.697, 0.7828, 0.8491, 0.8987, 0.9346, 0.9598, 0.977, 0.9883, 1);
+  --spring-snap-duration: 229ms;
+  /* glide：面板、抽屉、气泡、展开收起；过冲 0% */
+  --spring-glide: linear(0, 0.0246, 0.0841, 0.1626, 0.2493, 0.3371, 0.4216, 0.5002, 0.5716, 0.6352, 0.6912, 0.7399, 0.7819, 0.8178, 0.8483, 0.8741, 0.8958, 0.9139, 0.9291, 0.9417, 0.9521, 0.9608, 0.9679, 0.9738, 0.9786, 0.9826, 0.9858, 0.9885, 0.9906, 0.9924, 0.9939, 1);
+  --spring-glide-duration: 497ms;
+  /* flow：视图切换、大面积位移、首屏主角；过冲 0% */
+  --spring-flow: linear(0, 0.0177, 0.0621, 0.123, 0.1927, 0.2662, 0.3397, 0.4107, 0.4778, 0.54, 0.5969, 0.6483, 0.6943, 0.7353, 0.7714, 0.8032, 0.831, 0.8552, 0.8762, 0.8943, 0.91, 0.9234, 0.935, 0.9448, 0.9533, 0.9605, 0.9666, 0.9718, 0.9762, 0.9799, 0.9831, 0.9858, 0.9881, 0.99, 0.9916, 0.9929, 0.9941, 1);
+  --spring-flow-duration: 592ms;
+  /* pop：只给小物件：徽章、点赞、成功标记；过冲 5.4% */
+  --spring-pop: linear(0, 0.0424, 0.1461, 0.2814, 0.4268, 0.5671, 0.6931, 0.7997, 0.8852, 0.9501, 0.9965, 1.027, 1.0449, 1.0529, 1.054, 1.0504, 1.0441, 1.0365, 1.0286, 1.0212, 1.0147, 1.0092, 1);
+  --spring-pop-duration: 351ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-exit: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:#242922;background:#f4f4ee;font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+.oil-heading{max-width:630px;padding:clamp(18px,4vh,40px) 20px 0;margin:auto}
+.oil-heading h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.04em;margin:0}.oil-heading p{margin:6px 0;color:#62695f}
+.oil-canvas{min-height:64vh;padding:16px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.oil-canvas>*{max-width:100%}
+.oil-restart{display:block;margin:6px auto 18px;border:1px solid #cbd0c4;background:transparent;color:#475144;padding:5px 12px;border-radius:20px;cursor:pointer}
+.scroll-scene .oil-canvas{display:block;padding:0;margin:auto;width:min(760px,100%)}.scroll-scene:has(#onetake) .oil-canvas{width:100%}
+html[data-mode="mini"] .oil-heading,html[data-mode="mini"] .oil-restart{display:none}
+html[data-mode="mini"] .oil-canvas{min-height:100dvh;padding:6px}
+html[data-mode="mini"] .scroll-scene .oil-canvas{padding:0}
+button,input,select{font-family:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #538879;outline-offset:2px}
+</style>
+<style>
+.vid-expand { width: 310px; }
+.ve-stage { position: relative; height: 162px; padding: 12px; border: 1px solid #e4e4e7; border-radius: 14px; background: #faf8f1; overflow: hidden; }
+.ve-cover { display: flex; align-items: flex-end; width: 176px; height: 104px; padding: 10px 12px; border: 0; border-radius: 10px; background: linear-gradient(135deg, #3e5a4b, #18221e); color: #faf8f1; font: inherit; cursor: pointer; transition: scale 100ms var(--ease-out), box-shadow 180ms var(--ease-out); }
+.ve-cover:hover { box-shadow: 0 10px 22px -10px rgba(24,34,30,.45); }
+.ve-cover:active { scale: 0.97; }
+.ve-play-pill { padding: 4px 10px; border-radius: 999px; background: rgba(250,248,241,.92); color: #1f2a24; font-size: 11.5px; font-weight: 600; }
+.ve-player { position: absolute; inset: 8px; border-radius: 11px; background: #141c18; color: #faf8f1; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+.ve-player[hidden] { display: none; }
+.ve-canvas { flex: 1; display: grid; place-items: center; font-size: 13px; background: radial-gradient(circle at 50% 40%, #3e5a4b 0%, #141c18 75%); }
+.ve-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: rgba(0,0,0,.38); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.ve-fold { padding: 4px 9px; border: 0; border-radius: 6px; background: rgba(255,255,255,.16); color: #fff; font: inherit; font-size: 11px; cursor: pointer; transition: scale 100ms var(--ease-out); }
+.ve-fold:active { scale: 0.95; }
+</style>
+<style id="oil-reduced" media="(prefers-reduced-motion: reduce)">
+
+*,*::before,*::after{animation-iteration-count:1!important;animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+</style>
+</head>
+<body class="single-scene">
+<header class="oil-heading"><h1>视频封面到播放</h1><p>点下视频封面上的播放按钮时，封面容器本身直接扩展成播放器舞台，播放按钮顺势化开，控制栏从底边浮现，不弹新窗口、不闪黑屏。</p></header>
+<main class="oil-canvas" aria-label="视频封面到播放互动示例">
+<div class="vid-expand" data-playing="false">
+  <div class="ve-stage">
+    <button class="ve-cover" type="button">
+      <span class="ve-play-pill">▶ 播放样片 · 01:42</span>
+    </button>
+    <div class="ve-player" hidden>
+      <div class="ve-canvas"><strong>正在播放 · 器物釉色微距实录</strong></div>
+      <div class="ve-bar">
+        <span>❚❚ 00:14 / 01:42</span>
+        <button class="ve-fold" type="button">收起回封面</button>
+      </div>
+    </div>
+  </div>
+</div>
+</main><button type="button" class="oil-restart">重置演示</button>
+<script>
+(() => {
+const root = document.documentElement;
+const query = new URLSearchParams(location.search);
+if (query.get('mode') === 'mini') root.dataset.mode = 'mini';
+root.dataset.effect = String(112);
+const source = '<!doctype html>' + root.outerHTML;
+const systemPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const oilReduced = () => root.dataset.labReduced === 'true' || systemPreference.matches;
+function restart(parentReduced = root.dataset.labReduced === 'true') {
+  const clean = new DOMParser().parseFromString(source, 'text/html').documentElement;
+  clean.dataset.labReduced = String(parentReduced);
+  document.open(); document.write('<!doctype html>' + clean.outerHTML); document.close();
+}
+if (oilReduced()) document.getElementById('oil-reduced').media = 'all';
+systemPreference.addEventListener('change', () => restart(), {once:true});
+addEventListener('message', ({source: sender, data}) => {
+  if (sender !== parent || data?.channel !== 'frontend-slides-lab' || data.action !== 'motion' || typeof data.value !== 'boolean') return;
+  if (data.value !== (root.dataset.labReduced === 'true')) restart(data.value);
+});
+document.querySelector('.oil-restart').addEventListener('click', () => restart());
+(() => {
+const { enter, flip } = (() => {
+const SETTLE = 0.005;
+
+function spring(response, bounce = 0) {
+  const omega = (2 * Math.PI) / response;
+  const zeta = 1 - bounce;
+  const x = (t) => {
+    if (zeta >= 1) return 1 - Math.exp(-omega * t) * (1 + omega * t);
+    const wd = omega * Math.sqrt(1 - zeta * zeta);
+    return 1 - Math.exp(-zeta * omega * t) * (Math.cos(wd * t) + ((zeta * omega) / wd) * Math.sin(wd * t));
+  };
+  let duration = 0;
+  for (let t = 4; t >= 0; t -= 0.001) if (Math.abs(1 - x(t)) > SETTLE) { duration = t + 0.001; break; }
+  const n = Math.min(40, Math.max(12, Math.round((duration * 1000) / 16)));
+  const pts = [];
+  for (let i = 0; i <= n; i++) pts.push(i === n ? 1 : Number(x((duration * i) / n).toFixed(4)));
+  return { easing: `linear(${pts.join(", ")})`, duration: Math.round(duration * 1000) };
+}
+
+const feel = {
+  snap: spring(0.28, 0.12),
+  glide: spring(0.42, 0),
+  flow: spring(0.5, 0),
+  pop: spring(0.32, 0.32),
+  out: { easing: "cubic-bezier(0.23, 1, 0.32, 1)", duration: 200 },
+  exit: { easing: "cubic-bezier(0.55, 0, 1, 0.45)", duration: 140 },
+};
+
+const pick = (f) => (typeof f === "string" ? feel[f] : f) || feel.glide;
+
+const reduced = () => oilReduced();
+
+const opacityOnly = (frames) => frames.map((f) => ("opacity" in f ? { opacity: f.opacity, offset: f.offset } : { offset: f.offset }));
+
+function play(el, frames, { feel: f = "glide", duration, delay = 0, fill = "both" } = {}) {
+  const k = pick(f);
+  let keyframes = frames;
+  if (reduced()) keyframes = opacityOnly(frames);
+  const previous = el.getAnimations().filter((a) => a.id === "motion-kit");
+  const running = previous.filter((a) => a.playState === "running");
+  if (running.length) {
+    // 真正的打断：旧动画还在播。只接管旧动画正在动的属性，用当前画面作起点，避免跳回；
+    // 旧动画不碰的属性保留新动画自己的起点（例如按下缩放不应改掉裁切形变的起点）
+    const busy = new Set(running.flatMap((a) => a.effect.getKeyframes().flatMap((k) => Object.keys(k))));
+    const cs = getComputedStyle(el);
+    const first = { ...keyframes[0] };
+    for (const key of Object.keys(keyframes[keyframes.length - 1])) if (key !== "offset" && key !== "easing" && busy.has(key)) first[key] = cs[key];
+    keyframes = [first, ...keyframes.slice(1)];
+  }
+  // 已经播完、停在最后一帧的旧动画一并清掉，不让它们叠在元素上
+  previous.forEach((a) => a.cancel());
+  const anim = el.animate(keyframes, { duration: duration ?? k.duration, easing: k.easing, delay, fill });
+  anim.id = "motion-kit";
+  return anim.finished.catch(() => {}).then(() => anim);
+}
+
+const offsetFrom = (from, distance) => ({ up: `0 ${distance}px`, down: `0 ${-distance}px`, left: `${distance}px 0`, right: `${-distance}px 0` })[from] || "0 0";
+
+function enter(el, { from = "up", distance = 10, scale = 1, feel: f = "glide", delay = 0, origin } = {}) {
+  if (origin) el.style.transformOrigin = origin;
+  el.hidden = false;
+  return play(el, [
+    { opacity: 0, translate: offsetFrom(from, distance), scale: String(scale) },
+    { opacity: 1, translate: "0 0", scale: "1" },
+  ], { feel: f, delay });
+}
+
+async function exit(el, { to = "down", distance = 6, scale = 1, feel: f = "glide", remove = false } = {}) {
+  const d = Math.round(pick(f).duration * 0.65);
+  const anim = await play(el, [
+    { opacity: 1, translate: "0 0", scale: "1" },
+    { opacity: 0, translate: offsetFrom(to === "down" ? "down" : to, -distance), scale: String(scale) },
+  ], { feel: "exit", duration: Math.min(d, 260) });
+  if (anim.playState === "finished") remove ? el.remove() : (el.hidden = true);
+  return anim;
+}
+
+const rectOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
+
+/**
+ * 让 el 从 first 的位置和大小，变到它现在的位置和大小（FLIP）。
+ * 用法：const first = measure(el); 改变布局（换容器、展开、换页内视图）；await flip(el, first);
+ * first 也可以是另一个元素（例如列表里的缩略图），用来做「缩略图长成详情」。
+ */
+
+function measure(el) { return { ...rectOf(el), radius: getComputedStyle(el).borderRadius }; }
+
+function flip(el, first, { feel: f = "glide", radius = true } = {}) {
+  const a = first instanceof Element ? measure(first) : first;
+  const b = measure(el);
+  if (!b.w || !b.h) return Promise.resolve();
+  const dx = a.x - b.x, dy = a.y - b.y, sx = a.w / b.w, sy = a.h / b.h;
+  const frames = [
+    { transformOrigin: "0 0", transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, ...(radius ? { borderRadius: a.radius } : {}) },
+    { transformOrigin: "0 0", transform: "none", ...(radius ? { borderRadius: b.radius } : {}) },
+  ];
+  if (reduced()) return play(el, [{ opacity: 0 }, { opacity: 1 }], { feel: "out" });
+  return play(el, frames, { feel: f });
+}
+
+// ---------- 连续形变：用裁切把一块区域变成另一个形状 ----------
+
+/**
+ * 让 el 的可见区域从 from（一个元素或 {x,y,w,h} 的屏幕矩形）的位置和形状，长成 el 自己（reverse: true 时反过来收回去）。
+ * 用 clip-path 而不是缩放，圆角和文字不会被拉变形：按钮长成面板、进度条收成右端的圆、卡片收回列表槽位都用它。
+ */
+return { enter, flip };
+})();
+
+document.querySelectorAll('.vid-expand').forEach((box) => {
+  const cover = box.querySelector('.ve-cover');
+  const player = box.querySelector('.ve-player');
+  const bar = box.querySelector('.ve-bar');
+
+  cover.addEventListener('click', () => {
+    box.dataset.playing = 'true';
+    player.hidden = false;
+    flip(player, cover, { feel: 'glide' });
+    enter(bar, { from: 'up', distance: 8, feel: 'out', delay: 60 });
+  });
+
+  box.querySelector('.ve-fold').addEventListener('click', () => {
+    box.dataset.playing = 'false';
+    flip(cover, player, { feel: 'glide' });
+    player.hidden = true;
+  });
+});
+})();
+})();
+</script>
+</body>
+</html>

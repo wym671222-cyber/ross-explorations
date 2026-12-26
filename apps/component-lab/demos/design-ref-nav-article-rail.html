@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>侧栏定位与阅读进度</title>
+<style>
+*{box-sizing:border-box}
+html{font:15px/1.45 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;min-width:0;min-height:100svh;display:grid;place-items:center;background:var(--stage);color:var(--ink)}
+main{width:min(100%,880px);padding:clamp(18px,4vw,42px)}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+html[data-mode="mini"] main{padding:5px}
+@media(max-width:339px){html{font-size:12px}}
+:root{--stage:#e8ede2;--ink:#263128;--focus:#3c6347;--line:#c9d3c4}
+main{max-width:780px}
+.reader{display:grid;grid-template-columns:minmax(82px,.67fr) 2fr;min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f9fbf5}
+nav{padding:10px;display:flex;flex-direction:column;gap:3px;background:#f0f4eb}
+nav h2{font-size:.84rem;margin-bottom:3px}
+nav button{border:0;border-radius:4px;text-align:left;padding:5px 6px;background:none;overflow-wrap:anywhere}
+nav button[aria-current="location"]{color:#135437;font-weight:700;background:#d7e6d6}
+.badge{display:block;margin:4px 6px}
+progress{width:100%;height:4px;display:block;accent-color:#4c7756;margin-bottom:3px}
+small{display:block;color:#4b6352;font-variant-numeric:tabular-nums}
+.paper{overflow:auto;height:min(52vh,320px);border-left:1px solid var(--line)}
+.paper section{min-height:100%;padding:clamp(12px,4vw,30px);border-bottom:1px solid var(--line)}
+h1,h3{font-size:clamp(18px,4vw,35px);line-height:1.1;letter-spacing:-.055em}
+.paper p{max-width:25ch;margin-top:8px;font-size:.88rem;color:#405345}
+.paper section:nth-child(1){background:#f4f8ec}.paper section:nth-child(2){background:#faf0d9}.paper section:nth-child(3){background:#e7f1ed}.paper section:nth-child(4){background:#edf0fa}
+html[data-mode="mini"] .reader{grid-template-columns:77px 1fr}
+html[data-mode="mini"] nav{padding:5px;gap:1px}
+html[data-mode="mini"] nav button{padding:2px 4px;font-size:10px}
+html[data-mode="mini"] nav h2{font-size:11px;margin:0}
+html[data-mode="mini"] .paper{height:min(138px,calc(100dvh - 14px))}
+html[data-mode="mini"] .paper section{padding:8px}
+html[data-mode="mini"] :is(h1,h3){font-size:17px}
+html[data-mode="mini"] .paper p{margin-top:4px;font-size:10px}
+html[data-mode="mini"] .badge{margin:3px 4px}
+html[data-mode="mini"] small{font-size:9px}
+</style>
+</head>
+<body>
+<main>
+<div class="reader">
+  <nav aria-label="文章目录">
+    <h2>步道指南</h2>
+    <button type="button" data-section="opening" aria-controls="opening" aria-current="location">准备</button>
+    <button type="button" data-section="forest" aria-controls="forest">穿林</button>
+    <button type="button" data-section="ridge" aria-controls="ridge">过岭</button>
+    <button type="button" data-section="lake" aria-controls="lake">下山</button>
+    <div class="badge"><progress value="0" max="100" aria-label="阅读进度"></progress><small aria-hidden="true">0%</small></div>
+  </nav>
+  <div class="paper" role="region" aria-label="步道指南正文" tabindex="0">
+    <section id="opening"><h1>出发之前</h1><p>带足饮水和一件挡风衣。阴天的石阶容易湿滑，走到分岔口时先看里程牌。</p></section>
+    <section id="forest"><h3>穿过林道</h3><p>沿碎石路缓缓上行。松树间的岔口向右，穿过第二座木桥即可到达休息点。</p></section>
+    <section id="ridge"><h3>越过山脊</h3><p>之后是一段无遮蔽的山脊。风大时减少停留，把补水时间留给背风处。</p></section>
+    <section id="lake"><h3>湖边下山</h3><p>湖边分岔后往公共巴士站走，返程路上能从另一侧看到刚走过的山岭。</p></section>
+  </div>
+</div>
+</main>
+<script>const paper = document.querySelector('.paper');
+const sections = [...paper.querySelectorAll('section')];
+const nav = [...document.querySelectorAll('[data-section]')];
+const progress = document.querySelector('progress');
+const label = document.querySelector('small');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const offset = section => paper.scrollTop + section.getBoundingClientRect().top - paper.getBoundingClientRect().top;
+function sync() {
+  const distance = paper.scrollHeight - paper.clientHeight;
+  const percent = distance > 0 ? Math.round(100 * paper.scrollTop / distance) : 100;
+  const current = sections.findLast(section => offset(section) <= paper.scrollTop + paper.clientHeight * .25);
+  progress.value = percent;
+  label.textContent = percent + '%';
+  nav.forEach(button => {
+    if (button.dataset.section === current?.id) button.setAttribute('aria-current','location');
+    else button.removeAttribute('aria-current');
+  });
+}
+nav.forEach(button => button.addEventListener('click', () => {
+  const target = document.getElementById(button.dataset.section);
+  paper.scrollTo({top:offset(target), behavior:reduced.matches ? 'instant' : 'smooth'});
+}));
+paper.addEventListener('scroll', sync, {passive:true});
+addEventListener('resize', sync);
+sync();</script>
+</body>
+</html>

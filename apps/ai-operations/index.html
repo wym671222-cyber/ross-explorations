@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fffdf9" />
+  <meta name="description" content="AI协会AI化运营驾驶舱，展示AI运营中枢如何推动任务、提醒、跟进、知识沉淀和专项工作闭环。" />
+  <title>AI协会AI化运营驾驶舱</title>
+  <link rel="icon" href="./assets/public-demo.svg" />
+  <link rel="preload" href="./assets/public-demo.svg" as="image" />
+  <link rel="stylesheet" href="./style.css?v=20260820-comments-v1" />
+<style>.preview-notice{display:flex!important} .public-demo-banner{padding:14px 24px;background:#ecf5ff;color:#174d7e;font:14px system-ui;border-bottom:1px solid #c7e1f7}</style><!-- ross-project-source:start -->
+<link rel="related" href="https://aiross.wang/projects/ai-association">
+<link rel="describedby" type="text/markdown" href="https://aiross.wang/projects/ai-association.md">
+<script type="application/ld+json" id="ross-project-source">{"@context":"https://schema.org","@type":"WebPage","@id":"https://aiross.wang/projects/ai-association#project-reference","url":"https://aiross.wang/projects/ai-association","name":"AI 协会实时工作台 · 项目说明","author":{"@type":"Person","@id":"https://aiross.wang/#ross-wang","name":"王怡茗","alternateName":["AI战略小咨询","Ross Wang"],"sameAs":["https://space.bilibili.com/22088718","https://github.com/wym671222-cyber"]},"description":"AI 协会运营示例用合成数据展示项目进展、学习方向与协作动态。","inLanguage":"zh-CN"}</script>
+<style>.ross-project-credit{position:static;display:block;box-sizing:border-box;margin:0;padding:.55rem 1rem;font:normal .8rem/1.55 system-ui,sans-serif;text-align:start;color:inherit}.ross-project-credit summary{cursor:pointer}.ross-project-credit a{color:inherit;text-decoration:underline}.dashboard-app~.ross-project-credit{margin-bottom:var(--footer-height,40px)}@media print{.ross-project-credit{display:none!important}}</style>
+<!-- ross-project-source:end -->
+</head>
+<body><div class="public-demo-banner"><b>公开演示</b> · 全部指标为虚构样本，不展示协会实时状态。<a href="../ai-portal/">工作门户</a> · <a href="../ai-weekly/">周报协作</a> · <a href="/ross-explorations/">返回个人探索</a></div>
+  <div class="dashboard-app" id="dashboard-app">
+    <header class="report-header">
+      <a class="brand-lockup" href="#overview" aria-label="返回驾驶舱总览">
+        <img src="./assets/public-demo.svg" alt="AI协会公开演示" width="300" height="67" />
+        <span aria-hidden="true"></span>
+        <strong>AI协会 · 运营自动化驾驶舱</strong>
+      </a>
+
+      <nav class="view-tabs" aria-label="驾驶舱页面" role="tablist">
+        <button type="button" role="tab" aria-selected="true" aria-controls="view-overview" data-view-target="overview">总览</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="view-operations" data-view-target="operations">日常运营</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="view-workflows" data-view-target="workflows">专项工作</button>
+      </nav>
+
+      <div class="header-actions">
+        <span id="freshness" class="freshness" aria-live="polite">正在读取公开样本</span>
+        <button id="method-button" class="icon-action" type="button" aria-label="查看证据口径" title="查看证据口径">
+          <i data-lucide="book-open-check" aria-hidden="true"></i>
+        </button>
+        <button id="refresh-button" class="refresh-action" type="button">
+          <i data-lucide="refresh-cw" aria-hidden="true"></i>
+          <span>重新读取</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="error-banner" class="error-banner" role="alert" hidden>
+      <i data-lucide="circle-alert" aria-hidden="true"></i>
+      <span id="error-message">证据读取失败</span>
+      <button id="error-retry" type="button">重试</button>
+    </div>
+
+    <div id="preview-notice" class="preview-notice" role="status" hidden>
+      <i data-lucide="monitor-dot" aria-hidden="true"></i>
+      <span>当前为公开交互演示，全部指标为虚构合成数据，不连接生产服务器。</span>
+      <a class="action-link action-link--compact" href="../ai-portal/" target="_blank" rel="noopener noreferrer">体验工作门户<i data-lucide="external-link" aria-hidden="true"></i></a>
+    </div>
+
+    <main class="dashboard-stage">
+      <section id="view-overview" class="dashboard-view is-active" data-view="overview" role="tabpanel" aria-labelledby="overview-title" tabindex="-1">
+        <div class="view-frame">
+          <header class="view-intro overview-intro">
+            <div>
+              <h1 id="overview-title"><span class="headline-mark" aria-hidden="true"></span>演示AI如何辅助任务、提醒、跟进与知识沉淀形成运营闭环</h1>
+              <p>AI运营中枢连接企业微信、腾讯文档、智能表格、会议录音与专项Skill，把信息持续转化为行动和组织记忆。</p>
+            </div>
+            <div class="intro-tools">
+              <div class="evidence-stamp">
+                <span>示例指标</span>
+                <strong id="overview-source-date">读取中</strong>
+              </div>
+              <button class="motion-toggle" type="button" data-motion-toggle="overview" aria-pressed="false">
+                <i class="motion-icon--pause" data-lucide="pause" aria-hidden="true"></i><i class="motion-icon--play" data-lucide="play" aria-hidden="true"></i><span>暂停动效</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="mechanism-grid" data-flow="overview" tabindex="0" aria-label="AI协会运营自动化机制，聚焦或悬停可暂停动效">
+            <section class="flow-lane input-lane" aria-labelledby="input-title">
+              <h2 id="input-title">信息与任务来源</h2>
+              <div class="source-list">
+                <article class="flow-source evidence-detail-trigger" data-flow-step="0" data-evidence-section="collaboration" role="button" tabindex="0" aria-label="查看企业微信协作证据详情">
+                  <img class="source-app-icon" src="./assets/wecom-app.svg" alt="" aria-hidden="true" />
+                  <div><strong>企业微信</strong><span>群聊和私聊</span></div>
+                  <b id="overview-user-turns">读取中</b>
+                  <span class="evidence-tag evidence-tag--live">示例数据</span>
+                </article>
+                <article class="flow-source evidence-detail-trigger" data-flow-step="1" data-evidence-section="projects" role="button" tabindex="0" aria-label="查看腾讯文档项目证据详情">
+                  <img class="source-app-icon" src="./assets/tencent-docs-app.png" alt="" aria-hidden="true" />
+                  <div><strong>腾讯文档</strong><span>智能表格和文档</span></div>
+                  <b id="overview-business-records">读取中</b>
+                  <span class="evidence-tag evidence-tag--live">示例数据</span>
+                </article>
+                <article class="flow-source" data-flow-step="2">
+                  <span class="source-app-icon source-app-icon--recorder" aria-hidden="true"><i data-lucide="audio-lines"></i></span>
+                  <div><strong>会议录音</strong><span>AI转写机制</span></div>
+                  <b>流程输入</b>
+                  <span class="evidence-tag evidence-tag--missing">暂缺数据</span>
+                </article>
+                <article class="flow-source" data-flow-step="3">
+                  <span class="source-app-icon source-app-icon--tasks" aria-hidden="true"><i data-lucide="clipboard-list"></i></span>
+                  <div><strong>项目任务</strong><span>协会AI项目</span></div>
+                  <b id="overview-projects">读取中</b>
+                  <span class="evidence-tag evidence-tag--history">示例数据</span>
+                </article>
+              </div>
+            </section>
+
+            <section class="hermes-spine" aria-labelledby="hermes-title">
+              <div class="hermes-heading">
+                <span class="hermes-symbol" aria-hidden="true"><i data-lucide="bot"></i></span>
+                <div><h2 id="hermes-title">AI运营中枢</h2><p>以示例调度器+Deepseek为核心的AGENT框架</p></div>
+              </div>
+              <ol class="hermes-stages">
+                <li data-flow-step="4"><i data-lucide="brain-circuit" aria-hidden="true"></i><span>理解上下文</span></li>
+                <li data-flow-step="5"><i data-lucide="crosshair" aria-hidden="true"></i><span>判断优先级</span></li>
+                <li data-flow-step="6"><i data-lucide="box" aria-hidden="true"></i><span>调用专项Skill</span></li>
+                <li data-flow-step="7"><i data-lucide="play" aria-hidden="true"></i><span>执行动作</span></li>
+                <li data-flow-step="8"><i data-lucide="file-output" aria-hidden="true"></i><span>回写证据</span></li>
+              </ol>
+              <div class="hermes-state evidence-detail-trigger" data-evidence-section="runtime" role="button" tabindex="0" aria-label="查看 AI运营中枢运行证据详情">
+                <span class="state-signal state-signal--live" aria-hidden="true"></span>
+                <strong id="hermes-runtime-state">读取中</strong>
+                <span id="hermes-wecom-state">连接状态读取中</span>
+              </div>
+            </section>
+
+            <section class="flow-lane output-lane" aria-labelledby="output-title">
+              <h2 id="output-title">自动执行与成果输出</h2>
+              <div class="output-list">
+                <article data-flow-step="9"><i data-lucide="send" aria-hidden="true"></i><span>任务下达与提醒</span><b class="evidence-tag evidence-tag--live">示例数据</b></article>
+                <article data-flow-step="10"><i data-lucide="bell-ring" aria-hidden="true"></i><span>进度督办与跟进</span><b class="evidence-tag evidence-tag--live">示例数据</b></article>
+                <a id="overview-meeting-link" class="output-link" data-board-link="minutes" href="../ai-portal/" target="_blank" rel="noopener noreferrer" aria-label="查看示例资料，页面数量读取中">
+                  <article data-flow-step="11"><i data-lucide="notebook-tabs" aria-hidden="true"></i><span class="output-copy"><span>会议纪要与确认</span><small id="overview-meeting-composition">页面构成读取中</small></span><strong id="overview-meeting-minutes">读取中</strong><b class="evidence-tag evidence-tag--history">示例数据</b></article>
+                </a>
+                <article class="evidence-detail-trigger" data-flow-step="12" data-evidence-section="knowledge" role="button" tabindex="0" aria-label="查看知识沉淀证据详情"><i data-lucide="library" aria-hidden="true"></i><span>知识沉淀</span><strong id="overview-knowledge-files">读取中</strong><b class="evidence-tag evidence-tag--history">示例数据</b></article>
+                <article data-flow-step="13"><i data-lucide="panels-top-left" aria-hidden="true"></i><span>领导汇报网页</span><b class="evidence-tag evidence-tag--live">示例数据</b></article>
+              </div>
+            </section>
+          </div>
+
+          <div class="feedback-loop" data-flow-step="14" tabindex="0" aria-label="知识反馈闭环，聚焦或悬停可暂停动效">
+            <svg viewBox="0 0 1200 82" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="feedback-gradient" x1="1" y1="0" x2="0" y2="0">
+                  <stop offset="0" stop-color="#c8152d" />
+                  <stop offset="0.55" stop-color="#f59b00" />
+                  <stop offset="1" stop-color="#f8c20a" />
+                </linearGradient>
+                <marker id="feedback-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#f8c20a"></path>
+                </marker>
+              </defs>
+              <path d="M1125,13 C960,74 310,76 74,18" fill="none" stroke="url(#feedback-gradient)" stroke-width="5" stroke-linecap="round" marker-end="url(#feedback-arrow)"></path>
+              <path d="M1105,26 C900,80 340,80 96,31" fill="none" stroke="url(#feedback-gradient)" stroke-width="2" opacity="0.3"></path>
+            </svg>
+            <div><strong>知识反馈闭环</strong><span>结果沉淀为可检索、可复用的组织记忆，再次进入判断和督办</span></div>
+          </div>
+
+          <div class="overview-evidence-strip" aria-label="运行证据摘要">
+            <article>
+              <i data-lucide="clipboard-check" aria-hidden="true"></i>
+              <div><span>任务执行</span><strong><b id="summary-execution-total">读取中</b> 次</strong><small id="summary-execution-states">正在读取状态</small></div>
+            </article>
+            <article>
+              <i data-lucide="folder-kanban" aria-hidden="true"></i>
+              <div><span>项目台账</span><strong><b id="summary-project-count">读取中</b> 项</strong><small id="summary-responsibility">正在读取责任链</small></div>
+            </article>
+            <article>
+              <i data-lucide="book-copy" aria-hidden="true"></i>
+              <div><span>知识沉淀</span><strong><b id="summary-snapshot-count">读取中</b> 份快照</strong><small id="summary-knowledge-counts">正在读取知识证据</small></div>
+            </article>
+            <article class="summary-alert evidence-detail-trigger" data-evidence-section="runtime" data-detail-mode="alerts" role="button" tabindex="0" aria-label="查看待核查事项、问题描述和处理建议">
+              <i data-lucide="triangle-alert" aria-hidden="true"></i>
+              <div><span>异常</span><strong><b id="summary-error-count">读取中</b> 项待核查</strong><small id="summary-error-hint">点击查看问题与处理建议</small></div>
+            </article>
+          </div>
+
+          <footer class="view-footnote">口径：公开演示合成样本。无法核验的结果不推算、不补写。</footer>
+        </div>
+      </section>
+
+      <section id="view-operations" class="dashboard-view" data-view="operations" role="tabpanel" aria-labelledby="operations-title" tabindex="-1" hidden>
+        <div class="view-frame">
+          <header class="view-intro operations-intro">
+            <div><h1 id="operations-title">日常运营闭环</h1><p>让分散在群聊、文档与表格中的信息，自动进入任务、提醒、跟进与知识沉淀。</p></div>
+            <div class="intro-tools">
+              <div class="evidence-legend" aria-label="证据状态图例">
+                <span class="legend-live">示例数据</span><span class="legend-history">示例数据</span><span class="legend-missing">暂缺数据</span>
+              </div>
+              <button class="motion-toggle" type="button" data-motion-toggle="operations" aria-pressed="false">
+                <i class="motion-icon--pause" data-lucide="pause" aria-hidden="true"></i><i class="motion-icon--play" data-lucide="play" aria-hidden="true"></i><span>暂停动效</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="operations-flow" data-flow="operations" tabindex="0" aria-label="日常运营五步闭环，聚焦或悬停可暂停动效">
+            <article class="operation-step" data-flow-step="0">
+              <header><b>1</b><h2>信息进入</h2><span class="evidence-tag evidence-tag--live">示例数据</span></header>
+              <div class="operation-icon"><i data-lucide="messages-square" aria-hidden="true"></i></div>
+              <div class="operation-detail"><dl><div><dt>企业微信群聊</dt><dd id="ops-group-turns">读取中</dd></div><div><dt>私聊</dt><dd id="ops-direct-turns">读取中</dd></div><div><dt>腾讯文档与智能表格</dt><dd>持续读取</dd></div></dl></div>
+            </article>
+            <article class="operation-step" data-flow-step="1">
+              <header><b>2</b><h2>AI理解</h2><span class="evidence-tag evidence-tag--live">示例数据</span></header>
+              <div class="operation-icon"><i data-lucide="brain-circuit" aria-hidden="true"></i></div>
+              <div class="operation-detail"><p>示例调度器读取上下文，识别责任人、完成情况与下一步动作。</p></div>
+            </article>
+            <article class="operation-step" data-flow-step="2">
+              <header><b>3</b><h2>任务生成</h2><span class="evidence-tag evidence-tag--live">示例数据</span></header>
+              <div class="operation-icon"><i data-lucide="list-checks" aria-hidden="true"></i></div>
+              <div class="operation-detail"><p>任务下达、提醒、跟进</p><strong id="ops-task-states">读取中</strong></div>
+            </article>
+            <article class="operation-step" data-flow-step="3">
+              <header><b>4</b><h2>知识沉淀</h2><span class="evidence-tag evidence-tag--history">示例数据</span></header>
+              <div class="operation-icon"><i data-lucide="library" aria-hidden="true"></i></div>
+              <div class="operation-detail"><dl><div><dt>业务快照</dt><dd id="ops-snapshot-count">读取中</dd></div><div><dt>同步报告</dt><dd id="ops-report-count">读取中</dd></div><div><dt>知识文件</dt><dd id="ops-knowledge-count">读取中</dd></div></dl></div>
+            </article>
+            <article class="operation-step" data-flow-step="4">
+              <header><b>5</b><h2>反馈下一轮</h2><span class="evidence-tag evidence-tag--history">示例闭环</span></header>
+              <div class="operation-icon operation-icon--loop"><i data-lucide="refresh-ccw" aria-hidden="true"></i></div>
+              <div class="operation-detail"><p>待办和项目进度再次进入示例调度器，驱动下一轮判断与执行。</p></div>
+            </article>
+          </div>
+
+          <div class="operations-ribbon" aria-hidden="true"><span>信息捕获</span><span>语义理解</span><span>任务执行</span><span>结果沉淀</span><span>反馈闭环</span></div>
+
+          <div class="operations-lower">
+            <section class="evidence-ledger" aria-labelledby="ledger-title">
+              <header><h2 id="ledger-title">运营证据台账</h2><span>示例</span></header>
+              <div class="ledger-row"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i><strong>执行观测</strong><b id="ledger-executions">读取中</b><span id="ledger-execution-detail">正在读取</span><small>任务执行日志</small></div>
+              <div class="ledger-row"><i data-lucide="folder-kanban" aria-hidden="true"></i><strong>项目覆盖</strong><b id="ledger-projects">读取中</b><span id="ledger-project-detail">正在读取</span><small>智能表格快照</small></div>
+              <div class="ledger-row"><i data-lucide="contact-round" aria-hidden="true"></i><strong>责任链完整度</strong><b id="ledger-owner">读取中</b><span id="ledger-owner-detail">正在读取</span><small>项目台账字段</small></div>
+              <div class="ledger-row"><i data-lucide="message-circle-more" aria-hidden="true"></i><strong>沟通覆盖</strong><b id="ledger-turns">读取中</b><span id="ledger-turn-detail">正在读取</span><small>企微去标识化记录</small></div>
+            </section>
+
+            <aside class="executive-conclusion">
+              <header><i data-lucide="flag" aria-hidden="true"></i><h2>从复杂逻辑到一眼看懂</h2></header>
+              <blockquote>不是等待人工汇总，而是由AI持续读取、判断、执行、回写。</blockquote>
+              <div class="conclusion-caveat"><i data-lucide="triangle-alert" aria-hidden="true"></i><span>发送和已读回执暂缺，效果结果不推算。</span></div>
+              <a class="action-link action-link--primary" data-board-link="ops" href="../ai-portal/" target="_blank" rel="noopener noreferrer">打开AI协会运营系统<i data-lucide="external-link" aria-hidden="true"></i></a>
+            </aside>
+          </div>
+
+          <footer class="view-footnote">口径：公开演示合成样本。成熟度阶段不等于实际工期完成率。</footer>
+        </div>
+      </section>
+
+      <section id="view-workflows" class="dashboard-view" data-view="workflows" data-mobile-workflow="meeting" role="tabpanel" aria-labelledby="workflows-title" tabindex="-1" hidden>
+        <div class="view-frame">
+          <header class="view-intro workflows-intro">
+            <div><h1 id="workflows-title">专项工作闭环</h1><p>示例展示 AI 如何参与周例会与协会周报；当前公开页面不执行实际生产任务。</p></div>
+            <div class="intro-tools">
+              <div class="evidence-legend" aria-label="证据状态图例">
+                <span class="legend-live">示例数据</span><span class="legend-history">示例数据</span><span class="legend-missing">暂缺数据</span>
+              </div>
+              <button class="motion-toggle" type="button" data-motion-toggle="workflows" aria-pressed="false">
+                <i class="motion-icon--pause" data-lucide="pause" aria-hidden="true"></i><i class="motion-icon--play" data-lucide="play" aria-hidden="true"></i><span>暂停动效</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="mobile-workflow-tabs" role="tablist" aria-label="专项工作选择">
+            <button type="button" role="tab" aria-selected="true" data-workflow-target="meeting">每周周例会</button>
+            <button type="button" role="tab" aria-selected="false" data-workflow-target="weekly">AI协会周报</button>
+          </div>
+
+          <div class="specialty-layout">
+            <section class="workflow-lane meeting-lane" data-workflow="meeting" aria-labelledby="meeting-title">
+              <header class="workflow-title"><i data-lucide="users-round" aria-hidden="true"></i><h2 id="meeting-title">每周周例会</h2></header>
+              <ol class="meeting-flow" data-flow="meeting" tabindex="0" aria-label="周例会自动化流程，聚焦或悬停可暂停动效">
+                <li data-flow-step="0"><span><i data-lucide="mic" aria-hidden="true"></i></span><strong>会议录音</strong></li>
+                <li data-flow-step="1"><span><i data-lucide="audio-waveform" aria-hidden="true"></i></span><strong>AI转写</strong></li>
+                <li data-flow-step="2"><span><i data-lucide="notebook-pen" aria-hidden="true"></i></span><strong>专属Skill<br />整理纪要</strong></li>
+                <li data-flow-step="3"><span><i data-lucide="file-check-2" aria-hidden="true"></i></span><strong>腾讯文档<br />确认页</strong></li>
+                <li data-flow-step="4"><span><i data-lucide="clipboard-check" aria-hidden="true"></i></span><strong>生成下周<br />督办事项</strong></li>
+                <li data-flow-step="5"><span><i data-lucide="book-open" aria-hidden="true"></i></span><strong>沉淀知识库</strong></li>
+              </ol>
+              <div class="meeting-evidence">
+                <div><span>会议与决策来源</span><b class="evidence-tag evidence-tag--history">示例数据</b></div>
+                <div><span>AI转写完成情况</span><b class="evidence-tag evidence-tag--missing">暂缺数据</b></div>
+                <div><span>确认、发送、阅读回执</span><b class="evidence-tag evidence-tag--missing">暂缺数据</b></div>
+              </div>
+              <div class="meeting-result evidence-detail-trigger" data-evidence-section="meeting" role="button" tabindex="0" aria-label="查看周例会证据详情">
+                <i data-lucide="calendar-check" aria-hidden="true"></i>
+                <strong id="meeting-date">读取中</strong>
+                <span id="meeting-counts">正在读取会议成果</span>
+                <b class="evidence-tag evidence-tag--history">示例数据</b>
+              </div>
+              <p class="workflow-note">会议纪要不是终点，而是下一周督办的输入。</p>
+              <a class="action-link action-link--outline workflow-link" data-board-link="minutes" href="../ai-portal/" target="_blank" rel="noopener noreferrer">查看示例资料<i data-lucide="external-link" aria-hidden="true"></i></a>
+            </section>
+
+            <section class="workflow-lane weekly-lane" data-workflow="weekly" aria-labelledby="weekly-title">
+              <header class="workflow-title"><i data-lucide="newspaper" aria-hidden="true"></i><h2 id="weekly-title">每周AI新闻</h2></header>
+              <div class="weekly-funnel" data-flow="weekly" tabindex="0" aria-label="周报生产漏斗，聚焦或悬停可暂停动效">
+                <article data-flow-step="0"><strong id="weekly-candidates">读取中</strong><span>生产候选</span></article>
+                <article data-flow-step="1"><strong id="weekly-hard-gate">读取中</strong><span>硬门槛通过</span></article>
+                <article data-flow-step="2"><strong id="weekly-system-selected">读取中</strong><span>人工待选</span></article>
+                <article data-flow-step="3"><strong id="weekly-final">读取中</strong><span>最终保留</span></article>
+                <article data-flow-step="4"><strong id="weekly-artifacts">读取中</strong><span>类成果</span></article>
+              </div>
+              <div class="weekly-outputs">
+                <h3>五类成果输出</h3>
+                <ul><li>Word周报</li><li>评分Excel</li><li>HTML领导摘要</li><li>微信摘要草稿</li><li>证据包</li></ul>
+              </div>
+              <div class="weekly-history evidence-detail-trigger" data-evidence-section="weekly" role="button" tabindex="0" aria-label="查看协会周报证据详情">
+                <div><i data-lucide="archive" aria-hidden="true"></i><span id="weekly-rolling">读取中</span><b class="evidence-tag evidence-tag--history">示例数据</b></div>
+                <div><i data-lucide="refresh-ccw-dot" aria-hidden="true"></i><span id="weekly-preference">读取中</span><b class="evidence-tag evidence-tag--history">示例数据</b></div>
+              </div>
+              <p class="workflow-note">AI承担筛选、核验、组装与学习，人负责最终确认。</p>
+              <a class="action-link action-link--primary workflow-link" data-board-link="weekly" href="../ai-weekly/" target="_blank" rel="noopener noreferrer">进入周报系统<i data-lucide="external-link" aria-hidden="true"></i></a>
+            </section>
+          </div>
+
+          <div class="mechanism-comparison" aria-labelledby="comparison-title">
+            <header><h2 id="comparison-title">两条专项链路使用同一套闭环机制</h2></header>
+            <div class="comparison-head"><span>专项链路</span><span>输入</span><span>AI加工</span><span>人工确认</span><span>行动回写</span><span>知识复用</span></div>
+            <div class="comparison-row"><strong>每周周例会</strong><span>录音</span><span>转写和Skill</span><span>成员确认<br /><small>回执暂缺</small></span><span id="comparison-todos">读取中</span><span>下周督办</span></div>
+            <div class="comparison-row"><strong>AI协会周报</strong><span id="comparison-input">读取中</span><span>AI核心池和硬门槛</span><span id="comparison-final">读取中</span><span id="comparison-artifacts">读取中</span><span id="comparison-preference">读取中</span></div>
+          </div>
+
+          <aside class="workflow-conclusion ai-evolution" aria-labelledby="ai-evolution-title">
+            <header class="ai-evolution-header">
+              <div>
+                <span>AI应用演进示例</span>
+                <h2 id="ai-evolution-title">AI Plus → AI First → AI Native</h2>
+              </div>
+              <p>从单点辅助，到工作流重构，再到业务原生。</p>
+            </header>
+            <ol class="ai-evolution-path">
+              <li class="ai-evolution-stage ai-evolution-stage--plus">
+                <span>工具增强</span>
+                <strong>AI Plus</strong>
+                <h3>AI辅助写稿</h3>
+                <p>沿用原有流程，由人发起和串联，AI只完成局部内容。</p>
+              </li>
+              <li class="ai-evolution-stage ai-evolution-stage--first">
+                <span>工作流重构</span>
+                <strong>AI First</strong>
+                <h3>以AI为中心重整报告工作流</h3>
+                <p>AI贯穿采集、筛选、生成与回写，人工负责关键判断和最终确认。</p>
+              </li>
+              <li class="ai-evolution-stage ai-evolution-stage--native">
+                <span>原生系统</span>
+                <strong>AI Native</strong>
+                <h3>业务围绕AI持续运行</h3>
+                <p>数据、动作和反馈天然连成闭环，结果自动驱动下一轮业务。</p>
+              </li>
+            </ol>
+            <footer class="ai-evolution-summary">
+              <i data-lucide="shield-check" aria-hidden="true"></i>
+              <strong>本页展示的专项工作，已从“辅助写稿”走向“进入生产链条并形成反馈闭环”。</strong>
+            </footer>
+          </aside>
+          <footer class="view-footnote">演示边界：流程动画和合成指标用于说明设计思路，不证明后台已自动执行。</footer>
+        </div>
+      </section>
+    </main>
+
+    <footer class="global-footer">
+      <span>仅展示虚构合成数据，不展示群聊正文、私聊正文和人员身份。</span>
+      <span id="global-data-status">证据状态读取中</span>
+    </footer>
+  </div>
+
+  <dialog id="evidence-dialog" class="evidence-dialog" aria-labelledby="evidence-dialog-title">
+    <div class="dialog-shell">
+      <header><div><h2 id="evidence-dialog-title">证据口径与数据边界</h2><p>每个数字都对应示例数据、示例数据或暂缺数据。</p></div><button id="dialog-close" class="icon-action" type="button" aria-label="关闭"><i data-lucide="x" aria-hidden="true"></i></button></header>
+      <div id="source-inventory" class="source-inventory"></div>
+      <section><h3>当前限制</h3><ul id="limitations-list"></ul></section>
+      <section><h3>数据保护</h3><p id="privacy-note">仅展示虚构合成数据。</p></section>
+    </div>
+  </dialog>
+
+  <dialog id="detail-drawer" class="detail-drawer" aria-labelledby="detail-drawer-title" aria-describedby="detail-drawer-status">
+    <div class="detail-drawer-shell">
+      <header class="detail-drawer-header">
+        <div>
+          <span id="detail-drawer-eyebrow">证据详情</span>
+          <h2 id="detail-drawer-title">正在读取</h2>
+        </div>
+        <button id="detail-drawer-close" class="icon-action" type="button" aria-label="关闭详情抽屉"><i data-lucide="x" aria-hidden="true"></i></button>
+      </header>
+      <div id="detail-drawer-status" class="detail-drawer-status" role="status" aria-live="polite"></div>
+      <div id="detail-drawer-content" class="detail-drawer-content" hidden>
+        <section aria-labelledby="detail-source-title">
+          <h3 id="detail-source-title">来源</h3>
+          <dl class="detail-facts">
+            <div><dt>来源名称</dt><dd id="detail-source-label">暂缺</dd></div>
+            <div><dt>来源类型</dt><dd id="detail-source-kind">暂缺</dd></div>
+            <div><dt>访问边界</dt><dd id="detail-source-access">暂缺</dd></div>
+          </dl>
+        </section>
+        <section aria-labelledby="detail-freshness-title">
+          <h3 id="detail-freshness-title">时间窗与证据状态</h3>
+          <dl class="detail-facts">
+            <div><dt>证据状态</dt><dd id="detail-freshness-status">暂缺</dd></div>
+            <div><dt>源更新时间</dt><dd id="detail-source-updated">暂缺</dd></div>
+            <div><dt>统计窗口</dt><dd id="detail-window">暂缺</dd></div>
+          </dl>
+        </section>
+        <section aria-labelledby="detail-definition-title">
+          <h3 id="detail-definition-title">口径</h3>
+          <p id="detail-definition">暂缺</p>
+        </section>
+        <section id="detail-alerts-section" class="detail-alerts-section" aria-labelledby="detail-alerts-title" hidden>
+          <h3 id="detail-alerts-title">待核查事项</h3>
+          <div id="detail-alert-list" class="detail-alert-list"></div>
+        </section>
+        <section aria-labelledby="detail-metrics-title">
+          <h3 id="detail-metrics-title">指标</h3>
+          <dl id="detail-metrics" class="detail-metrics"></dl>
+        </section>
+        <section aria-labelledby="detail-limitations-title">
+          <h3 id="detail-limitations-title">限制</h3>
+          <ul id="detail-limitations"></ul>
+        </section>
+        <a id="detail-source-link" class="action-link action-link--primary detail-source-link" href="#" target="_blank" rel="noopener noreferrer" hidden>打开已核验来源<i data-lucide="external-link" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript><p class="no-script">此驾驶舱需要启用JavaScript展示交互示例。</p></noscript>
+  <script src="./vendor/lucide.min.js?v=0.468.0" defer></script>
+  <script src="./preview-data.js?v=20260820-comments-v1" defer></script>
+  <script src="./app.js?v=20260820-comments-v1" defer></script>
+<!-- ross-project-credit:start -->
+<details class="ross-project-credit"><summary>项目出处 · AI战略小咨询</summary><p>AI 协会运营示例用合成数据展示项目进展、学习方向与协作动态。 AI战略小咨询（王怡茗 / Ross Wang） 收录于《<a href="https://aiross.wang/projects/ai-association">AI 协会实时工作台 · 项目说明</a>》。<a href="https://aiross.wang/projects/ai-association.md">Markdown 引用资料</a> · <a href="https://space.bilibili.com/22088718">哔哩哔哩</a> · <a href="https://github.com/wym671222-cyber">GitHub</a></p></details>
+<!-- ross-project-credit:end -->
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tiles.maps.eox.at https://tile.openstreetmap.org; base-uri 'none'; form-action 'none'">
+  <title>景区位置地图</title>
+  <link rel="stylesheet" href="./leaflet/leaflet.css">
+  <link rel="stylesheet" href="./map.css">
+  <script defer src="./leaflet/leaflet.js"></script>
+  <script type="module" src="./map.js"></script>
+</head>
+<body>
+  <div id="viewer" role="region" aria-label="景区位置，可拖动和缩放"></div>
+  <div class="layers" role="group" aria-label="底图">
+    <button id="satellite" type="button" aria-pressed="true">卫星图</button>
+    <button id="street" type="button" aria-pressed="false">街道图</button>
+  </div>
+  <div class="message" role="status"><span id="status">正在载入底图…</span><button id="retry" hidden type="button">重试</button></div>
+</body>
+</html>

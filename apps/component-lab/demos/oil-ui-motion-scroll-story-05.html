@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视差层次</title>
+<!-- MIT License
+
+Copyright (c) 2026 oil-oil
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<style>
+:root {
+  /* snap：开关、选中滑块、勾选、小控件换位；过冲 0% */
+  --spring-snap: linear(0, 0.0543, 0.1756, 0.3201, 0.4626, 0.59, 0.697, 0.7828, 0.8491, 0.8987, 0.9346, 0.9598, 0.977, 0.9883, 1);
+  --spring-snap-duration: 229ms;
+  /* glide：面板、抽屉、气泡、展开收起；过冲 0% */
+  --spring-glide: linear(0, 0.0246, 0.0841, 0.1626, 0.2493, 0.3371, 0.4216, 0.5002, 0.5716, 0.6352, 0.6912, 0.7399, 0.7819, 0.8178, 0.8483, 0.8741, 0.8958, 0.9139, 0.9291, 0.9417, 0.9521, 0.9608, 0.9679, 0.9738, 0.9786, 0.9826, 0.9858, 0.9885, 0.9906, 0.9924, 0.9939, 1);
+  --spring-glide-duration: 497ms;
+  /* flow：视图切换、大面积位移、首屏主角；过冲 0% */
+  --spring-flow: linear(0, 0.0177, 0.0621, 0.123, 0.1927, 0.2662, 0.3397, 0.4107, 0.4778, 0.54, 0.5969, 0.6483, 0.6943, 0.7353, 0.7714, 0.8032, 0.831, 0.8552, 0.8762, 0.8943, 0.91, 0.9234, 0.935, 0.9448, 0.9533, 0.9605, 0.9666, 0.9718, 0.9762, 0.9799, 0.9831, 0.9858, 0.9881, 0.99, 0.9916, 0.9929, 0.9941, 1);
+  --spring-flow-duration: 592ms;
+  /* pop：只给小物件：徽章、点赞、成功标记；过冲 5.4% */
+  --spring-pop: linear(0, 0.0424, 0.1461, 0.2814, 0.4268, 0.5671, 0.6931, 0.7997, 0.8852, 0.9501, 0.9965, 1.027, 1.0449, 1.0529, 1.054, 1.0504, 1.0441, 1.0365, 1.0286, 1.0212, 1.0147, 1.0092, 1);
+  --spring-pop-duration: 351ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-exit: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:#242922;background:#f4f4ee;font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+.oil-heading{max-width:630px;padding:clamp(18px,4vh,40px) 20px 0;margin:auto}
+.oil-heading h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.04em;margin:0}.oil-heading p{margin:6px 0;color:#62695f}
+.oil-canvas{min-height:64vh;padding:16px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.oil-canvas>*{max-width:100%}
+.oil-restart{display:block;margin:6px auto 18px;border:1px solid #cbd0c4;background:transparent;color:#475144;padding:5px 12px;border-radius:20px;cursor:pointer}
+.scroll-scene .oil-canvas{display:block;padding:0;margin:auto;width:min(760px,100%)}.scroll-scene:has(#onetake) .oil-canvas{width:100%}
+html[data-mode="mini"] .oil-heading,html[data-mode="mini"] .oil-restart{display:none}
+html[data-mode="mini"] .oil-canvas{min-height:100dvh;padding:6px}
+html[data-mode="mini"] .scroll-scene .oil-canvas{padding:0}
+button,input,select{font-family:inherit}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #538879;outline-offset:2px}
+</style>
+<style>
+.depth-sec { position: relative; height: 200vh; border: 1px solid #e4e4e7; border-radius: 14px; background: #faf8f1; }
+.depth-sticky { position: sticky; top: 0; height: 210px; padding: 14px; display: grid; grid-template-rows: auto 1fr; gap: 10px; overflow: hidden; }
+.depth-nav { display: flex; justify-content: space-between; align-items: center; height: 32px; border-bottom: 1px solid #e4e4e7; }
+.depth-wordmark { display: inline-block; font-size: 28px; font-weight: 800; letter-spacing: 0.08em; color: #18181b; transform-origin: left top; transform: translate(0, 34px) scale(1); transition: transform 260ms var(--ease-out); }
+.depth-toggle { padding: 5px 11px; border: 0; border-radius: 7px; background: #18181b; color: #fff; font: inherit; font-size: 12px; cursor: pointer; transition: scale 100ms var(--ease-out); }
+.depth-toggle:active { scale: 0.96; }
+.depth-stage { position: relative; padding-top: 32px; display: grid; gap: 6px; }
+.depth-bg, .depth-mid, .depth-fg { padding: 8px 12px; border-radius: 8px; font-size: 12px; transition: translate 260ms var(--ease-out); }
+.depth-bg { background: #ece8dc; color: #71717a; }
+.depth-mid { background: #dce3dd; color: #22302a; margin-left: 12px; }
+.depth-fg { background: #fff; color: #18181b; border: 1px solid #d4d4d8; margin-left: 24px; box-shadow: 0 6px 16px rgba(0,0,0,.06); }
+@media (prefers-reduced-motion: reduce) { .depth-sec { height: auto; } .depth-wordmark { transform: translate(0, 0) scale(0.48) !important; transition: none; } .depth-bg, .depth-mid, .depth-fg { translate: 0 0 !important; transition: none; } }
+</style>
+<style id="oil-reduced" media="(prefers-reduced-motion: reduce)">
+ .depth-sec { height: auto; } .depth-wordmark { transform: translate(0, 0) scale(0.48) !important; transition: none; } .depth-bg, .depth-mid, .depth-fg { translate: 0 0 !important; transition: none; } 
+*,*::before,*::after{animation-iteration-count:1!important;animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+</style>
+</head>
+<body class="scroll-scene">
+<header class="oil-heading"><h1>视差层次</h1><p>首屏满版品牌字标随滚动沿路径缩进顶栏成为导航标志，同时前景卡片与背景纹理以克制的速度差拉开景深，让出首屏舞台。</p></header>
+<main class="oil-canvas" aria-label="视差层次互动示例">
+<section class="depth-sec" id="depth-sec">
+  <div class="depth-sticky">
+    <header class="depth-nav">
+      <span class="depth-wordmark">ATELIER</span>
+      <button class="depth-toggle" type="button">模拟滚入顶栏</button>
+    </header>
+    <div class="depth-stage">
+      <div class="depth-bg">远景层 · 宣纸肌理（-4px）</div>
+      <div class="depth-mid">中景层 · 展厅主视觉（-12px）</div>
+      <div class="depth-fg">前景层 · 首屏导览卡（-24px）</div>
+    </div>
+  </div>
+</section>
+</main><button type="button" class="oil-restart">重置演示</button>
+<script>
+(() => {
+const root = document.documentElement;
+const query = new URLSearchParams(location.search);
+if (query.get('mode') === 'mini') root.dataset.mode = 'mini';
+root.dataset.effect = String(42);
+const source = '<!doctype html>' + root.outerHTML;
+const systemPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const oilReduced = () => root.dataset.labReduced === 'true' || systemPreference.matches;
+function restart(parentReduced = root.dataset.labReduced === 'true') {
+  const clean = new DOMParser().parseFromString(source, 'text/html').documentElement;
+  clean.dataset.labReduced = String(parentReduced);
+  document.open(); document.write('<!doctype html>' + clean.outerHTML); document.close();
+}
+if (oilReduced()) document.getElementById('oil-reduced').media = 'all';
+systemPreference.addEventListener('change', () => restart(), {once:true});
+addEventListener('message', ({source: sender, data}) => {
+  if (sender !== parent || data?.channel !== 'frontend-slides-lab' || data.action !== 'motion' || typeof data.value !== 'boolean') return;
+  if (data.value !== (root.dataset.labReduced === 'true')) restart(data.value);
+});
+document.querySelector('.oil-restart').addEventListener('click', () => restart());
+(() => {
+const { scrub, ease, lerp } = (() => {
+const reduced = () => oilReduced();
+
+function scrub(section, render, { follow = 0.16, still = 0.45 } = {}) {
+  if (reduced()) { render(still); return () => {}; }
+  let target = 0, current = 0, raf = 0;
+  const progress = () => { const r = section.getBoundingClientRect(); const span = r.height - innerHeight; return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0; };
+  const loop = () => {
+    current += (target - current) * follow;
+    if (Math.abs(target - current) < 0.0005) current = target;
+    render(current);
+    raf = current === target ? 0 : requestAnimationFrame(loop);
+  };
+  const onScroll = () => { target = progress(); if (!raf) raf = requestAnimationFrame(loop); };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+  render(current);
+  return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+}
+
+const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+const lerp = (a, b, t) => a + (b - a) * t;
+return { scrub, ease, lerp };
+})();
+
+document.querySelectorAll('.depth-sec').forEach((sec) => {
+  const mark = sec.querySelector('.depth-wordmark');
+  const bg = sec.querySelector('.depth-bg');
+  const mid = sec.querySelector('.depth-mid');
+  const fg = sec.querySelector('.depth-fg');
+  const render = (p) => {
+    const t = ease(p);
+    mark.style.transform = `translate(0, ${lerp(34, 0, t).toFixed(1)}px) scale(${lerp(1, 0.48, t).toFixed(3)})`;
+    bg.style.translate = `0 ${lerp(0, -4, t).toFixed(1)}px`;
+    mid.style.translate = `0 ${lerp(0, -12, t).toFixed(1)}px`;
+    fg.style.translate = `0 ${lerp(0, -24, t).toFixed(1)}px`;
+  };
+  scrub(sec, render, { follow: 0.18, still: 1 });
+  let docked = false;
+  sec.querySelector('.depth-toggle').addEventListener('click', () => {
+    docked = !docked;
+    render(docked ? 1 : 0);
+  });
+});
+})();
+})();
+</script>
+</body>
+</html>

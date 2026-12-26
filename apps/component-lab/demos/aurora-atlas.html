@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>极光观测台</title>
+<style>
+  :root { color-scheme: dark; font: 13px/1.4 system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { position: relative; isolation: isolate; min-height: 100dvh; margin: 0; overflow: hidden; background: #060916; }
+  canvas { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; }
+  body::before { position: absolute; z-index: -1; inset: 0; content: ""; pointer-events: none; background: linear-gradient(0deg, #070b19ed 0%, #070b1944 30%, transparent 55%), linear-gradient(90deg, #06091675, transparent 65%); }
+  main { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(15px, 4vw, 34px); }
+  header { display: flex; align-items: center; gap: 8px; color: #e3f8f3; font-size: 10px; letter-spacing: .14em; }
+  header i { width: 7px; height: 7px; border-radius: 50%; background: #9cfdda; box-shadow: 0 0 14px #9cfdda; }
+  h1 { margin: auto 0 1px; color: #f2faf8; font: 400 clamp(29px, 7.4vw, 74px)/.95 Georgia, serif; letter-spacing: -.055em; }
+  p { margin: 6px 0 clamp(9px, 2vw, 21px); color: #d4e0e9; font-size: clamp(10px, 2vw, 12px); letter-spacing: .065em; }
+  .controls { display: flex; gap: 6px; }
+  button { min-height: 29px; padding: 3px 10px; border: 1px solid #c5e7e83e; border-radius: 999px; color: #e9f6f6; background: #0c182aa3; font: inherit; font-size: 11px; cursor: pointer; }
+  button[aria-pressed="true"] { border-color: #b5efe5; color: #102b2e; background: #caf7eb; }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .coords { position: absolute; right: clamp(15px, 4vw, 34px); bottom: clamp(16px, 4vw, 37px); color: #b6ccd3; font: 10px/1.4 ui-monospace, monospace; letter-spacing: .1em; }
+  @media (max-width: 390px) { .coords { display: none; } }
+</style>
+<body>
+  <canvas aria-hidden="true"></canvas>
+  <main>
+    <header><i aria-hidden="true"></i>北极圈观测中</header>
+    <h1>Aurora Atlas</h1>
+    <p>极光观测台</p>
+    <div class="controls" aria-label="极光颜色">
+      <button type="button" data-palette="0" aria-pressed="true">碧绿</button>
+      <button type="button" data-palette="1" aria-pressed="false">紫罗兰</button>
+    </div>
+    <span class="coords">69° 39′ N</span>
+  </main>
+<script>
+  const canvas = document.querySelector("canvas");
+  const ctx = canvas.getContext("2d");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const palettes = [
+    [[42, 215, 145], [82, 237, 217], [111, 128, 246]],
+    [[192, 105, 252], [110, 162, 242], [248, 121, 197]],
+  ];
+
+  function noise(n) {
+    const value = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+    return value - Math.floor(value);
+  }
+
+  const stars = Array.from({ length: 173 }, (_, i) => ({
+    x: noise(i + 8),
+    y: noise(i + 891) * .82,
+    radius: .23 + noise(i + 1772) ** 3 * 1.2,
+    opacity: .17 + noise(i + 5329) * .65,
+  }));
+
+  let w = 1, h = 1, palette = 0, frame = 0, lastFrame = -Infinity;
+  function resize() {
+    const bounds = canvas.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    w = bounds.width;
+    h = bounds.height;
+    const density = Math.min(2, devicePixelRatio || 1);
+    canvas.width = Math.round(w * density);
+    canvas.height = Math.round(h * density);
+    ctx.setTransform(density, 0, 0, density, 0, 0);
+    draw(0);
+  }
+
+  const rgba = (rgb, alpha) => "rgba(" + rgb.join(",") + "," + alpha + ")";
+
+  function drawRibbons(time) {
+    const colors = palettes[palette];
+    const columns = Math.min(Math.ceil(w), 520);
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    for (let band = 0; band < colors.length; band++) {
+      const rgb = colors[band];
+      const fade = (x) => Math.sin(Math.PI * x) ** .65;
+      for (let col = 0; col < columns; col++) {
+        const x = col / columns;
+        const sway = Math.sin(5.7 * x + .8 * band + time) * .112;
+        const wave = Math.sin(13.5 * x + .58 * band - time * .55) * .043;
+        const folds = Math.sin(24 * x + band + time * .41) * .017;
+        const y = h * (.57 - .47 * x + sway + wave + folds + band * .065);
+        const rise = h * (.19 + Math.sin(6 * x + band) * .08 + band * .039);
+        const fall = h * (.15 + band * .02);
+        const strength = fade(x) * (.56 + .44 * Math.sin(34 * x + band + time) ** 2);
+        const gradient = ctx.createLinearGradient(0, y - rise, 0, y + fall);
+        gradient.addColorStop(0, rgba(rgb, 0));
+        gradient.addColorStop(.36, rgba(rgb, strength * .20));
+        gradient.addColorStop(.62, rgba(rgb, strength * (band === 0 ? .77 : .42)));
+        gradient.addColorStop(.69, rgba(rgb, strength * .52));
+        gradient.addColorStop(1, rgba(rgb, 0));
+        ctx.fillStyle = gradient;
+        ctx.fillRect(w * x, y - rise, w / columns + .6, rise + fall);
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawRidge(points, color) {
+    ctx.beginPath();
+    ctx.moveTo(0, h);
+    for (const [x, y] of points) ctx.lineTo(x * w, y * h);
+    ctx.lineTo(w, h);
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function draw(time) {
+    const sky = ctx.createLinearGradient(0, 0, w * .6, h);
+    sky.addColorStop(0, "#070b19");
+    sky.addColorStop(.69, "#0b1532");
+    sky.addColorStop(1, "#253253");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+    const halo = ctx.createRadialGradient(w * .72, h * .29, 0, w * .72, h * .33, w * .52);
+    halo.addColorStop(0, rgba(palettes[palette][0], .19));
+    halo.addColorStop(1, rgba(palettes[palette][0], 0));
+    ctx.fillStyle = halo;
+    ctx.fillRect(0, 0, w, h);
+    for (const star of stars) {
+      ctx.fillStyle = "rgba(224,243,255," + star.opacity + ")";
+      ctx.beginPath();
+      ctx.arc(star.x * w, star.y * h, star.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    drawRibbons(time);
+    drawRidge([[0,.87],[.12,.85],[.18,.88],[.31,.83],[.40,.85],[.52,.78],[.58,.76],[.66,.81],[.76,.78],[.89,.72],[.95,.77],[1,.73]], "#18213c");
+    drawRidge([[0,.89],[.13,.93],[.25,.90],[.29,.92],[.42,.89],[.48,.91],[.58,.88],[.75,.92],[.89,.86],[1,.88]], "#0d152a");
+  }
+
+  function animate(timestamp) {
+    if (timestamp - lastFrame >= 40) {
+      draw(timestamp * .00052);
+      lastFrame = timestamp;
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  let labMotionReduced = false;
+
+  function updateMotion() {
+    cancelAnimationFrame(frame);
+    if (!reducedMotion.matches && !labMotionReduced && !document.hidden) frame = requestAnimationFrame(animate);
+    else draw(0);
+  }
+
+  document.querySelectorAll("[data-palette]").forEach(button => {
+    button.addEventListener("click", () => {
+      palette = Number(button.dataset.palette);
+      document.querySelectorAll("[data-palette]").forEach(option =>
+        option.setAttribute("aria-pressed", String(option === button)));
+      draw(lastFrame === -Infinity || reducedMotion.matches ? 0 : lastFrame * .00052);
+    });
+  });
+
+  new ResizeObserver(resize).observe(canvas);
+  reducedMotion.addEventListener("change", updateMotion);
+  window.addEventListener("message", (event) => {
+    if (event.source !== parent || event.data?.channel !== "frontend-slides-lab" || event.data.action !== "motion") return;
+    labMotionReduced = event.data.value === true;
+    updateMotion();
+  });
+  document.addEventListener("visibilitychange", updateMotion);
+  resize();
+  updateMotion();
+</script>
+</body>
+</html>

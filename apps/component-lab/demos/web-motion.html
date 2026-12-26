@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>机械键盘网页动效</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 14px/1.4 system-ui, -apple-system, sans-serif;
+    --ink: #251934;
+    --muted: #5c4f69;
+    --edge: #c9bcd7;
+    --shell: #eae3ef;
+    --paper: #f9f5fb;
+    --accent: #6847b3;
+    --bright: #daccff;
+    --night: #241931;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--shell); color: var(--ink); }
+  button { color: inherit; font: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid #7e52c6; outline-offset: -2px; }
+  [hidden] { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .frame { display: flex; flex-direction: column; gap: clamp(6px, 2.8vh, 20px); justify-content: center; min-height: 100vh; min-height: 100dvh; max-width: 850px; margin: auto; padding: clamp(8px, 4.5vh, 37px) clamp(9px, 4vw, 35px); }
+  .frame > header { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+  .frame h1 { margin: 0; font-size: clamp(17px, 4vw, 27px); line-height: 1.1; }
+  .frame > header p { max-width: 32em; margin: 0; color: var(--muted); text-align: right; font-size: 12px; }
+  .stage {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    place-items: center;
+    min-height: clamp(130px, 66vh, 440px);
+    padding: clamp(6px, 3.7vh, 25px) clamp(8px, 4vw, 30px);
+    border: 1px solid var(--edge);
+    border-radius: clamp(8px, 2.2vw, 17px);
+    background:
+      radial-gradient(ellipse at 55% 55%, #f6eefe, #eee3f3a6 66%, transparent 92%),
+      linear-gradient(0deg, #866ca317 1px, transparent 1px),
+      linear-gradient(90deg, #866ca317 1px, transparent 1px),
+      #f8f3f8;
+    background-size: cover, 24px 24px, 24px 24px, cover;
+  }
+
+  .mini .frame { min-height: 100dvh; max-width: none; padding: 0; }
+  .mini .frame > header { display: none; }
+  .mini .stage { height: 100dvh; min-height: 0; padding-block: 5px; border: 0; border-radius: 0; }
+  .scene { width: min(100%, 640px); min-width: 0; }
+  .stack { display: grid; justify-items: center; gap: clamp(6px, 2vh, 14px); }
+  .stack > * { margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px; }
+  .action { display: inline-flex; min-height: 34px; align-items: center; justify-content: center; padding: 5px 9px; border: 1px solid #b59cca; border-radius: 7px; background: #f9f4fb; color: var(--ink); font-size: 11.5px; font-weight: 700; }
+  .action:hover { background: #e8dbf7; }
+  .action:active { border-color: var(--accent); }
+  .action[aria-pressed="true"] { border-color: var(--accent); background: #eee3fa; }
+  .primary { border-color: var(--accent); background: var(--accent); color: white; }
+  .primary:hover, .primary[aria-pressed="true"] { background: #51358d; color: white; }
+  .caption { color: var(--muted); font-size: 11px; }
+  .product-type { margin: 0; color: var(--accent); font: 700 clamp(10px, 2vw, 13px)/1.2 ui-monospace, monospace; letter-spacing: .08em; }
+  .headword { margin: 0; font-size: clamp(22px, 5vw, 42px); line-height: 1; letter-spacing: -.045em; }
+  .mini .headword { font-size: clamp(20px, 5.7vw, 26px); }
+  .mini .action { min-height: 30px; padding-block: 4px; }
+
+  .board {
+    --case: #bbb4c7;
+    --base: #726380;
+    --key: #f0eaf4;
+    --key-night: #332743;
+    --modifier: #ccc5e4;
+    --special: #b09bfa;
+    display: grid;
+    width: min(100%, 330px);
+    gap: clamp(2px, 1vw, 4px);
+    padding: clamp(5px, 1.4vw, 11px);
+    border: 1px solid #f6fff3a0;
+    border-bottom: clamp(3px, 1vw, 7px) solid var(--base);
+    border-radius: clamp(5px, 2vw, 11px);
+    background: var(--case);
+    box-shadow: 0 12px 26px #21133054, inset 0 1px 1px #ffffff77;
+  }
+
+  .board[data-tone="lilac"] { --case: #aaa0c4; --base: #6f5c92; --key: #eee9f8; --key-night: #3b2755; --modifier: #c4b8e4; --special: #b29bff; }
+  .board[data-tone="night"] { --case: #55506d; --base: #2a243a; --key: #302841; --key-night: #eae1f5; --modifier: #584e69; --special: #9e81fa; }
+  .board[data-tone="night"] .special { color: #281743; }
+  .board[data-tone="copper"] { --case: #b98372; --base: #7e504f; --key: #f2ddcf; --key-night: #4e2631; --modifier: #e0b1a4; --special: #b1a1ff; }
+
+  .key-row { display: grid; grid-template-columns: repeat(13, 1fr); gap: clamp(2px, .65vw, 4px); min-width: 0; }
+  .key-row > span {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    height: clamp(10px, 4.9vw, 24px);
+    border-radius: 3px;
+    border-bottom: 2px solid #30213d55;
+    background: var(--key);
+    color: var(--key-night);
+    font: 650 clamp(5px, 1.35vw, 8px)/1 ui-monospace, monospace;
+  }
+
+  .key-row .wide { grid-column: span 2; }
+  .key-row .space { grid-column: span 5; }
+  .key-row .modifier { background: var(--modifier); }
+  .key-row .special { background: var(--special); color: #2b1248; }
+  .mini .board { width: min(100%, 260px); }
+  .mini .key-row > span { height: clamp(9px, 4vw, 16px); }
+  .easing-key, .spring-key {
+    display: grid;
+    width: clamp(62px, 17vw, 99px);
+    aspect-ratio: 1;
+    place-content: center;
+    padding: 7px;
+    border: 1px solid #f5edff;
+    border-bottom: 6px solid #796398;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #d8cafa, #a995d5);
+    color: #342046;
+    box-shadow: 0 10px 17px #321c4d51;
+    font: 750 clamp(16px, 4vw, 27px)/1 ui-monospace, monospace;
+  }
+
+  .easing-key { transition: background .3s ease-out, transform .3s ease-out, box-shadow .3s ease-out; }
+  .easing-key:is(:focus-visible, [aria-pressed="true"], .is-hovering) { transform: translateY(-7px) rotate(-4deg); background: #ebdfff; box-shadow: 0 17px 27px #3c235d56; }
+  .spring-key:active { transform: translateY(3px) scale(.84); }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1.24fr);
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+    padding: clamp(6px, 3.2vw, 20px);
+    border: 1px solid #d1c4dc;
+    border-radius: 10px;
+    background: #fcf7ff;
+    box-shadow: 0 9px 20px #34214519;
+  }
+
+  .hero-copy { display: grid; gap: 5px; justify-items: start; }
+  .hero .board { justify-self: center; }
+  .mini .hero .headword { font-size: clamp(16px, 5vw, 25px); }
+  .mini .hero { gap: 6px; padding: 5px; }
+  .hero-foot { margin: 0; color: var(--muted); font-size: 11px; }
+  .mini .hero-foot { font-size: 8.5px; }
+  .line-mask { display: block; overflow: hidden; }
+  .line-mask > span { display: inline-block; }
+  .reveal-board { display: grid; width: min(100%, 352px); justify-items: center; }
+  .launch { display: grid; justify-items: center; gap: 5px; text-align: center; }
+  .shimmer-label { display: block; overflow: hidden; position: relative; width: max-content; max-width: 100%; padding: 5px 10px; border: 1px solid #7145b2; border-radius: 20px; background: #6944ac; color: white; font-weight: 700; letter-spacing: .065em; }
+  .shimmer-label > i { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 25%, #ffffffb8 50%, transparent 75%); transform: translateX(-120%); pointer-events: none; }
+  .wordmark { display: flex; flex-wrap: nowrap; overflow: hidden; padding: 6px 0; color: #391b5a; font: 800 clamp(27px, 9vw, 72px)/1 ui-monospace, monospace; letter-spacing: -.06em; }
+  .wordmark > span { display: block; white-space: pre; }
+  .wordmark .model { color: var(--accent); }
+  .mini .wordmark { font-size: clamp(25px, 7.5vw, 42px); }
+  .specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(6px, 3vw, 21px); width: min(100%, 420px); }
+  .spec { padding: clamp(5px, 2vw, 13px); border-top: 1px solid #987abf; text-align: center; }
+  .spec .value { margin: 0; color: #3f2860; font: 780 clamp(17px, 7.6vw, 42px)/1 ui-monospace, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .spec .caption { margin: 6px 0 0; white-space: nowrap; }
+  .morph-word { position: relative; display: inline-grid; justify-items: center; min-width: 3.2em; color: var(--accent); }
+  .morph-word > span { grid-area: 1 / 1; white-space: nowrap; }
+  .type-frame { display: flex; align-items: center; width: min(100%, 335px); min-height: 36px; padding: 6px 9px; border: 1px solid #7d5aaa; border-radius: 7px; background: #fdf8ff; color: #3e265a; font: 700 clamp(11px, 3.8vw, 17px)/1.3 ui-monospace, monospace; }
+  .type-frame::before { margin-right: .55em; color: var(--accent); content: ">"; }
+  .type-frame > i { width: 2px; height: 1.2em; margin-left: 2px; background: #6a46a8; animation: caret 1s steps(1) infinite; }
+
+  .scroll-demo { position: relative; display: grid; width: min(100%, 620px); height: clamp(115px, 59vh, 355px); align-content: stretch; border: 1px solid #b9a9cc; border-radius: 9px; background: #f8f2fd; }
+  .mini .scroll-demo { height: calc(100dvh - 12px); min-height: 0; }
+  .scroll-demo.is-dark, .is-dark .scrollport { border-color: #68577b; background: var(--night); color: #f7efff; }
+  .scrollport {
+    position: relative;
+    overflow: auto;
+    height: 100%;
+    min-height: 0;
+    border-radius: inherit;
+    outline-offset: -2px;
+    scrollbar-color: #a793be #ddcfe8;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+  }
+  .is-dark .scrollport { scrollbar-color: #937fb0 #3d2d4e; }
+  .scrollport:focus-visible { outline: 2px solid #a77bec; }
+  .scroll-controls { position: absolute; z-index: 4; right: 5px; bottom: 5px; display: flex; gap: 3px; }
+  .scroll-controls .action { min-width: 29px; min-height: 29px; padding: 1px 4px; }
+  .scroll-slide, .trigger-row { display: grid; min-height: var(--port-height, 120px); place-content: center; justify-items: center; gap: 6px; padding: clamp(8px, 3vw, 19px); text-align: center; }
+  .scroll-slide { border-bottom: 1px solid #d4c7e1; }
+  .scroll-slide p, .trigger-row p { margin: 0; }
+  .scroll-slide .board { width: min(66vw, 235px); }
+  .scroll-slide .headword, .trigger-row .headword { font-size: clamp(16px, 5vw, 30px); }
+  .scroll-slide .board .key-row > span { height: clamp(9px, 3vw, 16px); }
+  .scroll-slide:nth-child(2) { background: #efe3fb; }
+  .scroll-slide:nth-child(3) { background: #e4d3f2; }
+  .mini .scroll-slide { padding: 5px; }
+  .progress-track { position: absolute; z-index: 3; top: 0; width: 100%; height: 3px; overflow: hidden; border-radius: 9px 9px 0 0; background: #cbbadf; pointer-events: none; }
+  .progress-track > i { display: block; width: 100%; height: 100%; background: var(--accent); transform: scaleX(var(--progress, 0)); transform-origin: left; }
+  .trigger-row { background: #f2eafb; }
+  .trigger-row:nth-child(2n) { background: #f7eefb; }
+  .trigger-card { width: min(70vw, 315px); padding: clamp(8px, 3vw, 20px); border: 1px solid #d3bee8; border-radius: 9px; background: white; }
+
+  .scroll-rail { min-height: calc(var(--port-height, 120px) * 3.7); }
+  .sticky-art {
+    display: grid;
+    position: sticky;
+    top: 0;
+    height: var(--port-height, 120px);
+    overflow: hidden;
+    place-items: center;
+    isolation: isolate;
+  }
+  .parallax-art { background: #eadfef; color: #41275a; }
+  .parallax-bg { position: absolute; inset: -45px 0; background: repeating-linear-gradient(122deg, #e6d6f1 0 17px, #f4eaf8 17px 30px); transform: translateY(var(--bg-y, 0)) scale(1.15); }
+  .parallax-title { position: absolute; z-index: 1; left: 10%; top: 32%; margin: 0; color: #6d46977d; font: 850 clamp(26px, 10vw, 81px)/1 ui-monospace, monospace; transform: translateY(var(--title-y, 0)); }
+  .parallax-board { position: absolute; z-index: 2; right: 11%; top: 39%; width: min(57vw, 300px); transform: translateY(var(--board-y, 0)) rotate(-8deg); }
+  .parallax-board .board { width: 100%; }
+  .parallax-art .caption { position: absolute; bottom: 4px; left: 8px; }
+
+  .story-shell { display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); }
+  .story-copy { grid-column: 1; grid-row: 1; }
+  .story-part { display: grid; min-height: var(--port-height, 120px); align-content: center; gap: 5px; padding: 8px clamp(5px, 3vw, 18px); border-bottom: 1px solid #4a3a58; }
+  .story-part p { margin: 0; font-size: clamp(9px, 2.5vw, 13px); color: #d7c8e3; }
+  .story-part h2 { margin: 0; font-size: clamp(14px, 4vw, 24px); color: #f7eeff; line-height: 1.05; }
+  .story-part small { color: #d2b5ff; font: 650 11px/1.2 ui-monospace, monospace; }
+  .story-art { grid-column: 2; grid-row: 1; overflow: hidden; padding: 5px 9px; background: #2b1e38; }
+  .layers { display: grid; position: relative; width: min(100%, 245px); place-items: center; padding: 28px 0 17px; isolation: isolate; }
+  .layer { width: 88%; height: clamp(15px, 6.5vw, 37px); grid-area: 1 / 1; transform: skewX(-13deg) translateY(var(--layer-y)); border: 1px solid #9987ac; border-bottom-width: 3px; border-radius: 6px; background: var(--layer-bg); opacity: .6; transition: opacity .2s, box-shadow .2s; }
+  .layer:nth-child(1) { --layer-y: 26px; --layer-bg: #b77d6a; }
+  .layer:nth-child(2) { --layer-y: 9px; --layer-bg: repeating-linear-gradient(90deg, #507d71 0 9px, #457268 9px 17px); }
+  .layer:nth-child(3) { --layer-y: -8px; --layer-bg: #b19bcc; }
+  .layer:nth-child(4) { --layer-y: -25px; --layer-bg: repeating-linear-gradient(90deg, #cbb8f0 0 8px, #ebe1ff 8px 13px); }
+  .layer.is-lit { z-index: 1; border-color: #f6e7ff; opacity: 1; box-shadow: 0 0 12px #cfb7ff85; }
+  .story-label, .zoom-label, .frame-counter { position: absolute; z-index: 1; top: 5px; right: 6px; margin: 0; padding: 3px 5px; border: 1px solid #8c78a4; border-radius: 5px; background: #21152efa; color: #f0dfff; font: 650 10px/1.2 ui-monospace, monospace; white-space: nowrap; }
+  .zoom-art { background: radial-gradient(ellipse, #644b75, #281b38 75%); }
+  .zoom-focus { display: grid; width: min(72%, 400px); justify-items: center; transform: scale(var(--zoom, 1)); transform-origin: 47.3% 45%; }
+  .zoom-focus .board { width: 100%; }
+  .zoom-focus .key-row > span { box-shadow: 0 1px 0 #10071990; }
+  .zoom-art::after { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse, transparent 45%, #23132c65); content: ""; }
+  .zoom-label, .frame-counter { z-index: 2; }
+  .sequence-art { background: radial-gradient(ellipse, #544065, #281b37 75%); }
+  .sequence-art canvas { display: block; width: min(100%, 560px); height: auto; max-height: 100%; object-fit: contain; }
+  .versions-strip { display: flex; width: 100%; min-width: 0; height: 100%; align-items: center; }
+  .versions-strip.is-driven { transform: translateX(var(--shift, 0px)); }
+  .version { display: grid; flex: 0 0 80%; height: calc(var(--port-height, 120px) - 12px); min-height: 0; align-content: center; justify-items: center; gap: 6px; margin-inline: 2%; border: 1px solid #a886bf; border-radius: 8px; background: #f6e9f8; color: #39264c; }
+  .version:nth-child(2) { border-color: #9274af; background: #d9caef; }
+  .version:nth-child(3) { border-color: #504160; background: #392d4a; color: #f7eaff; }
+  .version h2 { margin: 0; font-size: clamp(14px, 4.3vw, 26px); }
+  .version .board { width: min(68%, 255px); }
+  .version .key-row > span { height: clamp(7px, 2.9vw, 16px); }
+  .horizontal-snap { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; }
+  .horizontal-snap .version { scroll-snap-align: center; scroll-snap-stop: always; }
+  .horizontal-snap .version:first-child { margin-left: 10%; }
+  .horizontal-snap .version:last-child { margin-right: 10%; }
+  .marquee-surface { width: 100%; overflow: hidden; padding: 10px 0; border: 1px solid #7e6997; border-radius: 9px; background: #2e213d; color: #fff7ff; }
+  .marquee-lane { display: flex; overflow: hidden; margin: 4px 0; }
+  .marquee-lane:first-of-type { background: #d0afff; color: #2b173e; }
+  .marquee-track { display: flex; width: max-content; flex: none; animation: ticker 17s linear infinite; }
+  .marquee-lane:nth-child(2) .marquee-track { animation-direction: reverse; animation-duration: 22s; }
+  .marquee-group { display: flex; flex: none; align-items: center; }
+  .marquee-group span { flex: none; padding: 4px 9px; font-size: clamp(9px, 2.7vw, 17px); font-weight: 700; white-space: nowrap; }
+  .marquee-group span::after { margin-left: 13px; opacity: .6; content: "◆"; }
+  .marquee-surface[data-paused] .marquee-track { animation-play-state: paused; }
+  @keyframes ticker { to { transform: translateX(-50%); } }
+  @keyframes caret { 50% { opacity: 0; } }
+
+  @media (max-width: 410px) {
+    .frame > header { align-items: start; flex-direction: column; gap: 3px; }
+    .frame > header p { text-align: left; }
+  }
+  @media (max-height: 165px) {
+    .mini .board { gap: 2px; padding: 4px; border-bottom-width: 4px; }
+    .mini .key-row { gap: 2px; }
+    .mini .board .key-row > span { height: clamp(8px, 7.6vh, 11px); }
+    .mini .stack { gap: 4px; }
+    .mini .hero-foot { line-height: 1; }
+    .mini .easing-key, .mini .spring-key { width: 65px; }
+  }
+  .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+</style>
+<body>
+<main class="frame">
+  <header>
+    <h1 id="effect-name">机械键盘网页动效</h1>
+    <p id="instruction"></p>
+  </header>
+  <div class="stage" role="region" aria-labelledby="effect-name"><div class="scene"></div></div>
+</main>
+<script>
+  "use strict";
+  const stage = document.querySelector(".stage");
+  const scene = document.querySelector(".scene");
+  const systemMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let reduceInLab = false;
+  const motionReduced = () => systemMotion.matches || reduceInLab;
+  const applyMotionPreference = () => {
+    document.documentElement.classList.toggle("reduce-motion", motionReduced());
+    if (motionReduced()) document.getAnimations?.().filter(isScriptAnimation).forEach((animation) => animation.cancel());
+  };
+  systemMotion.addEventListener("change", applyMotionPreference);
+  window.addEventListener("message", (event) => {
+    if (event.source !== window.parent) return;
+    const data = event.data;
+    if (data?.channel !== "frontend-slides-lab" || data.action !== "motion" || typeof data.value !== "boolean") return;
+    reduceInLab = data.value;
+    applyMotionPreference();
+  });
+  applyMotionPreference();
+  const keyRows = [
+    "Esc:wide Q W E R T Y U I O P Del",
+    "Tab:wide A S D F G H J K L Enter:wide",
+    "Shift:wide Z X C V B N M ↑ Shift:wide .",
+    "Cmd Alt Fn Space:space Opt ← ↓ → End"
+  ];
+
+  function board(tone = "lilac") {
+    const rows = keyRows.map((row) => "<span class=\"key-row\">" + row.split(" ").map((key) => {
+      const [label, width = ""] = key.split(":");
+      const modifier = ["Esc", "Enter", "Space"].includes(label) ? "special" : label.length > 1 ? "modifier" : "";
+      return '<span class="' + width + " " + modifier + '">' + (label === "Space" ? "" : label) + "</span>";
+    }).join("") + "</span>").join("");
+    return '<span class="board" data-tone="' + tone + '" aria-hidden="true">' + rows + "</span>";
+  }
+
+  function button(label, name, options = "") {
+    return '<button type="button" class="action ' + name + '" ' + options + '>' + label + '</button>';
+  }
+
+
+  function between(value, min = 0, max = 1) {
+    return Math.min(max, Math.max(min, value));
+  }
+
+  function isScriptAnimation(animation) {
+    return typeof CSSAnimation !== "function" || !(animation instanceof CSSAnimation);
+  }
+
+  function animateItem(element, frames, options = {}) {
+    if (motionReduced() || !element.animate) return;
+    element.getAnimations().filter(isScriptAnimation).forEach((animation) => animation.cancel());
+    return element.animate(frames, { duration: 580, easing: "cubic-bezier(.23,.83,.26,1)", fill: "backwards", ...options });
+  }
+
+  function stack(content) {
+    scene.classList.add("stack");
+    scene.innerHTML = content;
+  }
+
+  function bindReplay(content, replay, label = "重播") {
+    stack(content + button(label, "replay", 'aria-label="' + label + '演示"'));
+    const control = scene.querySelector(".replay");
+    control.addEventListener("click", replay);
+    requestAnimationFrame(replay);
+  }
+
+  function hero(copy, tone = "lilac", extra = "") {
+    return '<div class="hero"><div class="hero-copy">' + copy + '</div>' + board(tone) + extra + '</div>';
+  }
+
+  function timeLoop(duration, update) {
+    let scheduled;
+    return () => {
+      cancelAnimationFrame(scheduled);
+      if (motionReduced()) { update(1, duration); return; }
+      const started = performance.now();
+      const draw = (now) => {
+        const elapsed = Math.max(0, now - started);
+        const progress = motionReduced() ? 1 : between(elapsed / duration);
+        update(progress, elapsed);
+        if (progress < 1) scheduled = requestAnimationFrame(draw);
+      };
+      scheduled = requestAnimationFrame(draw);
+    };
+  }
+
+  const effects = [
+    ["缓动", "悬停或聚焦键帽，观察 0.3 秒内先快后慢的缓出。点按也可切换。", () => {
+      stack('<button class="easing-key" type="button" aria-label="浮起或放下 Esc 键帽" aria-pressed="false">Esc</button><p class="caption">Ease-out · 0.3 秒</p>');
+      const target = scene.querySelector(".easing-key");
+      target.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") target.classList.add("is-hovering"); });
+      target.addEventListener("pointerleave", () => target.classList.remove("is-hovering"));
+      target.addEventListener("click", () => target.setAttribute("aria-pressed", String(target.getAttribute("aria-pressed") !== "true")));
+    }],
+    ["弹簧", "按下空格键，松开时看键帽轻微回弹。", () => {
+      stack('<button class="spring-key" type="button" aria-label="按下空格键帽">␣</button><p class="caption" role="status">试按空格键帽</p>');
+      const target = scene.querySelector(".spring-key");
+      let presses = 0;
+      target.addEventListener("click", () => {
+        const frames = Array.from({ length: 34 }, (_, index) => {
+          const t = index / 33;
+          const travel = index === 33 ? 0 : Math.exp(-t * 7.4) * Math.cos(t * 19);
+          return { transform: "translateY(" + travel * 3 + "px) scale(" + (1 - travel * .16) + ")" };
+        });
+        animateItem(target, frames, { duration: 535, easing: "linear" });
+        scene.querySelector(".caption").textContent = "已试按 " + (++presses) + " 次";
+      });
+    }],
+    ["基础款", "分别点按淡入、滑入和缩放，观察相同键盘的三种入场。", () => {
+      const styles = [
+        ["淡入", [{ opacity: 0 }, { opacity: 1 }]],
+        ["滑入", [{ transform: "translateX(110%)", opacity: .18 }, { transform: "none", opacity: 1 }]],
+        ["缩放", [{ transform: "scale(.3)", opacity: .38 }, { transform: "none", opacity: 1 }]]
+      ];
+      stack(board("copper") + '<div class="actions">' + styles.map(([name], index) => button(name, "basic-option", 'aria-pressed="false" data-index="' + index + '"')).join("") + '</div>');
+      const controls = [...scene.querySelectorAll(".basic-option")];
+      function play(index) {
+        controls.forEach((control, position) => control.setAttribute("aria-pressed", String(index === position)));
+        animateItem(scene.querySelector(".board"), styles[index][1], { duration: 575 });
+      }
+      controls.forEach((control) => control.addEventListener("click", () => play(Number(control.dataset.index))));
+      requestAnimationFrame(() => play(0));
+    }],
+    ["按行显现", "重播大标题，每行从自己的边界下方升起。", () => {
+      const heading = '<p class="headword"><span class="line-mask"><span>键随手定。</span></span><span class="line-mask"><span>手感有章。</span></span></p>';
+      bindReplay(hero(heading, "lilac"), () => {
+        scene.querySelectorAll(".line-mask > span").forEach((line, index) => animateItem(line, [
+          { transform: "translateY(105%)", opacity: .2 }, { transform: "none", opacity: 1 }
+        ], { delay: index * 210, duration: 585 }));
+      });
+    }],
+    ["交错出现", "重播首屏，系列名、标题、说明和键盘每隔 0.08 秒开始入场。", () => {
+      bindReplay(hero('<p class="product-type">FIELD / 75</p><p class="headword">轻装落键</p><p class="hero-foot">75% 配列 · 热插拔结构</p>', "night"), () => {
+        scene.querySelectorAll(".hero-copy > *, .hero > .board").forEach((tile, index) => animateItem(tile, [
+          { transform: "translateY(19px)", opacity: 0 }, { transform: "none", opacity: 1 }
+        ], { delay: index * 80, duration: 560 }));
+      });
+    }],
+    ["模糊显现", "重播一次，标题和键盘从模糊逐步变清晰。", () => {
+      bindReplay(hero('<p class="product-type">低噪键盘</p><p class="headword">轻触即清晰</p>', "copper"), () => {
+        scene.querySelectorAll(".headword, .hero .board").forEach((item) => animateItem(item, [
+          { filter: "blur(11px)", opacity: .15 }, { filter: "blur(0)", opacity: 1 }
+        ], { duration: 760 }));
+      });
+    }],
+    ["揭示", "重播键盘画面，裁剪窗口从中间向两边打开。", () => {
+      bindReplay('<div class="reveal-board">' + board("copper") + '</div>', () => {
+        animateItem(scene.querySelector(".reveal-board"), [
+          { clipPath: "inset(0 50% 0 50%)" }, { clipPath: "inset(0 0 0 0)" }
+        ], { duration: 710 });
+      });
+    }],
+    ["流光文字", "让一束高光从左到右扫过首发标签。", () => {
+      bindReplay('<div class="launch"><p class="product-type">FIELD / 75</p><strong class="shimmer-label">限量首发<i aria-hidden="true"></i></strong></div>', () => {
+        animateItem(scene.querySelector(".shimmer-label i"), [
+          { transform: "translateX(-120%)" }, { transform: "translateX(120%)" }
+        ], { duration: 920, easing: "ease-in-out" });
+      });
+    }],
+    ["按字符显现", "重播品牌标志，看字母逐个从遮罩底部升起。", () => {
+      const letters = [..."FIELD 75"].map((letter, index) =>
+        '<span aria-hidden="true"' + (index > 5 ? ' class="model"' : "") + '>' + letter + '</span>').join("");
+      bindReplay('<div role="img" class="wordmark" aria-label="FIELD 75">' + letters + '</div>', () => {
+        scene.querySelectorAll(".wordmark > span").forEach((letter, index) => animateItem(letter, [
+          { transform: "translateY(120%)", opacity: .1 }, { transform: "none", opacity: 1 }
+        ], { delay: 60 * index, duration: 520 }));
+      });
+    }],
+    ["乱码解码", "重播参数栏，数字先快速变换，然后逐位锁定真实数值。", () => {
+      const values = [["81", "键位"], ["3.6", "毫米键程"], ["90", "小时续航"]];
+      const chars = "2041659738";
+      stack('<div class="specs">' + values.map(([value, label]) =>
+        '<div class="spec"><p class="value" aria-label="' + value + '"><span aria-hidden="true">' + value + '</span></p><p class="caption">' + label + '</p></div>').join("") +
+        '</div>' + button("重播", "replay", 'aria-label="重播解码演示"'));
+      const digits = [...scene.querySelectorAll(".value span")];
+      const run = timeLoop(850, (progress, elapsed) => {
+        digits.forEach((item, panel) => {
+          const realValue = values[panel][0];
+          item.textContent = [...realValue].map((character, index) =>
+            character === "." || progress >= .33 + index * .15 + panel * .105
+              ? character : chars[(Math.floor(elapsed / 38) + (panel + 1) * (index + 3)) % chars.length]).join("");
+        });
+      });
+      scene.querySelector(".replay").addEventListener("click", run);
+      requestAnimationFrame(run);
+    }],
+    ["文字变形", "更换中间的词，观察旧词变形退去和新词凝聚成形。", () => {
+      const words = ["打字", "写代码", "游戏"];
+      stack('<p class="headword">为<span class="morph-word"><span class="word-current">打字</span></span>而生</p>' + button("换个词", "morph-next"));
+      const slot = scene.querySelector(".morph-word");
+      let index = 0;
+      function nextWord() {
+        index = (index + 1) % words.length;
+        slot.querySelectorAll(".word-old").forEach((word) => word.remove());
+        const before = slot.querySelector(".word-current");
+        before.className = "word-old";
+        before.setAttribute("aria-hidden", "true");
+        const after = document.createElement("span");
+        after.className = "word-current";
+        after.textContent = words[index];
+        slot.append(after);
+        const leaving = animateItem(before, [
+          { opacity: 1, filter: "blur(0)", transform: "scale(1)" },
+          { opacity: 0, filter: "blur(8px)", transform: "scale(1.22,.48)" }
+        ], { duration: 500 });
+        animateItem(after, [
+          { opacity: 0, filter: "blur(8px)", transform: "scale(.67,1.45)" },
+          { opacity: 1, filter: "blur(0)", transform: "scale(1)" }
+        ], { duration: 650 });
+        if (leaving) leaving.finished.then(() => before.remove(), () => before.remove());
+        else before.remove();
+      }
+      scene.querySelector(".morph-next").addEventListener("click", nextWord);
+      if (!document.documentElement.classList.contains("mini")) {
+        const auto = setInterval(() => {
+          if (!document.hidden && !motionReduced()) nextWord();
+        }, 3800);
+        const stop = () => clearInterval(auto);
+        scene.addEventListener("pointerdown", stop, { once: true });
+        scene.addEventListener("focusin", stop, { once: true });
+      }
+    }],
+    ["打字机", "重播输入过程，查看文字逐字出现和闪烁光标。", () => {
+      const phrase = "Hello, FIELD 75.";
+      stack('<div class="type-frame" aria-label="自动输入 ' + phrase + '"><span aria-hidden="true">' + phrase + '</span><i aria-hidden="true"></i></div>' +
+        button("重播", "replay", 'aria-label="重播打字机演示"'));
+      const output = scene.querySelector(".type-frame > span");
+      const run = timeLoop(1250, (progress) => {
+        output.textContent = phrase.slice(0, Math.floor(progress * phrase.length));
+      });
+      scene.querySelector(".replay").addEventListener("click", run);
+      requestAnimationFrame(run);
+    }]
+  ];
+
+  function localScroll(content, options = {}) {
+    const axis = options.horizontal ? "horizontal" : "vertical";
+    const arrowTitles = options.horizontal ? ["上一版本", "下一版本"] : ["向上滚动", "向下滚动"];
+    const arrows = options.horizontal ? ["←", "→"] : ["↑", "↓"];
+    const progressTrack = options.progress ? '<div class="progress-track" aria-hidden="true"><i></i></div>' : "";
+    scene.innerHTML = '<div class="scroll-demo' + (options.dark ? ' is-dark' : '') + '">' + progressTrack +
+      '<div class="scrollport ' + (options.horizontal ? 'horizontal-snap' : '') + '" tabindex="0" role="region" aria-label="' + (options.label || "局部滚动演示") + '">' + content + '</div>' +
+      '<div class="scroll-controls">' + button(arrows[0], "back-scroll", 'aria-label="' + arrowTitles[0] + '"') +
+      button(arrows[1], "forward-scroll", 'aria-label="' + arrowTitles[1] + '"') + '</div></div>';
+    const box = scene.querySelector(".scroll-demo");
+    const port = scene.querySelector(".scrollport");
+    let callback;
+    let pending;
+    let width;
+    let height;
+    function read() {
+      const max = axis === "horizontal" ? port.scrollWidth - port.clientWidth : port.scrollHeight - port.clientHeight;
+      const position = axis === "horizontal" ? port.scrollLeft : port.scrollTop;
+      const progress = max <= 0 ? 0 : max - position <= 1 ? 1 : between(position / max);
+      if (options.progress) box.style.setProperty("--progress", progress);
+      callback?.(progress, position);
+    }
+    function resize() {
+      if (port.clientHeight !== height || port.clientWidth !== width) {
+        height = port.clientHeight;
+        width = port.clientWidth;
+        port.style.setProperty("--port-height", height + "px");
+      }
+      read();
+    }
+    function move(direction) {
+      const behavior = motionReduced() ? "auto" : "smooth";
+      if (options.horizontal) {
+        const cards = [...port.querySelectorAll(".version")];
+        const active = cards.reduce((best, card, index) => {
+          const dist = (tile) => Math.abs(tile.offsetLeft + tile.offsetWidth / 2 - port.scrollLeft - port.clientWidth / 2);
+          return dist(card) < dist(cards[best]) ? index : best;
+        }, 0);
+        const next = cards[between(active + direction, 0, cards.length - 1)];
+        port.scrollTo({ left: next.offsetLeft + next.offsetWidth / 2 - port.clientWidth / 2, behavior });
+      } else port.scrollBy({ top: direction * port.clientHeight * (options.step || .9), behavior });
+    }
+    scene.querySelector(".back-scroll").addEventListener("click", () => move(-1));
+    scene.querySelector(".forward-scroll").addEventListener("click", () => move(1));
+    port.addEventListener("scroll", () => {
+      if (pending !== undefined) return;
+      pending = requestAnimationFrame(() => { pending = undefined; read(); });
+    }, { passive: true });
+    if (typeof ResizeObserver === "function") new ResizeObserver(resize).observe(port);
+    resize();
+    return { port, onProgress(handler) { callback = handler; read(); } };
+  }
+
+  function drawSequenceFrame(canvas, frame, total) {
+    const ctx = canvas.getContext("2d");
+    const t = frame / (total - 1);
+    const spacing = t * 39;
+    const lift = t * 12;
+    const tones = ["#bd836d", "#6caaa4", "#b8a6d6", "#ece0f9"];
+    const lower = ["#7d4c49", "#4a7777", "#79618f", "#a397b6"];
+    const x = canvas.width * .11;
+    const y = canvas.height * .70;
+    const w = canvas.width * .76;
+    const h = 34;
+    function face(points, color, stroke) {
+      ctx.beginPath();
+      points.forEach(([px, py], index) => index ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+      if (stroke) { ctx.strokeStyle = stroke; ctx.stroke(); }
+    }
+
+    ctx.fillStyle = "#1b102e55";
+    ctx.beginPath();
+    ctx.ellipse(canvas.width * .49, y + 30, w * .52, 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+    for (let i = 0; i < 4; i++) {
+      const layerX = x + (i ? 4 : 0) + i * lift * .24;
+      const layerY = y - i * (5 + spacing);
+      const inset = i ? 6 : 0;
+      const layerW = w - 2 * inset;
+      const skew = h * .58;
+      const depth = i ? 4 : 10;
+      const bottom = layerY + h;
+      face([[layerX, bottom], [layerX + layerW - skew, bottom], [layerX + layerW - skew, bottom + depth], [layerX, bottom + depth]], lower[i], "#37264b");
+      face([[layerX + layerW - skew, bottom], [layerX + layerW, layerY], [layerX + layerW, layerY + depth], [layerX + layerW - skew, bottom + depth]], lower[i], "#37264b");
+      face([[layerX + skew, layerY], [layerX + layerW, layerY], [layerX + layerW - skew, bottom], [layerX, bottom]], tones[i], "#decef0");
+      if (i === 0) continue;
+      for (let row = 0; row < 4; row++) {
+        const step = (layerW - skew * 2 - 14) / 13;
+        for (let column = 0; column < 13; column++) {
+          const left = layerX + skew + 7 + column * step - row * 4.1;
+          const top = layerY + 3 + row * 7;
+          const bright = (column + row) % 5 === 0;
+          const fill = i === 1 ? (bright ? "#afd2ab" : "#477875") : i === 2 ? "#584675" : (column === 0 || column === 12) ? "#a185e3" : "#f8f3f9";
+          if (i === 3) face([[left + 2, top], [left + step - 3, top], [left + step - 5, top + 5], [left, top + 5]], fill, "#88769c");
+          else { ctx.fillStyle = fill; ctx.fillRect(left, top + 2, i === 1 ? step - 7 : 3, i === 1 ? 2 : 4); }
+        }
+      }
+    }
+  }
+
+  effects.push(
+    ["平滑滚动", "滑动或滚动内框。上下按钮会带缓动到达附近的下一屏。", () => {
+      localScroll([
+        '<section class="scroll-slide"><p class="product-type">FIELD / 75</p><p class="headword">小键盘，大手感</p>' + board("lilac") + '</section>',
+        '<section class="scroll-slide"><p class="headword">细纹键帽</p><p class="caption">耐磨的 PBT 材质，保留指腹触感。</p></section>',
+        '<section class="scroll-slide"><p class="headword">轻弹内胆</p><p class="caption">定位板通过硅胶隔开机壳。</p></section>'
+      ].join(""), { label: "键盘产品页上下滚动", step: 1 });
+    }],
+    ["滚动触发 / 跟着滚动走", "往下滚，功能卡进入视口才出现，顶端进度条随滚动变长。", () => {
+      const features = [["Gasket 结构", "柔性垫片缓和落键冲击。"], ["热插拔轴座", "可以在同一块板上切换机械轴。"], ["三模连接", "有线、蓝牙和 2.4 GHz。"], ["PBT 键帽", "细纹表面耐磨防滑。"]];
+      const { port } = localScroll(features.map(([title, detail]) =>
+        '<section class="trigger-row"><div class="trigger-card"><p class="headword">' + title + '</p><p class="caption">' + detail + '</p></div></section>').join(""),
+      { label: "滚动显示功能卡并推进进度", progress: true, step: 1 });
+      if (typeof IntersectionObserver !== "function") return;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(({target, isIntersecting}) => {
+          if (!isIntersecting) return;
+          animateItem(target, [{ opacity: .06, transform: "translateY(15px) scale(.95)" }, { opacity: 1, transform: "none" }], { duration: 500 });
+        });
+      }, { root: port, threshold: .45 });
+      port.querySelectorAll(".trigger-card").forEach((card) => observer.observe(card));
+    }],
+    ["视差", "滚动时，条纹背景、品牌大字和前景键盘以三种速度移动。", () => {
+      const { port, onProgress } = localScroll('<div class="scroll-rail"><div class="sticky-art parallax-art">' +
+        '<i class="parallax-bg" aria-hidden="true"></i><p class="parallax-title">FIELD75</p><div class="parallax-board">' +
+        board("copper") + '</div><p class="caption">背景 / 品牌 / 键盘</p></div></div>', { label: "滚动观察三层视差", progress: true });
+      const view = port.querySelector(".parallax-art");
+      onProgress((progress) => {
+        const t = motionReduced() ? Math.round(progress * 3) / 3 : progress;
+        view.style.setProperty("--bg-y", -t * 20 + "px");
+        view.style.setProperty("--title-y", -t * 59 + "px");
+        view.style.setProperty("--board-y", -t * 87 + "px");
+      });
+    }],
+    ["固定式滚动叙事", "左边滚过四段结构说明，右边的键盘留在原位并换高亮位置。", () => {
+      const parts = [["CNC 铝壳", "底盘承担键盘整体刚性。"], ["三模 PCB", "为接线、蓝牙和无线接收器供电。"], ["定位板", "定位机械轴，由垫片隔离机身。"], ["PBT 键帽", "最上层使用细磨砂表面。"]];
+      const { port, onProgress } = localScroll('<div class="story-shell"><div class="story-copy">' +
+        parts.map(([name, desc], index) => '<section class="story-part"><small>0' + (index + 1) + '</small><h2>' + name + '</h2><p>' + desc + '</p></section>').join("") +
+        '</div><div class="sticky-art story-art"><div class="layers" aria-hidden="true"><i class="layer"></i><i class="layer"></i><i class="layer"></i><i class="layer"></i></div>' +
+        '<p class="story-label">01 / 04</p></div></div>', { dark: true, label: "左边滚动结构说明，右边查看高亮", step: 1 });
+      const layers = [...port.querySelectorAll(".layer")];
+      const output = port.querySelector(".story-label");
+      onProgress((_, position) => {
+        const active = between(Math.floor(position / port.clientHeight + .58), 0, 3);
+        layers.forEach((layer, index) => layer.classList.toggle("is-lit", index === active));
+        output.textContent = "0" + (active + 1) + " / 04";
+      });
+    }],
+    ["滚动缩放", "向下滑动内框，镜头从整把键盘推近，直到看见键帽之间的缝。", () => {
+      const { port, onProgress } = localScroll('<div class="scroll-rail"><div class="sticky-art zoom-art">' +
+        '<div class="zoom-focus">' + board("lilac") + '</div><p class="zoom-label">1.0×</p></div></div>',
+      { dark: true, label: "滚动拉近键帽细节", progress: true });
+      const target = port.querySelector(".zoom-focus");
+      const label = port.querySelector(".zoom-label");
+      onProgress((progress) => {
+        const t = motionReduced() ? Math.round(progress * 3) / 3 : progress;
+        const zoom = 1 + t * t * 7;
+        target.style.setProperty("--zoom", zoom);
+        label.textContent = zoom.toFixed(1) + "×";
+      });
+    }],
+    ["图片序列", "滚动切换 120 帧拆解画面，由键帽向下看到键盘内部。", () => {
+      const total = 120;
+      const { port, onProgress } = localScroll('<div class="scroll-rail"><div class="sticky-art sequence-art">' +
+        '<canvas width="480" height="248" role="img" aria-label="机械键盘逐帧拆解示意图"></canvas><p class="frame-counter"></p>' +
+        '</div></div>', { dark: true, label: "滚动切换一百二十帧拆解图", progress: true, step: .83 });
+      const canvas = port.querySelector("canvas");
+      const output = port.querySelector(".frame-counter");
+      const frames = new Map();
+      let last = -1;
+      onProgress((progress) => {
+        const frame = Math.round(progress * (total - 1));
+        if (frame === last) return;
+        last = frame;
+        let image = frames.get(frame);
+        if (!image) {
+          image = document.createElement("canvas");
+          image.width = canvas.width;
+          image.height = canvas.height;
+          drawSequenceFrame(image, frame, total);
+          frames.set(frame, image);
+          if (frames.size > 10) frames.delete(frames.keys().next().value);
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(image, 0, 0);
+        canvas.dataset.frame = frame + 1;
+        output.textContent = String(frame + 1).padStart(3, "0") + " / 120";
+      });
+    }],
+    ["横向滚动", "在内框竖向滚动，三张键盘版本卡沿横向移动。", () => {
+      const { port, onProgress } = localScroll('<div class="scroll-rail"><div class="sticky-art"><div class="versions-strip is-driven">' +
+        versionCards() + '</div></div></div>', { dark: true, label: "向下滚动查看横向版本比较", progress: true });
+      const track = port.querySelector(".versions-strip");
+      onProgress((progress) => {
+        const last = track.lastElementChild;
+        const run = last.offsetLeft + last.offsetWidth + track.clientWidth * .02 - track.clientWidth;
+        const t = motionReduced() ? Math.round(progress * 8) / 8 : progress;
+        track.style.setProperty("--shift", -t * run + "px");
+      });
+    }],
+    ["滚动吸附", "左右滑动或用箭头推进，原生吸附会把视口对准一张卡。", () => {
+      localScroll('<div class="versions-strip">' + versionCards() + '</div>', { dark: true, label: "横向滑动，在每张版本卡停住", horizontal: true });
+    }],
+    ["跑马灯", "示例评价和媒体名两行连续循环，可暂停或重新播放。", () => {
+      const rows = [
+        ["按压轻快 · 打字示例", "空格回弹干净 · 使用示例", "机械轴手感明确 · 体验示例"],
+        ["桌面笔记", "工位观察", "键感编辑部", "Studio Keys"]
+      ];
+      const lanes = rows.map((labels) => {
+        const group = '<div class="marquee-group">' + [...labels, ...labels, ...labels].map((label) => '<span>' + label + '</span>').join("") + '</div>';
+        return '<div class="marquee-lane" aria-hidden="true"><div class="marquee-track">' + group + group + '</div></div>';
+      }).join("");
+      stack('<div class="marquee-surface">' + lanes + '<span class="sr-only">示例评价与媒体名</span></div>' +
+        button("暂停跑马灯", "ticker-control", 'aria-pressed="false"'));
+      const control = scene.querySelector(".ticker-control");
+      const marquee = scene.querySelector(".marquee-surface");
+      control.addEventListener("click", () => {
+        const paused = marquee.toggleAttribute("data-paused");
+        control.setAttribute("aria-pressed", String(paused));
+        control.textContent = paused ? "继续跑马灯" : "暂停跑马灯";
+      });
+    }]
+  );
+
+  function versionCards() {
+    return [["暖铜", "copper"], ["雾紫", "lilac"], ["夜幕", "night"]].map(([name, tone]) =>
+      '<article class="version"><h2>' + name + '</h2>' + board(tone) + '</article>').join("");
+  }
+
+  const params = new URLSearchParams(location.search);
+  const effectValue = params.get("effect") || document.documentElement.dataset.effect || "1";
+  const effectIndex = /^([1-9]|1[0-9]|2[01])$/.test(effectValue) ? Number(effectValue) : 1;
+  if (params.get("mode") === "mini" || document.documentElement.dataset.mode === "mini") document.documentElement.classList.add("mini");
+  const [title, hint, run] = effects[effectIndex - 1];
+  document.title = title + " · 机械键盘网页动效";
+  document.querySelector("#effect-name").textContent = title;
+  document.querySelector("#instruction").textContent = hint;
+  stage.dataset.effect = effectIndex;
+  run();
+</script>
+</body>
+</html>

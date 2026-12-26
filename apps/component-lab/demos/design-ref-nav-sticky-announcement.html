@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>可关闭公告与双层导航</title>
+<style>
+*{box-sizing:border-box}
+html{font:15px/1.45 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;min-width:0;min-height:100svh;display:grid;place-items:center;background:var(--stage);color:var(--ink)}
+main{width:min(100%,880px);padding:clamp(18px,4vw,42px)}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+html[data-mode="mini"] main{padding:5px}
+@media(max-width:339px){html{font-size:12px}}
+:root{--stage:#e8e8f6;--ink:#242242;--focus:#5a47b1;--line:#d4d2e3}
+main{max-width:730px}
+.frame{position:relative;overflow:auto;height:min(58vh,385px);border:1px solid var(--line);border-radius:12px;background:#fbfaff;scrollbar-gutter:stable}
+.top{position:sticky;inset-block-start:0;z-index:1;background:#fbfaff}
+.announcement{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#392b62;color:#fff;padding:6px 10px;font-size:.78rem}
+button{border:0;background:none;border-radius:5px;padding:5px 8px;white-space:nowrap}
+.announcement button:hover{background:#554375}
+nav{display:flex;align-items:center;gap:3px;padding:5px 8px;border-bottom:1px solid var(--line)}
+nav strong{margin-right:auto;font-size:1.15rem;letter-spacing:-.045em}
+nav button:hover,nav button[aria-current="location"]{background:#eae3f7;color:#514077}
+article{min-height:155px;padding:clamp(12px,3vw,27px);background:#ece6fb;border-bottom:1px solid var(--line)}
+article:nth-of-type(2){background:#f5edef}article:nth-of-type(3){background:#dceceb}
+h1,h2{font-size:clamp(18px,5vw,35px);letter-spacing:-.06em;line-height:1.13}
+article p{margin-top:5px;font-size:.84rem;color:#454165}
+html[data-mode="mini"] .frame{height:min(141px,calc(100dvh - 14px))}
+html[data-mode="mini"] .announcement{padding:2px 5px;font-size:9px}
+html[data-mode="mini"] button{font-size:10px;padding:3px 4px}
+html[data-mode="mini"] nav{padding:2px 5px}
+html[data-mode="mini"] nav strong{font-size:12px}
+html[data-mode="mini"] article{padding:7px;min-height:104px}
+html[data-mode="mini"] :is(h1,h2){font-size:18px}
+html[data-mode="mini"] article p{font-size:10px}
+</style>
+</head>
+<body>
+<main>
+<div class="frame" role="region" aria-label="展览导览" tabindex="0">
+  <div class="top">
+    <div class="announcement"><p>周五特别开放至 21:00</p><button type="button" id="dismiss" aria-label="关闭开放时间公告">×</button></div>
+    <nav aria-label="展览导航">
+      <strong>光谱博物馆</strong>
+      <button type="button" data-go="exhibition" aria-current="location">展览</button>
+      <button type="button" data-go="calendar">活动</button>
+      <button type="button" data-go="visit">到访</button>
+    </nav>
+  </div>
+  <article id="exhibition"><h1 tabindex="-1">夜色展览</h1><p>观察色彩穿过玻璃、纤维和水面的变化。</p></article>
+  <article id="calendar"><h2 tabindex="-1">光影工坊</h2><p>每周五晚上随馆员做一次折射实验。</p></article>
+  <article id="visit"><h2 tabindex="-1">来馆路线</h2><p>从城市公园北门步行五分钟，西侧入口可无障碍通行。</p></article>
+</div>
+</main>
+<script>const frame = document.querySelector('.frame');
+const topBar = document.querySelector('.top');
+const buttons = [...document.querySelectorAll('[data-go]')];
+const points = buttons.map(button => document.getElementById(button.dataset.go));
+const offset = node => frame.scrollTop + node.getBoundingClientRect().top - frame.getBoundingClientRect().top;
+function highlight() {
+  let index = points.findLastIndex(point => offset(point) <= frame.scrollTop + topBar.offsetHeight + 5);
+  if (frame.scrollHeight > frame.clientHeight && frame.scrollTop + frame.clientHeight >= frame.scrollHeight - 2) index = points.length - 1;
+  buttons.forEach((button, position) => {
+    if (position === Math.max(0,index)) button.setAttribute('aria-current','location');
+    else button.removeAttribute('aria-current');
+  });
+}
+buttons.forEach((button,index) => button.addEventListener('click', () => {
+  frame.scrollTo({top:offset(points[index]) - topBar.offsetHeight - 2, behavior:'instant'});
+  points[index].querySelector('h1,h2').focus({preventScroll:true});
+  highlight();
+}));
+document.getElementById('dismiss').addEventListener('click', () => {
+  document.querySelector('.announcement').hidden = true;
+  (buttons.find(button => button.hasAttribute('aria-current')) || buttons[0]).focus({preventScroll:true});
+  highlight();
+});
+frame.addEventListener('scroll', highlight, {passive:true});
+addEventListener('resize', highlight);
+highlight();</script>
+</body>
+</html>

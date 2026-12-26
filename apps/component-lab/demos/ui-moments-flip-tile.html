@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>翻块 · 交互预览</title>
+<style>
+:root { --loader-ink: #18181b; --background: #f2f2f3; }
+[data-theme="dark"] { --loader-ink: #fafafa; --background: #151517; }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: var(--background); }
+</style>
+<script>
+    addEventListener('message', event => {
+      if (event.source !== parent || event.data?.channel !== 'frontend-slides-lab' || event.data.action !== 'motion') return;
+      const root = document.documentElement;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      root.dataset.galleryActive = String(!reduced && event.data.value !== true);
+    });
+  </script>
+</head>
+<body>
+<div role="status" aria-label="Loading">
+  <div>
+    <template shadowrootmode="open">
+<style>.um-flip-tile {
+  display: block;
+  position: relative;
+  width: var(--size);
+  aspect-ratio: 1;
+  color: var(--color);
+}
+@media (prefers-reduced-motion: reduce) {
+  .um-flip-tile *, .um-flip-tile *::before, .um-flip-tile *::after {
+    animation-play-state: paused !important;
+  }
+}
+
+.um-flip-tile { perspective: calc(var(--size) * 3); }
+.um-flip-tile .tile { position: absolute; inset: 26%; border-radius: 12%; background: currentColor; animation: um-flip var(--period) cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes um-flip {
+  0% { transform: rotateX(0) rotateY(0); }
+  50% { transform: rotateX(-180deg) rotateY(0); }
+  100% { transform: rotateX(-180deg) rotateY(-180deg); }
+}
+</style><span class="um-flip-tile" style="--size:72px;--color:var(--loader-ink);--period:1.6s"><span class="tile"></span></span>
+<style>
+  :host-context([data-gallery-active="false"]) *, :host-context([data-gallery-active="false"]) *::before, :host-context([data-gallery-active="false"]) *::after {
+    animation-play-state: paused !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+  </style>
+<style>@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-play-state: paused !important; } }</style>
+    </template>
+  </div>
+</div>
+</body>
+<!--
+Source and license: Original by UI Moments · MIT
+
+MIT License
+
+Copyright (c) 2026 guanmo-ai
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</html>

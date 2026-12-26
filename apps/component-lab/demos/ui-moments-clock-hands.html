@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>时针 · 交互预览</title>
+<style>
+:root { --loader-ink: #2f6f86; --background: #f2f2f3; }
+[data-theme="dark"] { --loader-ink: #9fdcf0; --background: #151517; }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: var(--background); }
+</style>
+<script>
+    addEventListener('message', event => {
+      if (event.source !== parent || event.data?.channel !== 'frontend-slides-lab' || event.data.action !== 'motion') return;
+      const root = document.documentElement;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      root.dataset.galleryActive = String(!reduced && event.data.value !== true);
+    });
+  </script>
+</head>
+<body>
+<div role="status" aria-label="Loading">
+  <div>
+    <template shadowrootmode="open">
+<style>.um-clock-hands {
+  display: block;
+  position: relative;
+  width: var(--size);
+  aspect-ratio: 1;
+  color: var(--color);
+}
+@media (prefers-reduced-motion: reduce) {
+  .um-clock-hands *, .um-clock-hands *::before, .um-clock-hands *::after {
+    animation-play-state: paused !important;
+  }
+}
+
+.um-clock-hands .face { position: absolute; inset: 14%; border-radius: 50%; border: calc(var(--size) * .045) solid currentColor; opacity: .3; }
+.um-clock-hands .tick { position: absolute; left: 48.5%; top: 20%; width: 3%; height: 8%; border-radius: 100px; background: currentColor; transform-origin: 50% 375%; transform: rotate(var(--r)); animation: um-clock-tick calc(var(--period) * 4) steps(1) var(--d) infinite; opacity: .3; }
+.um-clock-hands .tick-1 { --r: 0deg; --d: 0s; }
+.um-clock-hands .tick-2 { --r: 90deg; --d: calc(var(--period) * -3); }
+.um-clock-hands .tick-3 { --r: 180deg; --d: calc(var(--period) * -2); }
+.um-clock-hands .tick-4 { --r: 270deg; --d: calc(var(--period) * -1); }
+.um-clock-hands .hand { position: absolute; left: 48%; bottom: 50%; width: 4%; border-radius: 100px; background: currentColor; transform-origin: 50% 100%; }
+.um-clock-hands .hand-minute { height: 30%; animation: um-clock-spin var(--period) linear infinite; }
+.um-clock-hands .hand-hour { height: 20%; opacity: .7; animation: um-clock-spin calc(var(--period) * 4) steps(4) infinite; }
+.um-clock-hands .pin { position: absolute; inset: 46%; border-radius: 50%; background: currentColor; }
+@keyframes um-clock-spin { to { transform: rotate(1turn); } }
+@keyframes um-clock-tick { 0% { opacity: 1; } 25%, 100% { opacity: .3; } }
+</style><span class="um-clock-hands" style="--size:72px;--color:var(--loader-ink);--period:2s"><span class="face"></span><span class="tick tick-1"></span><span class="tick tick-2"></span><span class="tick tick-3"></span><span class="tick tick-4"></span><span class="hand hand-hour"></span><span class="hand hand-minute"></span><span class="pin"></span></span>
+<style>
+  :host-context([data-gallery-active="false"]) *, :host-context([data-gallery-active="false"]) *::before, :host-context([data-gallery-active="false"]) *::after {
+    animation-play-state: paused !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+  </style>
+<style>@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-play-state: paused !important; } }</style>
+    </template>
+  </div>
+</div>
+</body>
+<!--
+Source and license: Original by UI Moments · MIT
+
+MIT License
+
+Copyright (c) 2026 guanmo-ai
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</html>

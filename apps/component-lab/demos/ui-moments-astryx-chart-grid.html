@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>类别网格线 · 交互预览</title>
+<p><a id="preview" href="ui-moments-runtime-astryx-experimental.html?sample=chart-grid&amp;embed=ui&amp;theme=dark">打开本地演示</a></p>
+<script>
+  const preview = new URL(document.getElementById('preview').href);
+  const options = new URLSearchParams(location.search);
+  for (const option of ['preview', 'paused', 'theme']) {
+    if (options.has(option)) preview.searchParams.set(option, options.get(option));
+  }
+  location.replace(preview.href);
+</script>
+</html>

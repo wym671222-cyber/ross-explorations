@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>深色文字对比检查</title>
+<style>
+
+*,*::before,*::after{box-sizing:border-box}
+:root{--paper:#f4eee3;--ink:#2e2924;--muted:#615448;--line:#c7baa8;--accent:#923c2a;--button:#f7f1e7;color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+main{max-width:1080px;min-height:100dvh;margin:auto;padding:clamp(10px,4vw,48px);display:grid;align-content:center;gap:clamp(8px,2.7vw,24px)}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(19px,4.2vw,45px);line-height:1.06;letter-spacing:-.03em}
+button,input{font:inherit;color:inherit}
+button{min-height:40px;border:1px solid var(--line);border-radius:5px;padding:5px 11px;background:var(--button);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend{padding:0}
+.group{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+[hidden]{display:none!important}
+.small{font-size:.83em;color:var(--muted)}
+:root[data-mode=mini] body{font-size:12px}
+:root[data-mode=mini] main{padding:8px 10px;gap:7px}
+:root[data-mode=mini] button{min-height:30px;padding:3px 7px}
+:root[data-mode=mini] .full-only{display:none}
+@media(max-width:340px){main{gap:8px}button{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root[data-reduced=true] *, :root[data-reduced=true] *::before,:root[data-reduced=true] *::after{animation:none!important;transition:none!important}
+
+
+:root{color-scheme:dark;--paper:#101214;--ink:#f0f1ed;--line:#575c55;--accent:#e5ecae;--muted:#bbc4b8;--button:#252a25}
+main{max-width:730px}
+.reading{background:rgb(24 26 23);border:1px solid #4b5146;border-radius:6px;padding:clamp(10px,4vw,34px)}
+.reading p{margin-top:6px;font-size:clamp(12px,2.5vw,19px)}
+.controls{display:grid;grid-template-columns:auto minmax(60px,1fr);gap:4px 9px;align-items:center}
+.controls input{width:100%;margin:0;accent-color:var(--accent)}
+output{grid-column:1/-1;font-size:.85em;color:var(--accent);font-variant-numeric:tabular-nums}
+
+</style>
+</head>
+<body>
+
+<main>
+  <section class="reading" aria-label="深色阅读示例">
+    <h1>夜间记录</h1>
+    <p id="specimen">同步完成 · 12 分钟前</p>
+  </section>
+  <div class="controls">
+    <label for="shade">文字亮度</label>
+    <input id="shade" type="range" min="72" max="239" value="164">
+    <output id="ratio" for="shade" aria-live="polite"></output>
+  </div>
+</main>
+<script>
+
+  addEventListener('message', (event) => {
+    if (event.source !== parent || event.data?.channel !== 'frontend-slides-lab' || event.data.action !== 'motion') return;
+    document.documentElement.dataset.reduced = String(event.data.value === true);
+  });
+  function choose(buttons, active) {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button === active));
+  }
+
+
+  const slider = document.getElementById('shade');
+  const output = document.getElementById('ratio');
+  const specimen = document.getElementById('specimen');
+  const coefficients = [.2126, .7152, .0722];
+  function luminance(rgb) {
+    return rgb.reduce((total, value, index) => {
+      const t = value / 255;
+      const linear = t <= .04045 ? t / 12.92 : ((t + .055) / 1.055) ** 2.4;
+      return total + coefficients[index] * linear;
+    }, 0);
+  }
+  function update() {
+    const grey = slider.valueAsNumber;
+    specimen.style.color = 'rgb(' + grey + ' ' + grey + ' ' + grey + ')';
+    const ratio = (luminance([grey, grey, grey]) + .05) / (luminance([24, 26, 23]) + .05);
+    output.textContent = ratio.toFixed(2) + ':1 · ' + (ratio >= 4.5 ? '达到正文 4.5:1' : '低于正文 4.5:1');
+  }
+  slider.addEventListener('input', update);
+  update();
+
+</script>
+</body>
+</html>

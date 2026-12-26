@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" fill="none">
+  <title>MiniMind — Next Token Lab</title>
+  <desc>原创概念封面：词块经过小型神经网络，形成下一个词的候选分布。候选条仅为示意，不是实测性能。</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#263B3C" stroke-opacity=".065"/></pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="m1 1 5 3-5 3" stroke="#243738" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>text{font-family:Arial,"Helvetica Neue",sans-serif;fill:#243738}.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}.stroke{stroke:#243738;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}</style>
+  </defs>
+  <path fill="#F7EFDF" d="M0 0h960v600H0z"/>
+  <path fill="url(#grid)" d="M0 0h960v600H0z"/>
+  <path d="M38 32h884v536H38z" stroke="#243738" stroke-width="2"/>
+  <path d="M38 82h884" stroke="#243738" stroke-width="2"/>
+  <circle cx="63" cy="57" r="6" fill="#E4775E" stroke="#243738" stroke-width="1.8"/>
+  <circle cx="84" cy="57" r="6" fill="#83A58C" stroke="#243738" stroke-width="1.8"/>
+  <circle cx="105" cy="57" r="6" fill="#80A4C4" stroke="#243738" stroke-width="1.8"/>
+  <text x="133" y="63" class="mono" font-size="13" letter-spacing="1.4">ROSS / LEARNING EXPERIMENTS</text>
+  <text x="888" y="62" class="mono" text-anchor="end" font-size="12">LAB_01</text>
+
+  <text x="67" y="165" font-size="66" font-weight="800" letter-spacing="-3.3">MiniMind<tspan fill="#E4775E">.</tspan></text>
+  <text x="69" y="198" class="mono" font-size="17" font-weight="700" letter-spacing="3.8">NEXT TOKEN LAB</text>
+  <g transform="translate(794 110) rotate(8)">
+    <path d="m39 0 8 16 18-3-3 18 16 8-16 8 3 18-18-3-8 16-8-16-18 3 3-18L0 39l16-8-3-18 18 3Z" fill="#E4775E" class="stroke"/>
+    <path d="M28 32h22M28 45h16" stroke="#F7EFDF" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <path d="M76 257h224v238H76z" fill="#243738"/>
+  <path d="M68 249h224v238H68z" fill="#FBF8EF" class="stroke"/>
+  <text x="86" y="279" class="mono" font-size="11" font-weight="700" letter-spacing="1.1">01 / CONTEXT</text>
+  <path d="M87 303h51v49H87z" fill="#E7B7A6" class="stroke"/>
+  <text x="112.5" y="335" font-size="22" font-weight="700" text-anchor="middle">I</text>
+  <path d="M151 303h119v49H151z" fill="#BED0E0" class="stroke"/>
+  <text x="210.5" y="335" font-size="22" font-weight="700" text-anchor="middle">want</text>
+  <path d="M87 367h70v49H87z" fill="#CBD9C7" class="stroke"/>
+  <text x="122" y="399" font-size="22" font-weight="700" text-anchor="middle">to</text>
+  <path d="M171 367h99v49h-99z" fill="#F2D68F" class="stroke" stroke-dasharray="5 5"/>
+  <text x="220.5" y="400" font-size="27" font-weight="700" text-anchor="middle">?</text>
+  <text x="88" y="456" class="mono" font-size="11" letter-spacing="1">A FEW WORDS IN.</text>
+
+  <path d="M311 366h37" stroke="#243738" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="484" y="278" class="mono" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.1">02 / SMALL MODEL</text>
+  <g stroke="#5C7D83" stroke-width="2" opacity=".65">
+    <path d="m385 324 83-28m-83 28 83 42m-83-42 83 112M385 408l83-112m-83 112 83-42m-83 42 83 28m-83-112 166 42m-166 42 166-42M468 296l83 28m-83-28 83 112m-83-42 83-42m-83 42 83 42m-83 0 83 42m-83 28 83-112m-83 112 83-70m-83 70 83-28"/>
+  </g>
+  <g class="stroke">
+    <circle cx="385" cy="324" r="16" fill="#AFCADB"/>
+    <circle cx="385" cy="408" r="16" fill="#AFCADB"/>
+    <circle cx="468" cy="296" r="16" fill="#BCD0B8"/>
+    <circle cx="468" cy="366" r="18" fill="#E8B2A0"/>
+    <circle cx="468" cy="436" r="16" fill="#BCD0B8"/>
+    <circle cx="551" cy="324" r="16" fill="#F0D18A"/>
+    <circle cx="551" cy="366" r="16" fill="#F0D18A"/>
+    <circle cx="551" cy="408" r="16" fill="#F0D18A"/>
+  </g>
+  <text x="469" y="487" class="mono" text-anchor="middle" font-size="11" letter-spacing="1">WATCH. ADJUST. REPEAT.</text>
+  <path d="M582 366h38" stroke="#243738" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <path d="M652 257h235v238H652z" fill="#243738"/>
+  <path d="M644 249h235v238H644z" fill="#FBF8EF" class="stroke"/>
+  <text x="662" y="279" class="mono" font-size="11" font-weight="700" letter-spacing="1.1">03 / NEXT CANDIDATES</text>
+  <text x="662" y="316" class="mono" font-size="13" font-weight="700">learn</text>
+  <path d="M662 328h196v21H662z" fill="#E8E5D8" stroke="#243738" stroke-width="2"/>
+  <path d="M662 328h145v21H662z" fill="#83A58C" stroke="#243738" stroke-width="2"/>
+  <text x="662" y="375" class="mono" font-size="13" font-weight="700">build</text>
+  <path d="M662 387h196v21H662z" fill="#E8E5D8" stroke="#243738" stroke-width="2"/>
+  <path d="M662 387h90v21H662z" fill="#80A4C4" stroke="#243738" stroke-width="2"/>
+  <text x="662" y="434" class="mono" font-size="13" font-weight="700">explore</text>
+  <path d="M662 446h196v21H662z" fill="#E8E5D8" stroke="#243738" stroke-width="2"/>
+  <path d="M662 446h52v21H662z" fill="#E4775E" stroke="#243738" stroke-width="2"/>
+  <text x="68" y="538" class="mono" font-size="11" letter-spacing="1">WORDS → NUMBERS → A NEXT WORD</text>
+  <text x="890" y="538" class="mono" text-anchor="end" font-size="10" fill="#627370">CONCEPT SKETCH · NOT A BENCHMARK</text>
+</svg>

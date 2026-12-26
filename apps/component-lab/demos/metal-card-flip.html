@@ -1,0 +1,206 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>左右滑动切换 3D 翻转金属卡</title></head><body style="margin:0"><iframe title="独立效果演示" style="border:0;width:100vw;height:100vh;display:block" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;星环会 · 金属会员卡翻转滑入&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;background:#e3e4e7;color:#1a2028;display:grid;place-items:center;min-height:100svh;font-family:system-ui,&quot;PingFang SC&quot;,sans-serif}
+main{width:min(448px,100vw - 28px);height:clamp(464px,100svh - 36px,744px);background:radial-gradient(ellipse at 50% 30%,#fff 0,#f4f5f8 50%,#ebedf2);border-radius:34px;overflow:hidden;position:relative;container-type:size;box-shadow:0 18px 50px #21293b24}
+button{border:0;padding:0;font:inherit;color:inherit;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;-webkit-tap-highlight-color:transparent}
+button:focus-visible,#stage:focus-visible{outline:3px solid #3e68c9;outline-offset:2px}
+button:active{scale:.95}
+header,footer,.controls{position:absolute;left:7%;right:7%;display:flex;align-items:center;justify-content:space-between}
+header{top:2.5%;font-size:16px;font-weight:600}
+#brand{display:flex;align-items:center;gap:9px}
+#brand svg{width:26px;height:26px}
+#reset{font-size:14px;font-weight:500}
+#reset svg{height:17px;width:17px}
+#name,#help{margin:0;position:absolute;width:100%;text-align:center}
+#name{font-size:clamp(22px,min(6.5cqw,4.3cqh),30px);line-height:1.1;bottom:82.3%;font-weight:620}
+#help{top:78.2%;font-size:clamp(13px,3.4cqw,15px);color:#565e6a}
+#stage{position:absolute;inset:18.2% 0 22.5%;display:grid;place-items:center;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;outline-offset:-4px;--card:min(60cqw,33cqh)}
+#stage:active{cursor:grabbing}
+#shadow{position:absolute;width:calc(var(--card)*.99);height:5%;top:calc(50% + var(--card)*.76);border-radius:50%;background:radial-gradient(ellipse,#252c3b75,transparent 71%);filter:blur(5px);pointer-events:none}
+.card{position:absolute;left:50%;top:50%;width:var(--card);aspect-ratio:.645;transform-style:preserve-3d;pointer-events:none;--glint:30%;will-change:transform}
+.silver{--a:#f4f7ff;--b:#bcc6cf;--c:#909eac;--ink:#253240;--hi:#fff}
+.copper{--a:#ffeece;--b:#dda777;--c:#955941;--ink:#451d10;--hi:#fff4e0}
+.blue{--a:#697d9d;--b:#334566;--c:#121c31;--ink:#f2f6ff;--hi:#aabfd7}
+.card &gt; div{opacity:var(--alpha,1)}
+.face{position:absolute;inset:0;display:block;backface-visibility:hidden;border-radius:9% / 5.8%;overflow:hidden;color:var(--ink);background:
+repeating-linear-gradient(0deg,#ffffff0f 0px,#ffffff0f .5px,#10101007 1px,transparent 2.5px),
+linear-gradient(115deg,transparent calc(var(--glint) - 23%),#ffffff54 var(--glint),transparent calc(var(--glint) + 19%)),
+linear-gradient(135deg,var(--b),var(--a) 19%,var(--b) 47%,var(--c) 67%,var(--a) 96%);
+box-shadow:inset 0 0 0 1px #1b212536,inset 2px 2px 2px #ffffffbc,inset -2px -2px 2px #2c30345e}
+.front{transform:translateZ(.9px)}
+.back{transform:rotateY(180deg) translateZ(.9px)}
+.face svg{width:100%;height:100%;display:block}
+.face text{fill:currentColor;font-family:system-ui,sans-serif}
+.edge{position:absolute;top:5.8%;height:88.4%;width:2px;background:var(--c);transform:translateX(-50%) rotateY(90deg)}
+.end{left:100%}
+.stripe{position:absolute;left:0;right:0;top:16%;height:16%;background:linear-gradient(100deg,#101116,#242529,#08090c)}
+.controls{bottom:8.1%;justify-content:center;gap:clamp(20px,8cqw,36px)}
+.controls button{width:clamp(44px,7.2cqh,54px);aspect-ratio:1;border-radius:50%;background:#202530;color:white}
+.controls svg{width:22px;height:22px}
+#previous svg{transform:rotate(180deg)}
+#position{width:80px;display:grid;gap:7px;place-items:center}
+#count{font:13px ui-monospace,monospace;letter-spacing:.1em}
+#track{display:flex;gap:5px}
+#track i{display:block;border-radius:3px;background:#abb1bc;height:4px;width:9px}
+#track i.on{background:#202530;width:22px}
+footer{bottom:3.1%;font-size:12px;color:#59616c}
+@media(max-width:500px){main{width:100vw;height:max(464px,100svh);border-radius:0}}
+@media(max-height:560px){header{top:0}#stage{--card:min(56cqw,31cqh);inset:18.2% 0 23.8%}#help{top:76%}.controls{bottom:7.3%}footer{bottom:2%}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;
+&lt;div id=&quot;brand&quot;&gt;&lt;svg viewBox=&quot;0 0 32 32&quot; aria-hidden=&quot;true&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.3&quot; fill=&quot;none&quot;&gt;&lt;circle cx=&quot;16&quot; cy=&quot;16&quot; r=&quot;11&quot;/&gt;&lt;ellipse cx=&quot;16&quot; cy=&quot;16&quot; rx=&quot;16&quot; ry=&quot;5.2&quot; transform=&quot;rotate(-36 16 16)&quot;/&gt;&lt;/svg&gt;星环会&lt;/div&gt;
+&lt;button id=&quot;reset&quot; aria-label=&quot;复位至第一张卡&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 3V8H8M3 8A7.1 7.1 0 1 1 4 14&quot;/&gt;&lt;/svg&gt;复位&lt;/button&gt;
+&lt;/header&gt;
+&lt;h1 id=&quot;name&quot; aria-live=&quot;polite&quot;&gt;月辉银&lt;/h1&gt;
+&lt;div id=&quot;stage&quot; role=&quot;group&quot; aria-label=&quot;切换金属会员卡&quot; aria-describedby=&quot;help&quot; tabindex=&quot;0&quot;&gt;
+&lt;div id=&quot;shadow&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div id=&quot;help&quot;&gt;左右拖动切卡，停在中途查看卡背&lt;/div&gt;
+&lt;div class=&quot;controls&quot;&gt;
+&lt;button id=&quot;previous&quot; aria-label=&quot;上一张&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 12H20M13 5L20 12 13 19&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;div id=&quot;position&quot;&gt;
+&lt;span id=&quot;count&quot;&gt;01 / 03&lt;/span&gt;&lt;span id=&quot;track&quot; aria-hidden=&quot;true&quot;&gt;&lt;i class=&quot;on&quot;&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;button id=&quot;next&quot; aria-label=&quot;下一张&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 12H20M13 5L20 12 13 19&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;footer&gt;&lt;span&gt;虚拟会员卡&lt;/span&gt;&lt;span&gt;本站独立演示&lt;/span&gt;&lt;/footer&gt;
+&lt;/main&gt;
+&lt;template id=&quot;piece&quot;&gt;
+&lt;div class=&quot;card&quot; aria-hidden=&quot;true&quot;&gt;
+&lt;div class=&quot;face front&quot;&gt;
+&lt;svg viewBox=&quot;0 0 400 620&quot; fill=&quot;none&quot;&gt;
+&lt;text x=&quot;31&quot; y=&quot;74&quot; font-size=&quot;49&quot; font-weight=&quot;730&quot; letter-spacing=&quot;-2&quot;&gt;ORBIT&lt;/text&gt;
+&lt;text x=&quot;34&quot; y=&quot;108&quot; font-size=&quot;17&quot; letter-spacing=&quot;4&quot;&gt;MEMBER CLUB&lt;/text&gt;
+&lt;path d=&quot;M345 35Q345 58 322 58Q345 58 345 81Q345 58 368 58Q345 58 345 35Z&quot; fill=&quot;currentColor&quot;/&gt;
+&lt;g class=&quot;rings&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;&gt;&lt;/g&gt;
+&lt;text x=&quot;34&quot; y=&quot;578&quot; font-size=&quot;22&quot; class=&quot;metal&quot; letter-spacing=&quot;4&quot;&gt;&lt;/text&gt;
+&lt;text x=&quot;365&quot; y=&quot;578&quot; text-anchor=&quot;end&quot; font-size=&quot;22&quot; class=&quot;number&quot;&gt;&lt;/text&gt;
+&lt;/svg&gt;
+&lt;/div&gt;
+&lt;div class=&quot;edge&quot;&gt;&lt;/div&gt;&lt;div class=&quot;edge end&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;face back&quot;&gt;
+&lt;div class=&quot;stripe&quot;&gt;&lt;/div&gt;
+&lt;svg viewBox=&quot;0 0 400 620&quot;&gt;&lt;text x=&quot;30&quot; y=&quot;65&quot; font-size=&quot;29&quot; font-weight=&quot;740&quot; letter-spacing=&quot;-1&quot;&gt;ORBIT&lt;/text&gt;
+&lt;path d=&quot;M37 254H365M37 261H365&quot; stroke=&quot;currentColor&quot; opacity=&quot;.5&quot;/&gt;
+&lt;g fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;3&quot; transform=&quot;translate(200 380) rotate(-32)&quot;&gt;
+&lt;circle r=&quot;52&quot;/&gt;&lt;ellipse rx=&quot;78&quot; ry=&quot;23&quot;/&gt;&lt;/g&gt;
+&lt;text x=&quot;200&quot; y=&quot;512&quot; font-size=&quot;22&quot; text-anchor=&quot;middle&quot; letter-spacing=&quot;5&quot;&gt;虚拟会员卡&lt;/text&gt;
+&lt;text x=&quot;200&quot; y=&quot;550&quot; font-size=&quot;15&quot; text-anchor=&quot;middle&quot; letter-spacing=&quot;3&quot;&gt;MEMBER CLUB&lt;/text&gt;
+&lt;/svg&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/template&gt;
+&lt;script&gt;
+const stage=document.getElementById(&#x27;stage&#x27;);
+const names=[&#x27;月辉银&#x27;,&#x27;落霞铜&#x27;,&#x27;深空蓝&#x27;];
+const types=[&#x27;silver&#x27;,&#x27;copper&#x27;,&#x27;blue&#x27;];
+const reduced=matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+const cards=types.map((type,i)=&gt;{
+  const card=document.getElementById(&#x27;piece&#x27;).content.firstElementChild.cloneNode(true);
+  card.classList.add(type);
+  card.querySelector(&#x27;.metal&#x27;).textContent=type.toUpperCase();
+  card.querySelector(&#x27;.number&#x27;).textContent=&#x27;0&#x27;+(i+1);
+  const rings=card.querySelector(&#x27;.rings&#x27;);
+  for(let n=0;n&lt;48;n++){
+    const oval=document.createElementNS(rings.namespaceURI,&#x27;ellipse&#x27;);
+    oval.setAttribute(&#x27;cx&#x27;,&#x27;200&#x27;);
+    oval.setAttribute(&#x27;cy&#x27;,&#x27;320&#x27;);
+    oval.setAttribute(&#x27;rx&#x27;,162+13*Math.sin(n*.27+i));
+    oval.setAttribute(&#x27;ry&#x27;,56+15*Math.cos(n*.31+i));
+    oval.setAttribute(&#x27;transform&#x27;,&#x27;rotate(&#x27;+(n*3.75+i*12)+&#x27; 200 320)&#x27;);
+    oval.setAttribute(&#x27;opacity&#x27;,.5+.23*Math.sin(n*.13));
+    rings.append(oval);
+  }
+  stage.append(card);
+  return card;
+});
+let index=0,drag=null,task=0;
+const wrap=i=&gt;(i+3)%3;
+function place(card,x,size,angle,alpha,depth,shine){
+  card.style.transform=&#x27;translate(-50%,-50%) translateX(&#x27;+x+&#x27;%) perspective(880px) rotateY(&#x27;+angle+&#x27;deg) scale(&#x27;+size+&#x27;)&#x27;;
+  const reverse=Math.abs(angle)&gt;90&amp;&amp;Math.abs(angle)&lt;270;
+  card.querySelector(&quot;.front&quot;).style.visibility=reverse?&quot;hidden&quot;:&quot;visible&quot;;
+  card.querySelector(&quot;.back&quot;).style.visibility=reverse?&quot;visible&quot;:&quot;hidden&quot;;
+  card.style.setProperty(&quot;--alpha&quot;,alpha);
+  card.style.zIndex=depth;
+  card.style.setProperty(&#x27;--glint&#x27;,shine+&#x27;%&#x27;);
+}
+function paint(direction,p){
+  const enter=1-Math.pow(1-p,3);
+  const tilt=reduced.matches?0:-direction*p*360;
+  const edge=p&lt;.35?-1:1;
+  const fade=p&lt;.35?Math.max(0,1-p/.12):Math.max(0,(p-.58)/.42);
+  place(cards[index],-direction*116*enter,1-.15*enter,0,1-.62*enter,2,30);
+  place(cards[wrap(index+direction)],direction*116*(1-enter),.85+.15*enter,tilt,.38+.62*enter,3,30+43*Math.sin(p*Math.PI*2));
+  place(cards[wrap(index-direction)],direction*116*edge,.85,0,.38*fade,1,30);
+}
+function selectCard(next){
+  index=wrap(next);
+  paint(1,0);
+  document.getElementById(&#x27;name&#x27;).textContent=names[index];
+  document.getElementById(&#x27;count&#x27;).textContent=&#x27;0&#x27;+(index+1)+&#x27; / 03&#x27;;
+  document.querySelectorAll(&#x27;#track i&#x27;).forEach((el,i)=&gt;el.classList.toggle(&#x27;on&#x27;,index===i));
+}
+function settle(direction,p,commit){
+  const target=commit?1:0;
+  const ms=Math.max(130,Math.abs(target-p)*940);
+  const start=performance.now();
+  function tick(){
+    const t=reduced.matches?1:Math.min(1,(performance.now()-start)/ms);
+    if(t===1){task=0;selectCard(index+target*direction);return}
+    const ease=t*t*(3-2*t);
+    paint(direction,p+(target-p)*ease);
+    task=setTimeout(tick,16);
+  }
+  tick();
+}
+function change(direction){
+  if(!task&amp;&amp;!drag)settle(direction,0,true);
+}
+function reset(){
+  clearTimeout(task);task=0;
+  if(drag&amp;&amp;stage.hasPointerCapture(drag.id))stage.releasePointerCapture(drag.id);
+  drag=null;
+  selectCard(0);
+}
+stage.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{
+  if(drag||task||e.button!==0||!e.isPrimary)return;
+  drag={id:e.pointerId,start:e.clientX,p:0,direction:1,span:stage.clientWidth*.6};
+  if(e.isTrusted)stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener(&#x27;pointermove&#x27;,e=&gt;{
+  if(!drag||drag.id!==e.pointerId)return;
+  const distance=drag.start-e.clientX;
+  drag.p=Math.min(1,Math.abs(distance)/drag.span);
+  drag.direction=distance&gt;=0?1:-1;
+  paint(drag.direction,drag.p);
+});
+function release(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  const {p,direction}=drag;
+  drag=null;
+  settle(direction,p,e.type===&#x27;pointerup&#x27;&amp;&amp;p&gt;=.22);
+}
+[&#x27;pointerup&#x27;,&#x27;pointercancel&#x27;,&#x27;lostpointercapture&#x27;].forEach(type=&gt;stage.addEventListener(type,release));
+document.getElementById(&#x27;previous&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;change(-1));
+document.getElementById(&#x27;next&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;change(1));
+document.getElementById(&#x27;reset&#x27;).addEventListener(&#x27;click&#x27;,reset);
+document.addEventListener(&#x27;keydown&#x27;,e=&gt;{
+  if(e.key===&#x27;ArrowRight&#x27;)change(1);
+  if(e.key===&#x27;ArrowLeft&#x27;)change(-1);
+  if(e.key===&#x27;Escape&#x27;)reset();
+});
+selectCard(0);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></body></html>
