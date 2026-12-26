@@ -4,7 +4,7 @@
 
 **[打开项目导航 ↗](https://wym671222-cyber.github.io/ross-explorations/)**　·　[Agent 指南](AGENTS.md)　·　[项目清单](catalogue.json)
 
-在这里试用交互组件、查找提示词、体验办公工具或阅读 AI 实践案例。点击仓库名称可以查看界面截图、操作示例和 Agent 指南。标记为原站提供的项目可以直接在线使用。
+在这里试用交互组件、查找提示词、体验办公工具或阅读 AI 实践案例。每个应用都有独立的 GitHub 仓库，提供界面截图、操作示例和项目入口。
 
 ## 按用途找应用
 
@@ -23,12 +23,12 @@
 | [安居建业 PPT 助手](https://wym671222-cyber.github.io/anjian-ppt-assistant/) | 把 Word、PDF 和表格整理成逐页提纲，按安居建业标准模板制作汇报，导出可编辑的 PPTX。 | [anjian-ppt-assistant](https://github.com/wym671222-cyber/anjian-ppt-assistant) |
 | [MiniMind · 大模型交互实验](https://wym671222-cyber.github.io/minimind-lab/) | 从逐项计算到真实模型记录，动手观察语言模型如何预测下一个词。 | [minimind-lab](https://github.com/wym671222-cyber/minimind-lab) |
 | [天赋雷达](https://wym671222-cyber.github.io/yale-talent-radar/) | 用 40 道问题生成八维画像，给自我探索一种可视化表达。 | [yale-talent-radar](https://github.com/wym671222-cyber/yale-talent-radar) |
-| [景区点评地图](https://aiross.wang/apps/scenic-map/) | 按地区与点评标签寻找旅行灵感，选中景点直接查看地图、描述与作者评价。 | 原站提供 |
-| [网盘搜索](https://aiross.wang/netdisk-search) | 在同一界面搜索网盘分享、磁力链接和开放电子书，支持精准与模糊匹配。 | 原站提供 |
+| [景区点评地图](https://wym671222-cyber.github.io/scenic-map/) | 按地区与点评标签寻找旅行灵感，选中景点直接查看地图、描述与作者评价。 | [scenic-map](https://github.com/wym671222-cyber/scenic-map) |
+| [网盘搜索](https://wym671222-cyber.github.io/pansou-search/) | 在同一界面搜索网盘分享、磁力链接和开放电子书，支持精准与模糊匹配。 | [pansou-search](https://github.com/wym671222-cyber/pansou-search) |
 
 ## 让 Agent 快速定位
 
-用 [catalogue.json](catalogue.json) 按用途选项目。每条记录都包含在线地址，已发布的仓库另附结构化说明和操作指南。也可以在 GitHub 搜索 `user:wym671222-cyber topic:ross-explorations`，加上 `topic:ui-components` 等项目主题缩小范围。
+用 [catalogue.json](catalogue.json) 按用途选项目。每条记录都有在线地址、独立仓库、结构化说明和操作指南。也可以在 GitHub 搜索 `user:wym671222-cyber topic:ross-explorations`，加上 `topic:ui-components` 等项目主题缩小范围。
 
 ## 更新与使用
 

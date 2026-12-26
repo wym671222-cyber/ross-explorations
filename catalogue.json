@@ -134,19 +134,19 @@
     "title": "景区点评地图",
     "summary": "按地区与点评标签寻找旅行灵感，选中景点直接查看地图、描述与作者评价。",
     "category": "旅行探索 · 地图工具",
-    "url": "https://aiross.wang/apps/scenic-map/",
-    "repository": null,
-    "agent": null,
-    "manifest": null
+    "url": "https://wym671222-cyber.github.io/scenic-map/",
+    "repository": "https://github.com/wym671222-cyber/scenic-map",
+    "agent": "https://github.com/wym671222-cyber/scenic-map/blob/main/AGENTS.md",
+    "manifest": "https://github.com/wym671222-cyber/scenic-map/blob/main/project.json"
   },
   {
     "id": "pansou",
     "title": "网盘搜索",
     "summary": "在同一界面搜索网盘分享、磁力链接和开放电子书，支持精准与模糊匹配。",
     "category": "搜索工具",
-    "url": "https://aiross.wang/netdisk-search",
-    "repository": null,
-    "agent": null,
-    "manifest": null
+    "url": "https://wym671222-cyber.github.io/pansou-search/",
+    "repository": "https://github.com/wym671222-cyber/pansou-search",
+    "agent": "https://github.com/wym671222-cyber/pansou-search/blob/main/AGENTS.md",
+    "manifest": "https://github.com/wym671222-cyber/pansou-search/blob/main/project.json"
   }
 ]
