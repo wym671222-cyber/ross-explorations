@@ -1,20 +1,20 @@
 # [![个人探索 · AI战略小咨询](explore.svg)](https://aiross.wang/projects)
 
-**[个人主页 · 全部项目 ↗](https://aiross.wang/projects)** · [GitHub 体验站](https://wym671222-cyber.github.io/ross-explorations/) · [Agent 指南](AGENTS.md)
+**[个人主页 ↗](https://aiross.wang/projects)** · [体验站](https://wym671222-cyber.github.io/ross-explorations/) · [Agent 指南](AGENTS.md)
 
 网页动效怎样做？一段运镜怎么写进提示词？从下面两张图开始试，或按用途挑选一个项目。每个仓库都有操作示例和可以直接打开的体验入口。
 
-## 从键盘到极光，怎样把动效做进网页？
+## 把极光搬上网页
 
 [![组件实验室](https://raw.githubusercontent.com/wym671222-cyber/component-lab/main/ross-guide/overview.png)](https://aiross.wang/apps/component-lab/)
 
-**[试试极光的两种配色 ↗](https://aiross.wang/apps/component-lab/demos/aurora-atlas.html)**　·　[组件实验室图文教程](https://github.com/wym671222-cyber/component-lab#readme)
+**[试试极光的两种配色 ↗](https://aiross.wang/apps/component-lab/demos/aurora-atlas.html)** · [组件实验室教程](https://github.com/wym671222-cyber/component-lab#readme)
 
-## 推镜头时，离你最近的门框会怎样移动？
+## 推镜头时，先看门框
 
 [![声音与影像](https://raw.githubusercontent.com/wym671222-cyber/audio-video-prompts/main/ross-guide/overview.png)](https://aiross.wang/apps/prompt-wiki/?view=av)
 
-**[播放长廊推镜示例 ↗](https://aiross.wang/apps/prompt-wiki/?view=av&entry=zhouluobo-shot-02)**　·　[声音与影像图文教程](https://github.com/wym671222-cyber/audio-video-prompts#readme)
+**[播放长廊推镜示例 ↗](https://aiross.wang/apps/prompt-wiki/?view=av&entry=zhouluobo-shot-02)** · [声音与影像教程](https://github.com/wym671222-cyber/audio-video-prompts#readme)
 
 ## AI 学习
 
