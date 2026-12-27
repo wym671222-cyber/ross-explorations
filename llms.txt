@@ -8,13 +8,13 @@
 - [提示词百科](https://github.com/wym671222-cyber/prompt-wiki) 按类别、场景或关键词查找提示词，直接阅读 Markdown 原文并一键复制。
 - [组件实验室](https://github.com/wym671222-cyber/component-lab) 试用网页动效、汇报版式、数据可视化和 AI 交互组件。提供演示源码，部分条目附可复制的提示词。
 - [声音与影像](https://github.com/wym671222-cyber/audio-video-prompts) 浏览用于声音、音乐和视频创作的提示词。条目附带作品时，可到详情试听或观看，并复制完整提示词。
-- [简历对位](https://github.com/wym671222-cyber/resume-workbench) 按岗位描述梳理要求、优化简历和准备面试。 体验版刷新后清空输入。
+- [简历对位](https://github.com/wym671222-cyber/resume-workbench) 按岗位要求核对简历。主页版保存在当前浏览器，GitHub 体验版刷新后清空。
 - [WorkBuddy 蓝皮书](https://github.com/wym671222-cyber/anjian-workbuddy-bluebook-site) 从办公任务到 Skill、多 Agent 与自动化，整理为可阅读、可复现的实践读本。
 - [AI 协会实时工作台](https://github.com/wym671222-cyber/ai-operations) 在示例运营总览中查看项目进展、学习方向与协作动态。
 - [AI 协会工作门户](https://github.com/wym671222-cyber/ai-portal-demo) 在公开示例中查找协会计划、项目资料和工作记录，体验团队协作流程。
 - [AI 协会周报协作系统](https://github.com/wym671222-cyber/ai-weekly) 用示例周报体验筛选、排序与导出，修改保存在当前浏览器。
 - [议案编制器](https://github.com/wym671222-cyber/proposal-writer-demo) 从模板开始编写议案，完成内容编辑、格式调整和浏览器内导出。
-- [安居建业 PPT 助手](https://github.com/wym671222-cyber/anjian-ppt-assistant) 把 Word、PDF 和表格整理成逐页提纲，按安居建业标准模板制作汇报，导出可编辑的 PPTX。
+- [安居建业 PPT 助手](https://github.com/wym671222-cyber/anjian-ppt-assistant) 查看报告转幻灯片的制作过程和桌面端实拍。生成可编辑的 PPTX 需运行客户端。
 - [MiniMind · 大模型交互实验](https://github.com/wym671222-cyber/minimind-lab) 从逐项计算到真实模型记录，动手观察语言模型如何预测下一个词。
 - [天赋雷达](https://github.com/wym671222-cyber/yale-talent-radar) 用 40 道问题生成八维画像，给自我探索一种可视化表达。
 - [景区点评地图](https://github.com/wym671222-cyber/scenic-map) 按地区与点评标签寻找旅行灵感，选中景点直接查看地图、描述与作者评价。

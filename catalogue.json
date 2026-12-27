@@ -6,6 +6,8 @@
     "category": "AI 与协作",
     "url": "https://wym671222-cyber.github.io/ai-practice-cases/",
     "repository": "https://github.com/wym671222-cyber/ai-practice-cases",
+    "projectPage": "https://aiross.wang/projects/ai-practice-cases",
+    "liveDemo": "https://aiross.wang/apps/ai-practice-cases/",
     "agent": "https://github.com/wym671222-cyber/ai-practice-cases/blob/main/AGENTS.md",
     "manifest": "https://github.com/wym671222-cyber/ai-practice-cases/blob/main/project.json"
   },
@@ -16,6 +18,8 @@
     "category": "AI 提示词 · 知识库",
     "url": "https://wym671222-cyber.github.io/prompt-wiki/",
     "repository": "https://github.com/wym671222-cyber/prompt-wiki",
+    "projectPage": "https://aiross.wang/projects/prompt-wiki",
+    "liveDemo": "https://aiross.wang/apps/prompt-wiki/",
     "agent": "https://github.com/wym671222-cyber/prompt-wiki/blob/main/AGENTS.md",
     "manifest": "https://github.com/wym671222-cyber/prompt-wiki/blob/main/project.json"
   },
@@ -26,6 +30,8 @@
     "category": "设计实验 · 可复用组件",
     "url": "https://wym671222-cyber.github.io/component-lab/",
     "repository": "https://github.com/wym671222-cyber/component-lab",
+    "projectPage": "https://aiross.wang/projects/component-lab",
+    "liveDemo": "https://aiross.wang/apps/component-lab/",
     "agent": "https://github.com/wym671222-cyber/component-lab/blob/main/AGENTS.md",
     "manifest": "https://github.com/wym671222-cyber/component-lab/blob/main/project.json"
   },
@@ -36,16 +42,20 @@
     "category": "AI 提示词 · 声音与影像",
     "url": "https://wym671222-cyber.github.io/audio-video-prompts/",
     "repository": "https://github.com/wym671222-cyber/audio-video-prompts",
+    "projectPage": "https://aiross.wang/projects/prompt-wiki-av",
+    "liveDemo": "https://aiross.wang/apps/prompt-wiki/?view=av",
     "agent": "https://github.com/wym671222-cyber/audio-video-prompts/blob/main/AGENTS.md",
     "manifest": "https://github.com/wym671222-cyber/audio-video-prompts/blob/main/project.json"
   },
   {
     "id": "resume-workbench",
     "title": "简历对位",
-    "summary": "按岗位描述梳理要求、优化简历和准备面试。 体验版刷新后清空输入。",
+    "summary": "按岗位要求核对简历。主页版保存在当前浏览器，GitHub 体验版刷新后清空。",
     "category": "职业发展",
     "url": "https://wym671222-cyber.github.io/resume-workbench/",
     "repository": "https://github.com/wym671222-cyber/resume-workbench",
+    "projectPage": "https://aiross.wang/projects/resume-workbench",
+    "liveDemo": "https://resume.aiross.wang/",
     "agent": "https://github.com/wym671222-cyber/resume-workbench/blob/main/AGENTS.md",
     "manifest": "https://github.com/wym671222-cyber/resume-workbench/blob/main/project.json"
   },
@@ -56,6 +66,8 @@
     "category": "实践读本",
     "url": "https://wym671222-cyber.github.io/anjian-workbuddy-bluebook-site/",
     "repository": "https://github.com/wym671222-cyber/anjian-workbuddy-bluebook-site",
+    "projectPage": "https://aiross.wang/projects/workbuddy-bluebook",
+    "liveDemo": "https://wym671222-cyber.github.io/anjian-workbuddy-bluebook-site/",
     "agent": "https://github.com/wym671222-cyber/anjian-workbuddy-bluebook-site/blob/main/AGENTS.md",
     "manifest": "https://github.com/wym671222-cyber/anjian-workbuddy-bluebook-site/blob/main/project.json"
   },
@@ -66,6 +78,8 @@
     "category": "企业 AI · 协作实践",
     "url": "https://wym671222-cyber.github.io/ai-operations/",
     "repository": "https://github.com/wym671222-cyber/ai-operations",
+    "projectPage": "https://aiross.wang/projects/ai-association",
+    "liveDemo": "https://aiross.wang/apps/ai-operations/",
     "agent": "https://github.com/wym671222-cyber/ai-operations/blob/main/AGENTS.md",
     "manifest": "https://github.com/wym671222-cyber/ai-operations/blob/main/project.json"
   },
@@ -76,6 +90,8 @@
     "category": "办公",
     "url": "https://wym671222-cyber.github.io/ai-portal-demo/",
     "repository": "https://github.com/wym671222-cyber/ai-portal-demo",
+    "projectPage": "https://aiross.wang/projects/ai-association",
+    "liveDemo": "https://aiross.wang/apps/ai-portal/",
     "agent": "https://github.com/wym671222-cyber/ai-portal-demo/blob/main/AGENTS.md",
     "manifest": "https://github.com/wym671222-cyber/ai-portal-demo/blob/main/project.json"
   },
@@ -86,6 +102,8 @@
     "category": "企业 AI · 协作实践",
     "url": "https://wym671222-cyber.github.io/ai-weekly/",
     "repository": "https://github.com/wym671222-cyber/ai-weekly",
+    "projectPage": "https://aiross.wang/projects/ai-weekly",
+    "liveDemo": "https://aiross.wang/apps/ai-weekly/",
     "agent": "https://github.com/wym671222-cyber/ai-weekly/blob/main/AGENTS.md",
     "manifest": "https://github.com/wym671222-cyber/ai-weekly/blob/main/project.json"
   },
@@ -96,16 +114,20 @@
     "category": "文档工具 · 浏览器应用",
     "url": "https://wym671222-cyber.github.io/proposal-writer-demo/",
     "repository": "https://github.com/wym671222-cyber/proposal-writer-demo",
+    "projectPage": "https://aiross.wang/projects/proposal-writer",
+    "liveDemo": "https://aiross.wang/apps/proposal-writer/",
     "agent": "https://github.com/wym671222-cyber/proposal-writer-demo/blob/main/AGENTS.md",
     "manifest": "https://github.com/wym671222-cyber/proposal-writer-demo/blob/main/project.json"
   },
   {
     "id": "ppt-assistant",
     "title": "安居建业 PPT 助手",
-    "summary": "把 Word、PDF 和表格整理成逐页提纲，按安居建业标准模板制作汇报，导出可编辑的 PPTX。",
+    "summary": "查看报告转幻灯片的制作过程和桌面端实拍。生成可编辑的 PPTX 需运行客户端。",
     "category": "桌面工具 · 演示制作",
     "url": "https://wym671222-cyber.github.io/anjian-ppt-assistant/",
     "repository": "https://github.com/wym671222-cyber/anjian-ppt-assistant",
+    "projectPage": "https://aiross.wang/projects/ppt-assistant",
+    "liveDemo": "https://aiross.wang/apps/ppt-assistant/",
     "agent": "https://github.com/wym671222-cyber/anjian-ppt-assistant/blob/main/AGENTS.md",
     "manifest": "https://github.com/wym671222-cyber/anjian-ppt-assistant/blob/main/project.json"
   },
@@ -116,6 +138,8 @@
     "category": "学习实验 · 交互课程",
     "url": "https://wym671222-cyber.github.io/minimind-lab/",
     "repository": "https://github.com/wym671222-cyber/minimind-lab",
+    "projectPage": "https://aiross.wang/projects/minimind",
+    "liveDemo": "https://aiross.wang/apps/minimind/",
     "agent": "https://github.com/wym671222-cyber/minimind-lab/blob/main/AGENTS.md",
     "manifest": "https://github.com/wym671222-cyber/minimind-lab/blob/main/project.json"
   },
@@ -126,6 +150,8 @@
     "category": "个人实验",
     "url": "https://wym671222-cyber.github.io/yale-talent-radar/",
     "repository": "https://github.com/wym671222-cyber/yale-talent-radar",
+    "projectPage": "https://aiross.wang/projects/talent-radar",
+    "liveDemo": "https://wym671222-cyber.github.io/yale-talent-radar/",
     "agent": "https://github.com/wym671222-cyber/yale-talent-radar/blob/main/AGENTS.md",
     "manifest": "https://github.com/wym671222-cyber/yale-talent-radar/blob/main/project.json"
   },
@@ -136,6 +162,8 @@
     "category": "旅行探索 · 地图工具",
     "url": "https://wym671222-cyber.github.io/scenic-map/",
     "repository": "https://github.com/wym671222-cyber/scenic-map",
+    "projectPage": "https://aiross.wang/projects/scenic-map",
+    "liveDemo": "https://aiross.wang/apps/scenic-map/",
     "agent": "https://github.com/wym671222-cyber/scenic-map/blob/main/AGENTS.md",
     "manifest": "https://github.com/wym671222-cyber/scenic-map/blob/main/project.json"
   },
@@ -146,6 +174,8 @@
     "category": "搜索工具",
     "url": "https://wym671222-cyber.github.io/pansou-search/",
     "repository": "https://github.com/wym671222-cyber/pansou-search",
+    "projectPage": "https://aiross.wang/projects/pansou",
+    "liveDemo": "https://aiross.wang/netdisk-search",
     "agent": "https://github.com/wym671222-cyber/pansou-search/blob/main/AGENTS.md",
     "manifest": "https://github.com/wym671222-cyber/pansou-search/blob/main/project.json"
   }
