@@ -12,6 +12,18 @@
     "manifest": "https://github.com/wym671222-cyber/ai-practice-cases/blob/main/project.json"
   },
   {
+    "id": "creator-handbook",
+    "title": "自媒体知识学习库",
+    "summary": "同一个选题，怎么拍成视频、做成图卡、写成文章？跟着动画一步步试。",
+    "category": "学习与阅读",
+    "url": "https://wym671222-cyber.github.io/explore-creator-handbook/",
+    "repository": "https://github.com/wym671222-cyber/explore-creator-handbook",
+    "projectPage": "https://aiross.wang/projects/creator-handbook",
+    "liveDemo": "https://aiross.wang/apps/creator-handbook/",
+    "agent": "https://github.com/wym671222-cyber/explore-creator-handbook/blob/main/AGENTS.md",
+    "manifest": "https://github.com/wym671222-cyber/explore-creator-handbook/blob/main/project.json"
+  },
+  {
     "id": "prompt-wiki",
     "title": "提示词百科",
     "summary": "按类别、场景或关键词查找提示词，直接阅读 Markdown 原文并一键复制。",

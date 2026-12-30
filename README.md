@@ -21,6 +21,7 @@
 | 点击体验 | 可以做什么 | 图文说明 |
 | --- | --- | --- |
 | [AI 实践案例库](https://aiross.wang/apps/ai-practice-cases/) | 按行业、岗位和技能浏览 AI 实践，查看实施步骤、实际结果和可复用的做法。 | [看仓库](https://github.com/wym671222-cyber/ai-practice-cases) |
+| [自媒体知识学习库](https://aiross.wang/apps/creator-handbook/) | 同一个选题，怎么拍成视频、做成图卡、写成文章？跟着动画一步步试。 | [看仓库](https://github.com/wym671222-cyber/explore-creator-handbook) |
 | [WorkBuddy 蓝皮书](https://wym671222-cyber.github.io/anjian-workbuddy-bluebook-site/) | 从办公任务到 Skill、多 Agent 与自动化，整理为可阅读、可复现的实践读本。 | [看仓库](https://github.com/wym671222-cyber/anjian-workbuddy-bluebook-site) |
 | [MiniMind · 大模型交互实验](https://aiross.wang/apps/minimind/) | 从逐项计算到真实模型记录，动手观察语言模型如何预测下一个词。 | [看仓库](https://github.com/wym671222-cyber/minimind-lab) |
 

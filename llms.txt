@@ -5,6 +5,7 @@
 - [Catalogue](https://wym671222-cyber.github.io/ross-explorations/catalogue.json)
 
 - [AI 实践案例库](https://github.com/wym671222-cyber/ai-practice-cases) 按行业、岗位和技能浏览 AI 实践，查看实施步骤、实际结果和可复用的做法。
+- [自媒体知识学习库](https://github.com/wym671222-cyber/explore-creator-handbook) 同一个选题，怎么拍成视频、做成图卡、写成文章？跟着动画一步步试。
 - [提示词百科](https://github.com/wym671222-cyber/prompt-wiki) 按类别、场景或关键词查找提示词，直接阅读 Markdown 原文并一键复制。
 - [组件实验室](https://github.com/wym671222-cyber/component-lab) 试用网页动效、汇报版式、数据可视化和 AI 交互组件。提供演示源码，部分条目附可复制的提示词。
 - [声音与影像](https://github.com/wym671222-cyber/audio-video-prompts) 浏览用于声音、音乐和视频创作的提示词。条目附带作品时，可到详情试听或观看，并复制完整提示词。
